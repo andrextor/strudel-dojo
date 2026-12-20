@@ -8,29 +8,101 @@ import Fretboard from '../../components/lesson/LessonFretboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
 <Callout tone="info" title="En 30 segundos">
-  Un intervalo es la distancia entre dos notas y tiene **número** y **calidad**. El número sale de contar letras: de Do a Mi hay una **tercera** (Do, Re, Mi). La calidad sale de contar semitonos: 4 semitonos hacen una **tercera mayor** (3M).
+  Un intervalo es la distancia entre dos notas. Su nombre tiene dos partes y se saca con dos preguntas, **siempre en este orden**: ¿cuántas **letras** hay? (eso da el número: segunda, tercera, quinta…) y ¿cuántos **semitonos** hay? (eso da la calidad: mayor, menor, justa…).
 </Callout>
 
-## Número: cuenta letras
+## Paso 1 · El número: cuenta letras
 
-Cuenta la nota de salida y la de llegada: Do–Re es una segunda, Do–Sol una quinta, Do–Do' una octava. Las alteraciones **no cambian el número**: Do–Mi♭ y Do–Mi son terceras.
+Cuenta los nombres de las notas desde la de salida hasta la de llegada, **incluyendo las dos**:
 
-## Calidad: cuenta semitonos
+- Do → Mi: Do, Re, Mi = 3 letras → **tercera**
+- Re → La: Re, Mi, Fa, Sol, La = 5 letras → **quinta**
+- Do → Do': 8 letras → **octava**
 
-Unísono, cuarta, quinta y octava son **justas** (J; en inglés *perfect*, P). Segundas, terceras, sextas y séptimas son **mayores** (M) o **menores** (m). Una justa o mayor con un semitono de más es **aumentada** (A); una justa o menor con uno de menos es **disminuida** (d).
+En este paso los ♯ y los ♭ **no existen**. Do–Sol y Do–Sol♭ son las dos quintas, porque en las dos cuentas Do, Re, Mi, Fa, Sol. Las alteraciones solo importan en el paso 2.
+
+<Listen client:visible code='note("c4 d4 ~ c4 e4 ~ c4 g4 ~ c4 c5").s("piano")' label="Escuchar segunda, tercera, quinta y octava desde Do" />
+
+## Paso 2 · La calidad: cuenta semitonos
+
+Un semitono es pasar a la tecla de al lado, blanca o negra. No hace falta memorizar una tabla entera, basta con **una referencia**: desde Do, con solo teclas blancas, todos los intervalos son **mayores** (M) o **justos** (J; en inglés *perfect*, P).
+
+<Keyboard low="C4" high="C5" highlight={["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"]} labels="name" label="Desde Do, las teclas blancas dan solo intervalos mayores y justos" />
+
+| Desde Do hasta | Re | Mi | Fa | Sol | La | Si | Do' |
+|----------------|----|----|----|-----|----|----|-----|
+| Intervalo | 2M | 3M | 4J | 5J | 6M | 7M | 8J |
+| Semitonos | 2 | 4 | 5 | 7 | 9 | 11 | 12 |
+
+Cuarta, quinta y octava son las **justas**. Segunda, tercera, sexta y séptima son las que pueden ser **mayores o menores**.
+
+<Listen client:visible code='note("c4 d4 ~ c4 e4 ~ c4 f4 ~ c4 g4 ~ c4 a4 ~ c4 b4 ~ c4 c5").s("piano")' label="Escuchar 2M, 3M, 4J, 5J, 6M, 7M y 8J desde Do" />
+
+### Ajusta un semitono desde la referencia
+
+Si tu intervalo tiene un semitono menos o más que el de la tabla, cambia de calidad:
+
+| Si el de la tabla es… | con 1 semitono menos | con 1 semitono más |
+|-----------------------|----------------------|--------------------|
+| mayor (2.ª, 3.ª, 6.ª, 7.ª) | **menor** (m) | aumentada (A) |
+| justa (4.ª, 5.ª, 8.ª) | **disminuida** (d) | **aumentada** (A) |
+
+Por eso una tercera con 4 semitonos es mayor (3M) y con 3 es menor (3m):
+
+<Listen client:visible code='note("c4 e4 ~ ~ c4 eb4 ~ ~").s("piano")' label="Escuchar 3M (Do–Mi) y luego 3m (Do–Mi♭)" />
+
+La tabla completa queda así. El 6 aparece dos veces porque depende del número: con 4 letras es cuarta aumentada y con 5 es quinta disminuida.
 
 | Intervalo | 2m | 2M | 3m | 3M | 4J | 4A / 5d | 5J | 6m | 6M | 7m | 7M | 8J |
 |-----------|----|----|----|----|----|---------|----|----|----|----|----|----|
 | Semitonos | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 
-<Keyboard low="C4" high="B4" highlight={["C4", "E4", "G4"]} labels="name" label="Do–Mi es una 3M (4 semitonos) y Do–Sol una 5J (7 semitonos)" />
+## Tres ejemplos resueltos
 
-<Listen client:visible code='note("c4 e4 ~ c4 g4 ~ c4 c5").s("piano")' label="Escuchar 3M, 5J y 8J subiendo desde Do" />
+**Do → Sol♭.** Letras: Do, Re, Mi, Fa, Sol = 5 → quinta. Semitonos: Do–Sol tiene 7 (quinta justa), y el ♭ baja el Sol uno, así que quedan 6. Una justa con un semitono menos es **quinta disminuida** (5d).
+
+<Keyboard low="C4" high="B4" highlight={["C4", "Gb4"]} labels="name" label="Do–Sol♭: 5 letras y 6 semitonos, quinta disminuida" />
+
+**Mi♭ → Si♭.** Letras: Mi, Fa, Sol, La, Si = 5 → quinta. Las dos notas tienen bemol, así que bajan juntas y la distancia es la misma que Mi–Si: 7 semitonos → **quinta justa** (5J). Cuando las dos notas llevan la misma alteración, puedes ignorarla.
+
+**Re → Fa.** Letras: Re, Mi, Fa = 3 → tercera. Semitonos: Re → Re♯ → Mi → Fa = 3. Una tercera mayor tiene 4, y esta tiene uno menos → **tercera menor** (3m).
+
+<Listen client:visible code='note("c4 gb4 ~ ~ eb4 bb4 ~ ~ d4 f4 ~ ~").s("piano")' label="Escuchar los tres ejemplos: 5d, 5J y 3m" />
+
+## Hacia abajo se llama igual
+
+Un intervalo descendente se nombra con los mismos dos pasos, contando hacia abajo. Sol ↓ Do: Sol, Fa, Mi, Re, Do = 5 letras y 7 semitonos → quinta justa descendente.
+
+<Listen client:visible code='note("c4 g4 ~ ~ g4 c4 ~ ~").s("piano")' label="Escuchar la 5J subiendo y luego bajando" />
+
+## Construir un intervalo
+
+Es el mismo camino al revés: primero la letra, después el ajuste.
+
+**Una 3M sobre Re.** Tercera = 3 letras: Re, Mi, **Fa**. Re–Fa tiene 3 semitonos y una 3M necesita 4, así que falta uno: la respuesta es **Fa♯**. Nunca Sol♭: sonaría igual, pero Re–Sol♭ tiene 4 letras y sería una cuarta.
+
+## De oído: canciones de anclaje
+
+Asocia cada intervalo con el inicio de una melodía que ya tengas en la cabeza y cántala antes de responder.
+
+| Intervalo | Subiendo | Bajando |
+|-----------|----------|---------|
+| 2M | Cumpleaños feliz (cum-ple-**a**) | Mary Had a Little Lamb |
+| 3M | Oh When the Saints | Quinta de Beethoven (ta-ta-ta-**taaa**) |
+| 4J | Marcha nupcial | Pequeña serenata nocturna |
+| 5J | Estrellita (Do Do **Sol**) | Los Picapiedra |
+| 8J | Over the Rainbow | La misma nota, más grave |
+
+<Listen client:visible code='note("c4 d4 ~ c4 e4 ~ c4 f4 ~ c4 g4 ~ c4 c5 ~").s("piano")' label="Escuchar 2M, 3M, 4J, 5J y 8J subiendo" />
+
+<Listen client:visible code='note("c5 bb4 ~ c5 ab4 ~ c5 g4 ~ c5 f4 ~ c5 c4 ~").s("piano")' label="Escuchar 2M, 3M, 4J, 5J y 8J bajando" />
 
 <details>
   <summary>Inversión de intervalos</summary>
 
 Invertir es pasar la nota de abajo una octava arriba. El número y su inversión suman **9** (una 3.ª se vuelve 6.ª), las mayores se vuelven menores (y al revés), las justas siguen justas, y las aumentadas se vuelven disminuidas. Por ejemplo, Do–Mi (3M) invertido es Mi–Do (6m).
+
+<Listen client:visible code='note("c4 e4 ~ ~ e4 c5 ~ ~").s("piano")' label="Escuchar Do–Mi (3M) y su inversión Mi–Do' (6m)" />
 </details>
 
 ## En la guitarra: formas que se repiten
