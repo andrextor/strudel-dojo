@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import {
   formatInterval,
   intervalBetween,
+  intervalSteps,
   invertInterval,
   parseIntervalInput,
   transposeNote,
@@ -63,4 +64,16 @@ test('invertInterval', () => {
   assert.equal(invertInterval('3M'), '6m')
   assert.equal(invertInterval('5P'), '4P')
   assert.equal(invertInterval('2m'), '7M')
+})
+
+test('intervalSteps counts letters, then semitones', () => {
+  assert.equal(
+    intervalSteps('D4', '3m'),
+    'Letras: D, E, F = 3 → tercera. Semitonos: 3 → tercera menor.',
+  )
+  assert.equal(
+    intervalSteps('Ab3', '3m'),
+    'Letras: A, B, C = 3 → tercera. Semitonos: 3 → tercera menor. C♭ suena igual que B, pero se escribe con C: para el número cuenta como C.',
+  )
+  assert.equal(intervalSteps('C4', 'nope'), '')
 })
