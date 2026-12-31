@@ -7,7 +7,7 @@ import { type Engine, getEngine, paintRoll, unlockAudio } from './engine.ts'
 // Theory lessons keep the code hidden: there Strudel is the audio engine, not the subject.
 export default function Listen({
   code,
-  label = 'Escuchar',
+  label,
   showCode = false,
 }: {
   code: string
@@ -55,17 +55,20 @@ export default function Listen({
       <button
         type="button"
         class={buttonClass('play', 'shrink-0 px-0')}
-        aria-label={playing ? 'Parar' : label}
+        aria-label={playing ? 'Parar' : (label ?? 'Escuchar')}
         onClick={() => void toggle()}
       >
         {playing ? <Square size={20} aria-hidden="true" /> : <Play size={20} aria-hidden="true" />}
       </button>
-      <canvas
-        ref={canvas}
-        class="h-12 min-w-0 flex-1"
-        role="img"
-        aria-label="Notas del fragmento"
-      />
+      <div class="min-w-0 flex-1">
+        {label && <p class="text-sm text-dojo-muted">{label}</p>}
+        <canvas
+          ref={canvas}
+          class={`block w-full ${label ? 'h-8' : 'h-12'}`}
+          role="img"
+          aria-label="Notas del fragmento"
+        />
+      </div>
       {showCode && (
         <code class="hidden max-w-[40%] truncate font-mono text-sm text-dojo-muted md:block">
           {code}

@@ -1,6 +1,6 @@
 # P19 · Lecciones claras
 
-**Ramas:** una por entrega, `feat/p19-<slug>` (lista abajo), cada una con su PR · **Leer antes:** `docs/specs/11-lesson-pedagogy.md` (obligatorio, completo), `docs/specs/02-content-model.md` (sección Lección), `docs/specs/03-exercise-engine.md`, `DESIGN.md`.
+**Rama:** `feat/p19-clear-lessons` (el dueño pidió una sola rama, un commit por entrega; los nombres de rama de cada entrega quedan como referencia) · **Leer antes:** `docs/specs/11-lesson-pedagogy.md` (obligatorio, completo), `docs/specs/02-content-model.md` (sección Lección), `docs/specs/03-exercise-engine.md`, `DESIGN.md`.
 
 Reescribe las 40 lecciones de teoría con la pedagogía del spec 11, empezando por Intervalos. No cambia el currículo, los ids ni las reglas de progreso.
 
@@ -19,12 +19,12 @@ Reescribe las 40 lecciones de teoría con la pedagogía del spec 11, empezando p
 
 Se entrega sola para validar el molde antes de aplicarlo a las otras 39.
 
-- [ ] `Keyboard` de lección: segundo grupo de resaltado y números de paso sobre las teclas.
-- [ ] `Fretboard` de lección: posiciones exactas (cuerda y traste) además de `highlight`.
-- [ ] Reescribir `m01-t03.mdx` según "Diseño de la primera lección" del spec 11.
-- [ ] `intervalSteps`: "Notas:" en lugar de "Letras:", con los nombres en la notación del perfil.
-- [ ] `interval-name` e `interval-build`: la pregunta y la explicación usan la notación del perfil.
-- [ ] Verificar nota a nota las canciones ancla y dejar solo las confirmadas.
+- [x] `Keyboard` de lección: segundo grupo de resaltado y números de paso sobre las teclas.
+- [x] `Fretboard` de lección: posiciones exactas (cuerda y traste) además de `highlight`.
+- [x] Reescribir `m01-t03.mdx` según "Diseño de la primera lección" del spec 11.
+- [x] `intervalSteps`: "Notas:" en lugar de "Letras:", con los nombres en la notación del perfil.
+- [x] `interval-name` e `interval-build`: la pregunta y la explicación usan la notación del perfil.
+- [x] Verificar nota a nota las canciones ancla y dejar solo las confirmadas.
 - [ ] Revisar con el dueño. Anotar aquí lo que cambie del molde y actualizar el spec 11.
 
 **Aceptación:** el dueño lee la lección de principio a fin, explica con sus palabras qué es una tercera menor y aprueba la prueba del tema.
@@ -32,12 +32,12 @@ Se entrega sola para validar el molde antes de aplicarlo a las otras 39.
 ### E1 · Cimientos — `feat/p19-foundations`
 
 - [ ] `02-content-model.md`: la sección "Reglas para escribir lecciones" apunta al spec 11; documentar los componentes nuevos.
-- [ ] `CircleOfFifths` (estático, mayores fuera y menores dentro, resaltado opcional).
-- [ ] `BeatGrid` (cuadrícula `●/·` de ocho pasos).
-- [ ] `Envelope` (dibujo ADSR).
-- [ ] Notación del perfil en todos los generadores: quitar los `formatNote(x, 'american')` fijos.
-- [ ] `curriculum.test.ts`: palabras prohibidas del glosario, un `<Listen>` antes del primer `##` y mínimo de `<Listen>` por lección. Las lecciones aún no reescritas van en una lista de excepciones que se vacía entrega a entrega.
-- [ ] `CLAUDE.md`: fila del spec 11 en "Antes de tocar algo, lee".
+- [x] `CircleOfFifths` (estático, mayores fuera y menores dentro, resaltado opcional).
+- [x] `BeatGrid` (cuadrícula `●/·` de ocho pasos).
+- [x] `Envelope` (dibujo ADSR).
+- [x] Notación del perfil en todos los generadores: quitar los `formatNote(x, 'american')` fijos.
+- [x] `curriculum.test.ts`: palabras prohibidas del glosario, un `<Listen>` antes del primer `##` y mínimo de `<Listen>` por lección. Las lecciones aún no reescritas van en una lista de excepciones que se vacía entrega a entrega.
+- [x] `CLAUDE.md`: fila del spec 11 en "Antes de tocar algo, lee".
 
 ### E2 · M01 — `feat/p19-m01`
 

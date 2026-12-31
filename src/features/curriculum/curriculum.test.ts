@@ -330,6 +330,73 @@ test('theory questions show no code', () => {
   }
 })
 
+// Spec 11 (lesson pedagogy). Lessons still waiting for their rewrite are listed here; P19
+// removes each one as it is rewritten, and the list ends empty.
+const NOT_YET_CLEAR = new Set<string>([
+  'm01-t01.mdx',
+  'm01-t02.mdx',
+  'm01-t04.mdx',
+  'm02-t01.mdx',
+  'm02-t02.mdx',
+  'm02-t03.mdx',
+  'm02-t04.mdx',
+  'm03-t01.mdx',
+  'm03-t02.mdx',
+  'm03-t03.mdx',
+  'm03-t04.mdx',
+  'm04-t01.mdx',
+  'm04-t02.mdx',
+  'm04-t03.mdx',
+  'm04-t04.mdx',
+  'm05-t01.mdx',
+  'm05-t02.mdx',
+  'm05-t03.mdx',
+  'm05-t04.mdx',
+  'm06-t01.mdx',
+  'm06-t02.mdx',
+  'm06-t03.mdx',
+  'm06-t04.mdx',
+  'm07-t01.mdx',
+  'm07-t02.mdx',
+  'm07-t03.mdx',
+  'm07-t04.mdx',
+  'm08-t01.mdx',
+  'm08-t02.mdx',
+  'm08-t03.mdx',
+  'm08-t04.mdx',
+  'm09-t01.mdx',
+  'm09-t02.mdx',
+  'm09-t03.mdx',
+  'm09-t04.mdx',
+  'm10-t01.mdx',
+  'm10-t02.mdx',
+  'm10-t03.mdx',
+  'm10-t04.mdx',
+])
+const BANNED_WORDS =
+  /\bletras?\b|\bdeletre\w*|avoid note|cuatriada|enharm|reharm|`tonal`|\bStrudel\b|En 30 segundos/i
+
+test('rewritten theory lessons follow the pedagogy spec', () => {
+  for (const file of readdirSync(lessonsDir).filter((f) => f.endsWith('.mdx'))) {
+    if (NOT_YET_CLEAR.has(file)) continue
+    const mdx = readFileSync(`${lessonsDir}/${file}`, 'utf8')
+    const body = mdx
+      .split('\n')
+      .filter((line) => !line.startsWith('import '))
+      .join('\n')
+    const banned = body.match(BANNED_WORDS)
+    assert.equal(banned, null, `${file} uses "${banned?.[0]}" (see the glossary in spec 11)`)
+    const firstListen = body.indexOf('<Listen')
+    const firstHeading = body.indexOf('\n## ')
+    assert.ok(
+      firstListen !== -1 && (firstHeading === -1 || firstListen < firstHeading),
+      `${file} must open with something to hear before its first heading`,
+    )
+    assert.ok((body.match(/<Listen/g) ?? []).length >= 4, `${file} needs at least four <Listen>`)
+    assert.ok(body.includes('title="En resumen"'), `${file} must end with "En resumen"`)
+  }
+})
+
 test('theory lessons teach no code', () => {
   for (const file of readdirSync(lessonsDir).filter((f) => f.endsWith('.mdx'))) {
     const mdx = readFileSync(`${lessonsDir}/${file}`, 'utf8')
