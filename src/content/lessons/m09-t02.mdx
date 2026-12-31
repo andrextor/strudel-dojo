@@ -7,50 +7,123 @@ import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Fretboard from '../../components/lesson/LessonFretboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Una **pentatónica** (*pentatonic*) tiene cinco notas y ningún semitono: casi nada choca, por eso es la escala favorita para improvisar. La **mayor** es 1 2 3 5 6; la **menor**, 1 ♭3 4 5 ♭7. La escala de **blues** es la pentatónica menor más la **♭5**, la *blue note*.
-</Callout>
+Si tienes un piano cerca, toca solo las teclas negras, en cualquier orden. No hay forma de que suene mal.
 
-## Mayor y menor pentatónica
+<Listen client:visible code='note("gb4 ab4 bb4 db5 eb5 db5 bb4 ab4 gb4 bb4 ab4 gb4 eb4 gb4 ab4 gb4").s("piano").slow(2)' label="Una melodía tocada solo con teclas negras" />
 
-Quita de la mayor los grados 4 y 7 (los que forman semitonos) y queda la pentatónica mayor. Quita de la menor natural los grados 2 y 6 y queda la menor.
+<Keyboard low="C4" high="B4" highlight={["Gb4", "Ab4", "Bb4", "Db4", "Eb4"]} labels="name" label="Las cinco teclas negras: Re♭, Mi♭, Sol♭, La♭ y Si♭" />
 
-| Escala | Fórmula | Desde Do | Desde La |
-|--------|---------|----------|----------|
-| Pentatónica mayor | 1 2 3 5 6 | Do Re Mi Sol La | La Si Do♯ Mi Fa♯ |
-| Pentatónica menor | 1 ♭3 4 5 ♭7 | Do Mi♭ Fa Sol Si♭ | La Do Re Mi Sol |
-| Blues | 1 ♭3 4 ♭5 5 ♭7 | Do Mi♭ Fa Sol♭ Sol Si♭ | La Do Re Mi♭ Mi Sol |
+Las teclas negras son cinco, y ese es el secreto. Una escala de cinco notas se llama **pentatónica** (*penta* quiere decir cinco). Esta lección te enseña a construir las dos pentatónicas, la mayor y la menor, y la escala de blues, que es una pentatónica con una nota más.
 
-Do pentatónica mayor y La pentatónica menor tienen las mismas cinco notas: son relativas, como Do mayor y La menor.
+## Por qué nada suena mal
 
-<Keyboard low="C4" high="B4" highlight={["C4", "D4", "E4", "G4", "A4"]} labels="name" label="Do pentatónica mayor = La pentatónica menor: solo teclas blancas, sin Fa ni Si" />
+En la escala mayor hay dos parejas de notas pegadas, a un semitono (la tecla de al lado): Mi–Fa y Si–Do. Cuando una nota de esas parejas cae encima de un acorde que tiene a su vecina, las dos rozan.
 
-<Listen client:visible code='n("0 1 2 3 4 5 4 3 2 1").scale("<C4:major:pentatonic A3:minor:pentatonic>").s("piano")' label="Escuchar Do pentatónica mayor y La pentatónica menor" />
+Escucha el acorde de Do mayor (se escribe **C** y tiene Do, Mi y Sol) con un Fa encima, y después con un Sol.
 
-<Listen client:visible code='n("0 1 2 3 4 5 6 5 4 3 2 1").scale("A3:blues").s("piano")' label="Escuchar La blues, con la blue note Mi♭" />
+<Listen client:visible code='stack(chord("<C C>").voicing().s("piano"), note("<f5 g5>").s("piano"))' label="Sobre el acorde de Do mayor: Fa (roza con Mi) y luego Sol (encaja)" />
 
-## Las cinco cajas en la guitarra
+La pentatónica quita de la escala mayor las dos notas que rozan: la 4 (Fa) y la 7 (Si). Lo que queda no tiene ninguna pareja a un semitono.
 
-En el diapasón, la pentatónica menor se toca en cinco **cajas** (*boxes*): posiciones de dos notas por cuerda que se encadenan a lo largo del mástil. Cada caja empieza, en la 6.ª cuerda, en la nota siguiente de la escala.
+<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<C4:major C4:major:pentatonic>").s("piano")' label="Do mayor (siete notas) y luego Do pentatónica mayor (cinco)" />
 
-<Fretboard highlight={["A", "C", "D", "E", "G"]} frets={15} label="La pentatónica menor en todo el mástil: las cinco cajas se tocan una tras otra" />
+## La pentatónica mayor
 
-| Caja | Empieza en la 6.ª cuerda | Trastes |
-|------|--------------------------|---------|
-| 1 | La (traste 5) | 5–8 |
-| 2 | Do (traste 8) | 7–10 |
-| 3 | Re (traste 10) | 9–13 |
-| 4 | Mi (traste 12) | 12–15 |
-| 5 | Sol (traste 3 o 15) | 2–5 (o 14–17) |
+Es la escala mayor **sin la nota 4 y sin la 7**. Quedan las notas 1, 2, 3, 5 y 6.
 
-La caja 1 es la más usada en el rock y el blues: el dedo índice en el traste 5 y la tónica bajo ese dedo en las cuerdas 6.ª y 1.ª.
+<Keyboard low="C4" high="B4" highlight={["C4", "D4", "E4", "G4", "A4"]} labels="name" label="Do pentatónica mayor: Do, Re, Mi, Sol, La. Faltan Fa y Si" />
+
+1. Escribe la escala mayor de la nota que te piden.
+2. Tacha la nota 4 y la nota 7.
+
+- **Do**: Do, Re, Mi, ~~Fa~~, Sol, La, ~~Si~~ → Do, Re, Mi, Sol, La.
+- **La**: La, Si, Do♯, ~~Re~~, Mi, Fa♯, ~~Sol♯~~ → La, Si, Do♯, Mi, Fa♯.
+- **Mi♭**: Mi♭, Fa, Sol, ~~La♭~~, Si♭, Do, ~~Re~~ → Mi♭, Fa, Sol, Si♭, Do.
+
+Las teclas negras del principio son Sol♭ pentatónica mayor: Sol♭, La♭, Si♭, Re♭, Mi♭.
+
+## La pentatónica menor
+
+Es la escala menor natural (la menor "sin tocar nada") **sin la nota 2 y sin la 6**. Quedan las notas 1, 3, 4, 5 y 7.
+
+<Keyboard low="A3" high="A4" highlight={["A3", "C4", "D4", "E4", "G4", "A4"]} labels="name" label="La pentatónica menor: La, Do, Re, Mi, Sol" />
+
+1. Escribe la escala menor natural de la nota que te piden. Si no la recuerdas, es la escala mayor con las notas 3, 6 y 7 bajadas un semitono.
+2. Tacha la nota 2 y la nota 6.
+
+- **La**: La, ~~Si~~, Do, Re, Mi, ~~Fa~~, Sol → La, Do, Re, Mi, Sol.
+- **Mi**: Mi, ~~Fa♯~~, Sol, La, Si, ~~Do~~, Re → Mi, Sol, La, Si, Re.
+- **Si♭**: Si♭, ~~Do~~, Re♭, Mi♭, Fa, ~~Sol♭~~, La♭ → Si♭, Re♭, Mi♭, Fa, La♭.
+
+Fíjate en que La pentatónica menor tiene las mismas cinco notas que Do pentatónica mayor. Son **relativas**: mismas notas, otra casa, igual que Do mayor y La menor. Lo que cambia es la nota en la que la melodía descansa.
+
+<Listen client:visible code='n("0 1 2 3 4 5 4 3 2 1 0 ~").scale("<C4:major:pentatonic A3:minor:pentatonic>").s("piano")' label="Do pentatónica mayor y La pentatónica menor: las mismas cinco notas con otra casa" />
+
+## La escala de blues
+
+Toma la pentatónica menor y mete una nota más entre la 4 y la 5. En La, entre Re y Mi, entra **Mi♭**. Esa nota se llama **nota azul** (*blue note*), y es la que hace que suene a blues.
+
+<Keyboard low="A3" high="A4" highlight={["A3", "C4", "D4", "E4", "G4", "A4"]} compare={["Eb4"]} labels="name" label="La blues: la pentatónica menor más la nota azul, Mi♭" />
+
+<Listen client:visible code='n("0 1 2 3 4 5 4 3 2 1 0 ~").scale("<A3:minor:pentatonic A3:blues>").s("piano")' label="La pentatónica menor y luego La blues, con la nota azul" />
+
+La nota azul sirve para pasar por ella, no para quedarse. Escucha la diferencia entre pasar y pararse:
+
+<Listen client:visible code='stack(chord("<Am Am>").voicing().s("piano"), note("<[d4 eb4 e4 ~] [d4 eb4@2 ~]>").s("piano"))' label="Sobre La menor: la nota azul de paso (Re, Mi♭, Mi) y luego parada en ella" />
+
+La nota azul **se escribe con el nombre de la nota 5, bajada un semitono**. Por eso en La es Mi♭ y no Re♯. Si la nota 5 ya lleva ♯, bajarla es quitarle el ♯.
+
+| Blues de | 1 | 3 | 4 | Nota azul | 5 | 7 |
+|----------|---|---|---|-----------|---|---|
+| Do | Do | Mi♭ | Fa | **Sol♭** | Sol | Si♭ |
+| Sol | Sol | Si♭ | Do | **Re♭** | Re | Fa |
+| Re | Re | Fa | Sol | **La♭** | La | Do |
+| La | La | Do | Re | **Mi♭** | Mi | Sol |
+| Mi | Mi | Sol | La | **Si♭** | Si | Re |
+| Si | Si | Re | Mi | **Fa** | Fa♯ | La |
+
+## Tres ejemplos resueltos
+
+**Pentatónica mayor de Re.** Re mayor: Re, Mi, Fa♯, Sol, La, Si, Do♯. Tacha la 4 (Sol) y la 7 (Do♯) → **Re, Mi, Fa♯, La, Si**.
+
+**Pentatónica menor de Si.** Si menor natural: Si, Do♯, Re, Mi, Fa♯, Sol, La. Tacha la 2 (Do♯) y la 6 (Sol) → **Si, Re, Mi, Fa♯, La**.
+
+**Blues de Si (el caso difícil).** Parte de la pentatónica menor: Si, Re, Mi, Fa♯, La. La nota 5 es Fa♯; bajada un semitono es Fa. Va entre la 4 y la 5 → **Si, Re, Mi, Fa, Fa♯, La**. Aparece el nombre Fa dos veces, y está bien.
+
+<Keyboard low="B3" high="B4" highlight={["B3", "D4", "E4", "F#4", "A4", "B4"]} compare={["F4"]} labels="name" label="Si blues: Si, Re, Mi, Fa (nota azul), Fa♯, La" />
+
+<Listen client:visible code='n("0 1 2 3 4 5").scale("<D4:major:pentatonic B3:minor:pentatonic>").s("piano")' label="Re pentatónica mayor y Si pentatónica menor: otra pareja de relativas" />
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 ~").scale("B3:blues").s("piano")' label="Si blues" />
+
+## En la guitarra: una caja
+
+En la guitarra la pentatónica menor se toca con un dibujo de dos notas por cuerda que los guitarristas llaman **caja**. Esta es la más usada, con La pentatónica menor: el dedo índice va en el traste 5 de todas las cuerdas.
+
+<Fretboard positions={[{ string: 6, fret: 5 }, { string: 6, fret: 8 }, { string: 5, fret: 5 }, { string: 5, fret: 7 }, { string: 4, fret: 5 }, { string: 4, fret: 7 }, { string: 3, fret: 5 }, { string: 3, fret: 7 }, { string: 2, fret: 5 }, { string: 2, fret: 8 }, { string: 1, fret: 5 }, { string: 1, fret: 8 }]} frets={9} label="La caja de La pentatónica menor: trastes 5 y 8 en las cuerdas 6.ª, 2.ª y 1.ª; trastes 5 y 7 en las cuerdas 5.ª, 4.ª y 3.ª" />
+
+Para la escala de blues añades la nota azul en dos sitios de la misma caja:
+
+<Fretboard positions={[{ string: 6, fret: 5 }, { string: 6, fret: 8 }, { string: 5, fret: 5 }, { string: 5, fret: 6 }, { string: 5, fret: 7 }, { string: 4, fret: 5 }, { string: 4, fret: 7 }, { string: 3, fret: 5 }, { string: 3, fret: 7 }, { string: 3, fret: 8 }, { string: 2, fret: 5 }, { string: 2, fret: 8 }, { string: 1, fret: 5 }, { string: 1, fret: 8 }]} frets={9} label="La misma caja con la nota azul Mi♭: traste 6 de la 5.ª cuerda y traste 8 de la 3.ª" />
+
+La caja se mueve entera. La nota que pisas con el índice en la 6.ª cuerda es la tónica (la nota de casa): en el traste 3 es Sol pentatónica menor y en el traste 8 es Do pentatónica menor.
+
+## Repaso que también entra en la prueba
+
+- **Menor armónica y melódica**: la armónica es la menor natural con la nota 7 subida un semitono; la melódica sube la 6 y la 7.
+- **Escala mayor y sus grados**: el grado es el número de la nota dentro de la escala. En Sol mayor (Sol, La, Si, Do, Re, Mi, Fa♯), el grado 3 es Si.
+- **Intervalos**: cuenta las notas para la primera palabra (tercera, quinta…) y los semitonos para la segunda (mayor, menor, justa…).
 
 <details>
-  <summary>¿Y la pentatónica mayor?</summary>
+  <summary>Para ir más lejos: las otras cajas</summary>
 
-Son las mismas cajas: Do pentatónica mayor usa las mismas posiciones que La pentatónica menor, solo que la tónica es Do. Por eso la caja 2 de La menor es la "caja 1" de Do mayor.
+La pentatónica ocupa todo el mástil en cinco cajas encadenadas; cada una empieza, en la 6.ª cuerda, en la nota siguiente de la escala. Para La menor, la segunda empieza en Do (traste 8), la tercera en Re (traste 10), la cuarta en Mi (traste 12) y la quinta en Sol (traste 3 o 15). Para la pentatónica mayor sirven los mismos dibujos: Do pentatónica mayor usa las cajas de La pentatónica menor.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Una pentatónica tiene cinco notas y ninguna pareja a un semitono, por eso casi nada roza. La mayor es la escala mayor sin la 4 y la 7. La menor es la menor natural sin la 2 y la 6. La escala de blues es la pentatónica menor más la nota azul: la nota 5 bajada un semitono, metida entre la 4 y la 5.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Escribir la pentatónica mayor, la menor y la escala de blues desde cualquier tónica, repasar la menor armónica y la melódica, y los intervalos y grados de la escala mayor.
+  Escribir la pentatónica mayor, la pentatónica menor y la escala de blues de Do, Sol, Re, La, Mi y Si. También repasas la menor armónica y la melódica, escribir escalas mayores, los grados de la escala mayor y nombrar intervalos subiendo y bajando.
 </Callout>

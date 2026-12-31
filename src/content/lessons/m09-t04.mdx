@@ -6,62 +6,151 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  La relación **escala-acorde** (*chord-scale*) responde a una pregunta: ¿qué notas puedo tocar sobre este acorde? Dentro de una tonalidad, cada cuatriada tiene su modo. Fuera de ella, el tipo de acorde manda: 7alt → alterada, 7(♯11) → lidio dominante, m(maj7) → menor melódica, V7 en menor → frigio dominante.
-</Callout>
+Escucha cuatro notas que suben a saltos. Después escucha las mismas cuatro, pero con los huecos rellenos.
 
-## Los siete modos sobre los acordes de la tonalidad
+<Listen client:visible code='note("d4 f4 a4 c5 ~ ~ ~ ~").s("piano")' label="Cuatro notas a saltos: Re, Fa, La, Do" />
 
-Si tocas solo las notas de Do mayor, cada acorde del campo armónico "elige" el modo que empieza en su fundamental:
+<Listen client:visible code='note("d4 e4 f4 g4 a4 b4 c5 ~").s("piano")' label="Las mismas cuatro con los huecos rellenos: Re, Mi, Fa, Sol, La, Si, Do" />
 
-| Grado | Imaj7 | iim7 | iiim7 | IVmaj7 | V7 | vim7 | viiø7 |
-|-------|-------|------|-------|--------|----|------|-------|
-| En Do | Cmaj7 | Dm7 | Em7 | Fmaj7 | G7 | Am7 | Bø7 |
-| Modo | jónico | dórico | frigio | lidio | mixolidio | eólico | locrio |
+Las cuatro notas del primer audio, tocadas a la vez, son un acorde. Las siete del segundo son una escala. Esa es toda la idea de esta lección: **la escala de un acorde es el acorde con los huecos rellenos**. Sirve para saber qué notas puedes usar en una melodía mientras suena ese acorde. Lo único difícil es decidir con qué notas rellenas los huecos, y para eso hay dos reglas.
 
-Es la misma colección de notas; lo que cambia es qué nota sientes como centro. Sobre Dm7, el Si natural (6.ª mayor) es el color dórico.
+<Keyboard low="D4" high="D5" highlight={["D4", "F4", "A4", "C5"]} compare={["E4", "G4", "B4"]} labels="name" label="El acorde (Re, Fa, La, Do) y, en otro color, los huecos rellenos (Mi, Sol, Si)" />
+
+## Lo que necesitas recordar
+
+- Un **acorde de séptima** tiene cuatro notas. Se escribe con un nombre corto: **Dm7** es Re menor con séptima (Re, Fa, La, Do), **G7** es Sol mayor con séptima menor (Sol, Si, Re, Fa) y **Cmaj7** es Do mayor con séptima mayor (Do, Mi, Sol, Si).
+- Una **tonalidad** es la escala sobre la que está hecha una canción. Con las siete notas de Do mayor salen siete acordes, uno sobre cada nota: es la familia de acordes de la tonalidad. Se numeran con números romanos, del I al VII.
+- Un **modo** es una escala hecha con las notas de otra, pero empezando en otra nota. Las notas de Do mayor empezando en Re forman Re dórico.
+
+## Regla 1: dentro de la tonalidad, mismas notas y otra casa
+
+Si el acorde pertenece a la tonalidad, rellena los huecos con **las notas de la tonalidad**. La escala empieza en la nota que da nombre al acorde.
+
+Como hay siete acordes, salen siete modos, siempre en este orden:
+
+| Acorde número | I | II | III | IV | V | VI | VII |
+|---------------|---|----|-----|----|---|----|-----|
+| En Do mayor | Cmaj7 | Dm7 | Em7 | Fmaj7 | G7 | Am7 | Bø7 |
+| Su modo | jónico | dórico | frigio | lidio | mixolidio | eólico | locrio |
+| Empieza en | Do | Re | Mi | Fa | Sol | La | Si |
+
+(Bø7 se lee "Si semidisminuido". El jónico es la propia escala mayor y el eólico es la menor natural.)
 
 <Listen client:visible code={`stack(
   chord("<Dm7 G7 C^7 C^7>").voicing().s("piano"),
-  n("0 2 4 6 7 6 4 2").scale("<D4:dorian G3:mixolydian C4:major C4:major>").s("piano")
-)`} label="Escuchar un ii–V–I en Do con su modo en cada acorde" />
+  n("0 1 2 3 4 5 6 7").scale("<D4:dorian G3:mixolydian C4:major C4:major>").s("piano")
+)`} label="Dm7, G7 y Cmaj7 en Do mayor, cada uno con su modo: siempre las mismas siete notas" />
 
-## Fuera de la tonalidad: el tipo de acorde manda
+### El mismo acorde puede llevar escalas distintas
 
-Mismo acorde, otra escala según lo que suene en él. Sobre una sola raíz, Do:
+Dm7 aparece en tres tonalidades, y en cada una ocupa un número distinto:
 
-| Acorde | Escala | Lo que la distingue |
-|--------|--------|---------------------|
-| Cmaj7 | jónico (o lidio, con ♯11) | 3 y 7 mayores |
-| C7 | mixolidio | 7 menor |
-| C7(♯11) | lidio dominante | 7 menor y ♯4 |
-| C7alt | alterada | ♭9, ♯9, ♯11, ♭13 |
-| Cm7 | dórico | 3 y 7 menores, 6 mayor |
-| Cm(maj7), Cm6 | menor melódica | 3 menor, 6 y 7 mayores |
-| Cø7 | locrio | 3, 5 y 7 bajadas |
+| Tonalidad | Dm7 es el acorde número | Escala | Notas |
+|-----------|-------------------------|--------|-------|
+| Do mayor | II | Re dórico | Re, Mi, Fa, Sol, La, **Si**, Do |
+| Fa mayor | VI | Re eólico | Re, Mi, Fa, Sol, La, **Si♭**, Do |
+| Si♭ mayor | III | Re frigio | Re, **Mi♭**, Fa, Sol, La, **Si♭**, Do |
+
+No hay contradicción: el acorde es el mismo, pero la canción que lo rodea no. Escucha Dm7 dentro de Do mayor, donde el oído espera Si, y dentro de Fa mayor, donde espera Si♭. Solo cambia esa nota.
 
 <Listen client:visible code={`stack(
-  chord("<C^7 C7 Cm7 Cm^7>").voicing().s("piano"),
-  n("0 1 2 3 4 5 6 7").scale("<C4:major C4:mixolydian C4:dorian C4:melodic:minor>").s("piano")
-)`} label="Escuchar cuatro acordes sobre Do, cada uno con su escala" />
+  chord("<C^7 Dm7 F^7 Dm7>").voicing().s("piano"),
+  n("<[0 2 4 6] [0 2 4 5] [0 2 4 6] [0 2 4 5]>").scale("<C4:major D4:dorian F4:major D4:aeolian>").s("piano")
+)`} label="Dm7 después de Cmaj7 (con Si: Re dórico) y después de Fmaj7 (con Si♭: Re eólico)" />
 
-## El ii–V–i menor
+Por eso la pregunta siempre te dice la tonalidad.
 
-En una tonalidad menor, la escala cambia en cada acorde porque el V7 necesita la sensible. En La menor:
+### Cómo se hace
 
-| Acorde | Bø7 (Bm7♭5) | E7 | Am6 |
-|--------|-------------|----|-----|
-| Escala | Si locrio | Mi frigio dominante | La menor melódica |
-| Notas | Si Do Re Mi Fa Sol La | Mi Fa Sol♯ La Si Do Re | La Si Do Re Mi Fa♯ Sol♯ |
+1. **Escribe la escala de la tonalidad.**
+2. **Cuenta en qué número cae la nota que da nombre al acorde.** La pregunta también te lo da en romanos, entre paréntesis.
+3. **Ese número te da el modo**: 1 jónico, 2 dórico, 3 frigio, 4 lidio, 5 mixolidio, 6 eólico, 7 locrio.
 
-<Keyboard low="E4" high="E5" highlight={["E4", "F4", "G#4", "A4", "B4", "C5", "D5", "E5"]} labels="name" label="Mi frigio dominante sobre E7: la ♭9 (Fa) y la sensible Sol♯" />
+## Regla 2: si el acorde trae una nota de fuera, la escala tiene que tenerla
+
+A veces un acorde lleva una nota que no es de la tonalidad. Entonces las notas de la tonalidad ya no sirven, porque una de ellas choca con el acorde.
+
+El caso más común está en las tonalidades menores. En La menor, el acorde que anuncia la vuelta a casa (el **dominante**, sobre la nota 5) es **E7**: Mi, Sol♯, Si, Re. Ese Sol♯ no está en La menor natural, que tiene Sol. Escucha qué pasa si la melodía insiste en el Sol de la tonalidad, y qué pasa si usa el Sol♯ del acorde.
+
+<Listen client:visible code={`stack(
+  chord("<E7 E7>").voicing().s("piano"),
+  note("<[e4 f4 g4@2] [e4 f4 g#4@2]>").s("piano")
+)`} label="Sobre E7: la melodía con Sol natural (choca) y luego con Sol♯ (encaja)" />
+
+La prueba lo dice así: "E7, el V7 que resuelve a Am". Quiere decir: el acorde número V con séptima, que lleva a Am (La menor), el acorde de casa.
+
+La escala que sí tiene Sol♯ es La menor armónica (la menor natural con la nota 7 subida un semitono). Empezándola en Mi sale **Mi frigio dominante**: Mi, Fa, Sol♯, La, Si, Do, Re.
+
+<Keyboard low="E4" high="E5" highlight={["E4", "G#4", "B4", "D5"]} compare={["F4", "A4", "C5"]} labels="name" label="E7 (Mi, Sol♯, Si, Re) y los huecos rellenos con La menor armónica (Fa, La, Do): Mi frigio dominante" />
+
+<Listen client:visible code={`stack(
+  chord("<E7 Am>").voicing().s("piano"),
+  n("0 1 2 3 4 5 6 7").scale("<E4:phrygian:dominant A3:minor>").s("piano")
+)`} label="Mi frigio dominante sobre E7, y La menor natural sobre Am" />
+
+### Cuando el nombre del acorde trae números
+
+Otros acordes dicen en su propio nombre qué notas de fuera llevan. Para leerlos necesitas saber tres números: las notas que se añaden por encima del acorde para darle color se cuentan siguiendo la escala más allá de la 7. La **9** es la misma nota que la 2, la **11** es la 4 y la **13** es la 6. Un ♭ delante la baja un semitono y un ♯ la sube.
+
+Sobre Do, las notas normales serían 9 = Re, 11 = Fa y 13 = La.
+
+| Acorde | Se lee | Qué notas trae | Escala |
+|--------|--------|----------------|--------|
+| **C7(♯11)** | "Do siete con once sostenida" | Do, Mi, Sol, Si♭ y **Fa♯** | Do lidio dominante |
+| **C7alt** | "Do siete alterado" | Do, Mi, Si♭ y las cuatro de color movidas: ♭9 (**Re♭**), ♯9 (**Re♯**), ♯11 (**Fa♯**) y ♭13 (**La♭**) | Do alterada |
+| **Cm(maj7)** | "Do menor con séptima mayor" | Do, **Mi♭**, Sol y **Si** | Do menor melódica |
+
+- **Lidio dominante**: Do, Re, Mi, Fa♯, Sol, La, Si♭. Es la escala mayor con la 4 subida y la 7 bajada.
+- **Alterada**: Do, Re♭, Re♯, Mi, Fa♯, La♭, Si♭. Tiene justo las cuatro notas movidas del acorde.
+- **Menor melódica**: Do, Re, Mi♭, Fa, Sol, La, Si. Es la escala mayor con solo la 3 bajada, así que tiene el Mi♭ y el Si del acorde.
+
+<Listen client:visible code={`stack(
+  chord("<C7 C7#11 Cm^7>").voicing().s("piano"),
+  n("0 1 2 3 4 5 6 7").scale("<C4:mixolydian C4:lydian:dominant C4:melodic:minor>").s("piano")
+)`} label="C7 con Do mixolidio, C7(♯11) con Do lidio dominante y Cm(maj7) con Do menor melódica" />
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<C4:mixolydian C4:altered>").s("piano")' label="Do mixolidio y luego Do alterada: la escala más tensa" />
+
+### Las cuatro escalas de un acorde "siete"
+
+Un acorde como C7 o G7 (mayor con séptima menor) se llama **acorde de dominante**, porque es el tipo de acorde que se forma sobre la nota 5 y anuncia la vuelta a casa. Puede llevar cuatro escalas. La pregunta te da la pista para elegir:
+
+| La pista | Notas de color | Escala |
+|----------|----------------|--------|
+| Es el acorde V de una tonalidad mayor | 9 y 13 normales | mixolidio |
+| El nombre dice (♯11) | 9 y 13 normales, 11 subida | lidio dominante |
+| Es el V7 de una tonalidad menor | 9 bajada y 13 bajada | frigio dominante |
+| El nombre dice alt | 9 bajada y subida, 11 subida, 13 bajada | alterada |
+
+## Tres ejemplos resueltos
+
+**"En Si♭ mayor suena E♭maj7 (IV)."** Si♭ mayor: Si♭, Do, Re, Mi♭, Fa, Sol, La. Mi♭ es la nota 4. El modo número 4 es el lidio → **Mi♭ lidio**: Mi♭, Fa, Sol, La, Si♭, Do, Re.
+
+**"En Re menor suena A7, el V7 que resuelve a Dm."** A7 es La, Do♯, Mi, Sol, y Do♯ no está en Re menor natural. Regla 2: hace falta Re menor armónica (Re, Mi, Fa, Sol, La, Si♭, Do♯). Empezándola en La → **La frigio dominante**: La, Si♭, Do♯, Re, Mi, Fa, Sol.
+
+**"Suena F7alt."** El nombre dice alt → **Fa alterada**. Sus notas, partiendo de Fa mayor (Fa, Sol, La, Si♭, Do, Re, Mi): la 2 dos veces (Sol♭ y Sol♯), la 4 subida (Si), sin la 5, la 6 bajada (Re♭) y la 7 bajada (Mi♭) → Fa, Sol♭, Sol♯, La, Si, Re♭, Mi♭.
+
+<Listen client:visible code={`stack(
+  chord("<Eb^7 A7 F7>").voicing().s("piano"),
+  n("0 1 2 3 4 5 6 7").scale("<Eb4:lydian A3:phrygian:dominant F4:altered>").s("piano")
+)`} label="Los tres ejemplos: Mi♭ lidio, La frigio dominante y Fa alterada" />
+
+## Repaso que también entra en la prueba
+
+- **Menor armónica y melódica**: la armónica es la menor natural con la nota 7 subida un semitono; la melódica sube la 6 y la 7.
+- **La familia de acordes de una tonalidad mayor**: I mayor, ii menor, iii menor, IV mayor, V mayor, vi menor, vii° disminuido. Las mayúsculas son acordes mayores y las minúsculas, menores. En Sol mayor, el ii es La menor (Am).
+- **La familia de una tonalidad menor**: i menor, ii° disminuido, III mayor, iv menor, v menor, VI mayor, VII mayor. En La menor, el III es Do mayor (C).
 
 <details>
-  <summary>¿Por qué Am6 y no Am7?</summary>
+  <summary>Para ir más lejos: ¿y si no te dicen la tonalidad?</summary>
 
-Am7 tiene Sol natural, que choca con el Sol♯ de la menor melódica. Am6 (La Do Mi Fa♯) cabe entero en ella, igual que Am(maj7). Si prefieres Am7, la escala es La dórico o La eólico.
+Cuando un acorde menor con séptima suena solo, sin canción alrededor, los músicos de jazz suelen elegir el dórico, porque ninguna de sus notas roza con el acorde. Es una costumbre, no una regla: en cuanto hay una tonalidad, manda la regla 1.
 </details>
 
+<Callout tone="info" title="En resumen">
+  La escala de un acorde es el acorde con los huecos rellenos. Si el acorde es de la tonalidad, se rellena con las notas de la tonalidad, y el número del acorde te da el modo. Si el acorde trae una nota de fuera, la escala tiene que tenerla: frigio dominante para el V7 de una tonalidad menor, lidio dominante para 7(♯11), alterada para 7alt y menor melódica para m(maj7).
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Elegir el modo de cada acorde de una tonalidad mayor y la escala de un 7alt, un 7(♯11), un m(maj7) y un V7 en menor; repasar la menor armónica y la melódica y los acordes del campo armónico mayor y menor.
+  Elegir el modo de cualquier acorde de séptima de una tonalidad mayor (Do, Sol, Re, La, Fa, Si♭ o Mi♭), y elegir la escala de un V7 de tonalidad menor, de un 7alt, de un 7(♯11) y de un m(maj7). También repasas la menor armónica y la melódica, y los acordes de las tonalidades mayores y menores con sus números romanos.
 </Callout>

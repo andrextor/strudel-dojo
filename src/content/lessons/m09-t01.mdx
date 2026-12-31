@@ -6,63 +6,151 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  La **menor armónica** (*harmonic minor*) es la menor natural con el 7.º grado subido: aparece la sensible y el V se vuelve mayor. La **menor melódica** (*melodic minor*) sube además el 6.º. De sus modos salen tres escalas que el jazz usa todo el tiempo: **frigio dominante**, **lidio dominante** y **alterada**.
-</Callout>
+Escucha dos veces el mismo final de melodía. Solo cambia una nota, la penúltima. ¿En cuál de los dos sientes más ganas de llegar a la última nota?
 
-## Por qué existe la menor armónica
+<Listen client:visible code='note("e4 d4 c4 b3 a3 g3 a3@2").s("piano")' label="Final 1: … Sol, La" />
 
-En La menor natural, Sol está a un tono de La: no hay **sensible** que empuje hacia la tónica, y el v (Em) suena blando. Subir Sol a **Sol♯** convierte ese acorde en **E mayor** (E7 con séptima), un dominante de verdad.
+<Listen client:visible code='note("e4 d4 c4 b3 a3 g#3 a3@2").s("piano")' label="Final 2: … Sol♯, La" />
 
-| Grado | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|-------|---|---|---|---|---|---|---|
+En el segundo, la penúltima nota está pegada a la última y tira de ti hacia ella, como un imán. Esta lección trata de eso: a la escala menor que ya conoces le falta ese imán, y los músicos le cambiaron una nota para ponérselo. Después tuvieron que cambiar otra para arreglar lo que la primera estropeó. De ahí salen dos escalas nuevas.
+
+## El punto de partida: la menor natural
+
+La escala **menor natural** es la menor "sin tocar nada". La menor natural son las teclas blancas de La a La: La, Si, Do, Re, Mi, Fa, Sol.
+
+<Keyboard low="A3" high="A4" highlight={["A3", "B3", "C4", "D4", "E4", "F4", "G4", "A4"]} labels="name" label="La menor natural: La, Si, Do, Re, Mi, Fa, Sol, La" />
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("A3:minor").s("piano")' label="La menor natural, subiendo" />
+
+## Primer problema: no hay imán hacia casa
+
+La nota de casa de una escala es su **tónica**; aquí es La. En una escala mayor, la nota número 7 está a un semitono de la tónica (un semitono es la tecla de al lado, blanca o negra). Esa nota pegada a la tónica, que pide llegar a ella, se llama **sensible**.
+
+En La menor natural la nota 7 es Sol, y de Sol a La hay dos semitonos: está demasiado lejos para tirar. Es el final 1 que oíste arriba.
+
+<Keyboard low="A3" high="A4" count={["G4", "A4"]} label="De Sol a La hay 2 semitonos: Sol no tira hacia La" />
+
+## Primera solución: la menor armónica
+
+Sube el Sol un semitono y ya tienes sensible: **Sol♯**. La escala que resulta se llama **menor armónica**: es la menor natural con la nota 7 subida un semitono.
+
+<Keyboard low="A3" high="A4" highlight={["A3", "B3", "C4", "D4", "E4", "F4", "A4"]} compare={["G#4"]} labels="name" label="La menor armónica: igual que la natural, pero con Sol♯" />
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<A3:minor A3:harmonic:minor>").s("piano")' label="La menor natural y luego La menor armónica" />
+
+Se llama armónica porque arregla los acordes (la armonía). El acorde que anuncia la vuelta a casa se construye sobre la nota 5 de la escala y se llama **dominante**. En La menor es el acorde de Mi:
+
+- Con Sol natural sale **Em** (Mi menor: Mi, Sol, Si). Lleva a Am (La menor) sin fuerza.
+- Con Sol♯ sale **E** (Mi mayor: Mi, Sol♯, Si). Ahora sí empuja hacia Am.
+
+<Listen client:visible code='chord("<Em Am E Am>").voicing().s("piano")' label="Em → Am (sin sensible) y luego E → Am (con sensible)" />
+
+## Segundo problema: un escalón demasiado alto
+
+Al subir el Sol quedó un hueco. De Fa a Sol♯ hay **tres semitonos**, cuando los demás escalones de la escala miden uno o dos.
+
+<Keyboard low="A3" high="A4" count={["F4", "G#4"]} label="De Fa a Sol♯ hay 3 semitonos: el escalón alto de la menor armónica" />
+
+<Listen client:visible code='note("e4 f4 g#4 a4 g#4 f4 e4 ~").s("piano")' label="El escalón Fa – Sol♯, subiendo y bajando" />
+
+Ese salto le da a la menor armónica un color que recuerda a la música árabe o al flamenco. Es bonito, pero cuesta cantarlo y rompe la suavidad de una melodía.
+
+## Segunda solución: la menor melódica
+
+Para rellenar el hueco, sube también el Fa: **Fa♯**. Ahora de Fa♯ a Sol♯ hay dos semitonos y la melodía sube sin tropezar. Esta es la **menor melódica**: la menor natural con las notas 6 y 7 subidas un semitono.
+
+<Keyboard low="A3" high="A4" highlight={["A3", "B3", "C4", "D4", "E4", "A4"]} compare={["F#4", "G#4"]} labels="name" label="La menor melódica: Fa♯ y Sol♯" />
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<A3:harmonic:minor A3:melodic:minor>").s("piano")' label="La menor armónica y luego La menor melódica" />
+
+Las tres juntas, para comparar:
+
+| Nota número | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|-------------|---|---|---|---|---|---|---|
 | Menor natural | La | Si | Do | Re | Mi | Fa | Sol |
 | Menor armónica | La | Si | Do | Re | Mi | Fa | **Sol♯** |
 | Menor melódica | La | Si | Do | Re | Mi | **Fa♯** | **Sol♯** |
 
-<Keyboard low="A3" high="A4" highlight={["A3", "B3", "C4", "D4", "E4", "F4", "G#4", "A4"]} labels="name" label="La menor armónica: La, Si, Do, Re, Mi, Fa, Sol♯, La" />
+En los libros clásicos la menor melódica baja como la natural. En esta app se escribe siempre igual, con la 6 y la 7 subidas.
 
-<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<A3:minor A3:harmonic:minor>").s("piano")' label="Escuchar La menor natural y luego La menor armónica" />
+## Cómo se hace desde cualquier nota
 
-Entre Fa y Sol♯ queda una **segunda aumentada** (tres semitonos): ese salto le da el sabor "oriental" a la menor armónica.
+1. **Escribe la menor natural.** Si no la recuerdas, escribe la escala mayor de esa misma nota y baja un semitono las notas 3, 6 y 7.
+2. **Para la armónica, sube la nota 7** un semitono.
+3. **Para la melódica, sube la 6 y la 7** un semitono.
+4. **No cambies el nombre de la nota.** Subir un semitono es añadir ♯ a una nota sin nada, o quitarle el ♭ a una que lo tiene. Si♭ subido es Si, no Do♭.
 
-## La menor melódica
+Un atajo para comprobar: la menor melódica es la escala mayor con solo la nota 3 bajada, y la armónica es la mayor con la 3 y la 6 bajadas.
 
-Para suavizar ese salto, la menor melódica sube también el 6.º grado. Queda como una escala mayor con la tercera menor: **La Si Do Re Mi Fa♯ Sol♯**.
+## Tres ejemplos resueltos
 
-<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<A3:harmonic:minor A3:melodic:minor>").s("piano")' label="Escuchar la menor armónica y luego la melódica" />
+**Re menor.** Natural: Re, Mi, Fa, Sol, La, Si♭, Do. La nota 7 es Do y la 6 es Si♭.
+
+- Armónica: Do sube a Do♯ → Re, Mi, Fa, Sol, La, Si♭, **Do♯**.
+- Melódica: además Si♭ sube a Si → Re, Mi, Fa, Sol, La, **Si**, **Do♯**.
+
+<Keyboard low="D4" high="D5" highlight={["D4", "E4", "F4", "G4", "A4", "D5"]} compare={["B4", "C#5"]} labels="name" label="Re menor melódica: Si y Do♯ son las notas subidas" />
+
+**Do menor.** Natural: Do, Re, Mi♭, Fa, Sol, La♭, Si♭. Aquí las dos notas que suben llevan ♭, así que al subir lo pierden.
+
+- Armónica: Si♭ sube a Si → Do, Re, Mi♭, Fa, Sol, La♭, **Si**.
+- Melódica: además La♭ sube a La → Do, Re, Mi♭, Fa, Sol, **La**, **Si**.
+
+<Keyboard low="C4" high="C5" highlight={["C4", "D4", "Eb4", "F4", "G4", "C5"]} compare={["Ab4", "B4"]} labels="name" label="Do menor armónica: La♭ se queda y Si♭ sube a Si" />
+
+**Si menor (el caso difícil).** Natural: Si, Do♯, Re, Mi, Fa♯, Sol, La.
+
+- Armónica: La sube a La♯ → Si, Do♯, Re, Mi, Fa♯, Sol, **La♯**. Se escribe La♯ y no Si♭, porque la nota 7 tiene que llamarse La.
+- Melódica: además Sol sube a Sol♯ → Si, Do♯, Re, Mi, Fa♯, **Sol♯**, **La♯**.
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<D4:harmonic:minor C4:harmonic:minor B3:harmonic:minor>").s("piano")' label="Re, Do y Si menor armónica" />
+
+## Tres escalas que salen de estas
+
+Si tocas las notas de una escala pero empiezas y terminas en otra de sus notas, obtienes una escala con otro color. La prueba te pide escribir tres de ellas.
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<A3:harmonic:minor E4:phrygian:dominant>").s("piano")' label="Las mismas notas: La menor armónica y luego empezando en Mi (Mi frigio dominante)" />
+
+- **Frigio dominante**: la menor armónica empezando en su nota 5. Mi frigio dominante tiene las notas de La menor armónica: Mi, Fa, Sol♯, La, Si, Do, Re. Es el color del flamenco.
+- **Lidio dominante**: la menor melódica empezando en su nota 4. Re lidio dominante tiene las notas de La menor melódica: Re, Mi, Fa♯, Sol♯, La, Si, Do.
+- **Alterada**: la menor melódica empezando en su nota 7. Es la más tensa de las tres.
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<C4:major C4:phrygian:dominant C4:lydian:dominant C4:altered>").s("piano")' label="Desde Do: mayor, frigio dominante, lidio dominante y alterada" />
+
+Para escribirlas desde la nota que te pidan, lo más rápido es partir de la **escala mayor de esa nota** y cambiar unas pocas:
+
+| Escala | Qué le cambias a la escala mayor | Desde Do |
+|--------|----------------------------------|----------|
+| Frigio dominante | Baja las notas 2, 6 y 7 | Do, Re♭, Mi, Fa, Sol, La♭, Si♭ |
+| Lidio dominante | Sube la 4 y baja la 7 | Do, Re, Mi, Fa♯, Sol, La, Si♭ |
+| Alterada | La 2 aparece dos veces (bajada y subida), sube la 4, quita la 5, baja la 6 y la 7 | Do, Re♭, Re♯, Mi, Fa♯, La♭, Si♭ |
+
+Bajar un semitono es añadir ♭ a una nota sin nada, o quitarle el ♯ a una que lo tiene.
+
+**Frigio dominante de Re.** Re mayor: Re, Mi, Fa♯, Sol, La, Si, Do♯. Baja la 2 (Mi → Mi♭), la 6 (Si → Si♭) y la 7 (Do♯ → Do) → Re, **Mi♭**, Fa♯, Sol, La, **Si♭**, **Do**.
+
+**Lidio dominante de Fa.** Fa mayor: Fa, Sol, La, Si♭, Do, Re, Mi. Sube la 4 (Si♭ → Si) y baja la 7 (Mi → Mi♭) → Fa, Sol, La, **Si**, Do, Re, **Mi♭**.
+
+**Alterada de Sol.** Sol mayor: Sol, La, Si, Do, Re, Mi, Fa♯. La 2 dos veces (La♭ y La♯), sube la 4 (Do → Do♯), quita la 5 (Re), baja la 6 (Mi → Mi♭) y la 7 (Fa♯ → Fa) → Sol, **La♭**, **La♯**, Si, **Do♯**, **Mi♭**, **Fa**. La alterada es la única que repite un nombre de nota y se salta otro.
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<D4:phrygian:dominant F4:lydian:dominant G3:altered>").s("piano")' label="Los tres ejemplos: Re frigio dominante, Fa lidio dominante y Sol alterada" />
+
+## Repaso que también entra en la prueba
+
+- **Menor natural desde cualquier nota**: la escala mayor de esa nota con la 3, la 6 y la 7 bajadas.
+- **Relativas** (mismas notas, otra casa): la relativa menor de una tonalidad mayor está tres semitonos más abajo, saltando un nombre de nota. Do mayor → La menor; Mi♭ mayor → Do menor. Al revés, la relativa mayor está tres semitonos más arriba.
+- **Armadura** (el aviso al principio del pentagrama con los ♯ o ♭ de la tonalidad): una tonalidad menor lleva la misma que su relativa mayor. Sol menor lleva los 2 bemoles de Si♭ mayor. Las notas subidas de la armónica y la melódica no van en la armadura.
 
 <details>
-  <summary>¿Y al bajar?</summary>
+  <summary>Para ir más lejos: ¿por qué la alterada tiene dos Re y ningún Sol?</summary>
 
-En la música clásica, la menor melódica baja como la natural (Sol y Fa vuelven a su lugar). En el jazz se usa igual en las dos direcciones, y así la entiende esta prueba: siempre con 6.º y 7.º subidos.
+La alterada se usa sobre un acorde de Do mayor con séptima al que se le mueven todas las notas de adorno. Por eso se piensa como "las notas del acorde (Do, Mi, Si♭) más todo lo que se puede mover": el Re hacia abajo y hacia arriba, el Fa hacia arriba y el La hacia abajo. El Sol desaparece porque sus dos vecinas ya están ocupadas.
 </details>
 
-## Tres modos clave
-
-Como con la mayor y sus modos, puedes tocar estas escalas desde otro grado:
-
-| Modo | Sale de | Desde Do | Sobre qué acorde |
-|------|---------|----------|------------------|
-| **Frigio dominante** (*phrygian dominant*) | 5.º grado de la menor armónica | Do Re♭ Mi Fa Sol La♭ Si♭ | V7 de una tonalidad menor |
-| **Lidio dominante** (*lydian dominant*) | 4.º grado de la menor melódica | Do Re Mi Fa♯ Sol La Si♭ | 7(♯11) |
-| **Alterada** (*altered*) | 7.º grado de la menor melódica | Do Re♭ Re♯ Mi Fa♯ La♭ Si♭ | 7alt (♭9, ♯9, ♯11, ♭13) |
-
-Mi frigio dominante tiene las mismas notas que La menor armónica: es la escala del E7 que resuelve en Am.
-
-<Listen client:visible code={`stack(
-  chord("<E7 Am>").voicing().s("piano"),
-  n("0 1 2 3 4 5 6 7").scale("<E4:phrygian:dominant A4:harmonic:minor>").s("piano")
-)`} label="Escuchar Mi frigio dominante sobre E7 y La menor armónica sobre Am" />
-
-<details>
-  <summary>¿Por qué la alterada se escribe con Re♯ y no con Mi♭?</summary>
-
-La alterada se piensa como las tensiones de un dominante: fundamental, **♭9** (Re♭), **♯9** (Re♯), **3** (Mi), **♯11** (Fa♯), **♭13** (La♭) y **♭7** (Si♭). Por eso tiene dos "Re" y ningún Sol. La app la deletrea así, como `tonal`.
-</details>
-
-<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<C4:lydian:dominant C4:altered>").s("piano")' label="Escuchar Do lidio dominante y luego Do alterada" />
+<Callout tone="info" title="En resumen">
+  A la menor natural le falta la sensible, la nota pegada a la tónica. La menor armónica la consigue subiendo la nota 7, pero deja un escalón de tres semitonos. La menor melódica lo rellena subiendo también la 6. De ellas salen el frigio dominante, el lidio dominante y la alterada, que se escriben cambiando unas pocas notas de la escala mayor.
+</Callout>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Escribir la menor armónica y la melódica desde cualquier tónica, los modos frigio dominante, lidio dominante y alterada, y repasar las armaduras y relativas menores.
+  Escribir la menor armónica y la melódica de Do, Sol, Re, La, Mi, Si, Fa y Si♭; escribir el frigio dominante y el lidio dominante de Do, Sol, Re, La, Mi y Fa, y la alterada de Do, Sol y Fa. También repasas la menor natural, las relativas mayor y menor, y las armaduras de las tonalidades menores.
 </Callout>

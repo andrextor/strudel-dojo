@@ -6,41 +6,138 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Una escala **simétrica** repite el mismo patrón de distancias. La de **tonos enteros** (*whole tone*) son seis tonos seguidos. La **disminuida** alterna tono y semitono (**T-S**) o semitono y tono (**S-T**), con ocho notas. La **cromática** son los doce semitonos. Como se repiten, tienen muy pocas transposiciones distintas.
-</Callout>
+Escucha dos escaleras de notas. La primera la conoces de sobra. En la segunda, todos los peldaños miden exactamente lo mismo.
 
-## Tonos enteros
+<Listen client:visible code='note("c4 d4 e4 f4 g4 a4 b4 c5").s("piano")' label="Primera escalera: la de siempre" />
 
-Seis notas, todas a un tono: **Do Re Mi Fa♯ Sol♯ La♯**. No hay tónica que mande: cualquier nota suena igual de "central", y por eso flota, como en un sueño.
+<Listen client:visible code='note("c4 d4 e4 f#4 g#4 a#4 c5 ~").s("piano")' label="Segunda escalera: todos los peldaños iguales" />
 
-<Keyboard low="C4" high="B4" highlight={["C4", "D4", "E4", "F#4", "G#4", "A#4"]} labels="name" label="Do tonos enteros: Do, Re, Mi, Fa♯, Sol♯, La♯" />
+La segunda flota, como la música de un sueño en una película. Imagina una escalera en la que todos los pisos son idénticos: no sabrías en cuál estás. A estas escalas les pasa eso. Se llaman **simétricas** porque repiten siempre el mismo dibujo de distancias, y por eso ninguna nota suena a casa.
 
-<Listen client:visible code='n("0 1 2 3 4 5 6 5 4 3 2 1").scale("C4:whole:tone").s("piano")' label="Escuchar la escala de tonos enteros desde Do" />
+## Por qué la escala mayor sí tiene casa
 
-Re tonos enteros tiene las mismas notas que Do: solo hay **dos** escalas de tonos enteros distintas (la de Do y la de Re♭). Dentro caben tríadas aumentadas (Do–Mi–Sol♯) y suena sobre dominantes con ♯5.
+Recuerda las dos distancias pequeñas: el **semitono** es la tecla de al lado, blanca o negra, y el **tono** son dos semitonos (te saltas una tecla).
 
-## Disminuida: T-S y S-T
+La escala mayor mezcla tonos y semitonos de forma desigual. Tiene dos semitonos, Mi–Fa y Si–Do, y son ellos los que te dicen dónde estás: el Si, pegado al Do, tira hacia casa. Escucha cómo el final de la primera escalera llega, y el de la segunda no llega a ningún sitio.
 
-| Escala | Patrón | Desde Do | Sobre qué acorde |
-|--------|--------|----------|------------------|
-| Disminuida T-S (*diminished*) | T S T S T S T S | Do Re Mi♭ Fa Sol♭ La♭ La Si | °7 (disminuido) |
-| Disminuida S-T (*half-whole diminished*) | S T S T S T S T | Do Re♭ Mi♭ Mi Fa♯ Sol La Si♭ | 7(♭9) (dominante) |
+<Listen client:visible code='note("<[g4 a4 b4 c5@2] [g#4 a#4 c5 d5@2]>").s("piano")' label="Final con semitono (Si → Do: llega) y final con solo tonos (no llega)" />
 
-Cada una se repite cada tercera menor: Do, Mi♭, Sol♭ y La disminuida T-S son la misma escala. Por eso solo hay **tres** disminuidas distintas. Dentro hay dos acordes °7 entrelazados.
+## La escala de tonos enteros
 
-<Listen client:visible code='n("0 1 2 3 4 5 6 7 8").scale("<C4:diminished C4:half-whole:diminished>").s("piano")' label="Escuchar Do disminuida T-S y luego S-T" />
+Es la segunda escalera: **seis notas, todas a un tono de la siguiente**. Desde Do: Do, Re, Mi, Fa♯, Sol♯, La♯.
+
+<Keyboard low="C4" high="B4" highlight={["C4", "D4", "E4", "F#4", "G#4", "A#4"]} labels="name" label="Tonos enteros desde Do: Do, Re, Mi, Fa♯, Sol♯, La♯" />
+
+Ahora empieza un semitono más arriba, en Re♭, y haz lo mismo:
+
+<Keyboard low="C4" high="B4" highlight={["Db4", "Eb4", "F4", "G4", "A4", "B4"]} labels="name" label="Tonos enteros desde Re♭: Re♭, Mi♭, Fa, Sol, La, Si" />
+
+Mira los dos teclados juntos: **entre los dos usan las 12 teclas**, y ninguna se repite. Por eso solo existen dos escalas de tonos enteros. Si empiezas en Re, caes otra vez en las teclas de la primera; si empiezas en Mi♭, en las de la segunda. Las escalas normales dan doce resultados distintos al cambiarlas de nota de salida (eso es el **transporte**: la misma escala empezando en otra nota); esta solo da dos.
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 5 4 3 2 1").scale("<C4:whole:tone D4:whole:tone>").s("piano")' label="Tonos enteros desde Do y desde Re: las mismas teclas" />
+
+### Cómo se escribe
+
+Tiene seis notas y hay siete nombres de nota, así que un nombre se queda sin usar. En esta app se escribe así:
+
+1. Escribe las tres primeras notas de la escala mayor de la nota que te piden.
+2. Escribe las notas 4, 5 y 6 de esa escala mayor, **cada una subida un semitono**. Subir es añadir ♯ a una nota sin nada, o quitarle el ♭ a una que lo tiene.
+3. La nota 7 no se usa.
+
+| Tonos enteros de | 1 | 2 | 3 | 4 subida | 5 subida | 6 subida |
+|------------------|---|---|---|----------|----------|----------|
+| Do | Do | Re | Mi | Fa♯ | Sol♯ | La♯ |
+| Fa | Fa | Sol | La | Si | Do♯ | Re♯ |
+| Si♭ | Si♭ | Do | Re | Mi | Fa♯ | Sol♯ |
+| Mi♭ | Mi♭ | Fa | Sol | La | Si | Do♯ |
+| La♭ | La♭ | Si♭ | Do | Re | Mi | Fa♯ |
+| Re♭ | Re♭ | Mi♭ | Fa | Sol | La | Si |
+
+## Las escalas disminuidas
+
+La otra forma de hacer una escalera regular es alternar dos peldaños: uno alto y uno bajo, una y otra vez. Salen **ocho notas** y hay dos versiones, según con cuál empieces.
+
+| Escala | Dibujo | Desde Do |
+|--------|--------|----------|
+| Disminuida (tono-semitono) | tono, semitono, tono, semitono… | Do, Re, Mi♭, Fa, Sol♭, La♭, La, Si |
+| Disminuida (semitono-tono) | semitono, tono, semitono, tono… | Do, Re♭, Mi♭, Mi, Fa♯, Sol, La, Si♭ |
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7 8").scale("<C4:diminished C4:half-whole:diminished>").s("piano")' label="Do disminuida tono-semitono y luego semitono-tono" />
+
+Su simetría se ve en el teclado. La disminuida tono-semitono de Do son dos grupos de cuatro notas, y dentro de cada grupo las notas están siempre a tres semitonos:
+
+<Keyboard low="C4" high="B4" highlight={["C4", "Eb4", "Gb4", "A4"]} compare={["D4", "F4", "Ab4", "B4"]} labels="name" label="Do disminuida tono-semitono: un grupo (Do, Mi♭, Sol♭, La) y otro un tono más arriba (Re, Fa, La♭, Si)" />
+
+Como el dibujo se repite cada tres semitonos, la escala de Do, la de Mi♭, la de Sol♭ y la de La tienen las mismas teclas. Solo hay **tres** escalas disminuidas distintas.
+
+### Cómo se escribe
+
+Tiene ocho notas y solo hay siete nombres, así que un nombre se usa dos veces. Parte otra vez de la escala mayor de la nota que te piden:
+
+| Escala | Qué le haces a la escala mayor | Nombre repetido |
+|--------|--------------------------------|-----------------|
+| Tono-semitono | 1, 2, **3 bajada**, 4, **5 bajada**, **6 bajada**, 6, 7 | el de la nota 6 |
+| Semitono-tono | 1, **2 bajada**, **3 bajada**, 3, **4 subida**, 5, 6, **7 bajada** | el de la nota 3 |
+
+Bajar un semitono es añadir ♭ a una nota sin nada, o quitarle el ♯ a una que lo tiene. Comprueba siempre contando en el teclado: los peldaños tienen que alternar 2 y 1 semitonos.
+
+## Tres ejemplos resueltos
+
+**Tonos enteros de Mi♭.** Mi♭ mayor: Mi♭, Fa, Sol, La♭, Si♭, Do, Re. Las tres primeras se quedan: Mi♭, Fa, Sol. La 4, la 5 y la 6 suben: La♭ → La, Si♭ → Si, Do → Do♯. Resultado: **Mi♭, Fa, Sol, La, Si, Do♯**.
+
+**Disminuida (tono-semitono) de Sol.** Sol mayor: Sol, La, Si, Do, Re, Mi, Fa♯. Baja la 3 (Si → Si♭), la 5 (Re → Re♭) y la 6 (Mi → Mi♭), y después de la 6 bajada escribe la 6 normal. Resultado: **Sol, La, Si♭, Do, Re♭, Mi♭, Mi, Fa♯**. Comprobación: 2, 1, 2, 1, 2, 1, 2 semitonos.
+
+<Keyboard low="G3" high="G4" highlight={["G3", "A3", "Bb3", "C4", "Db4", "Eb4", "E4", "F#4"]} labels="name" label="Sol disminuida tono-semitono: Sol, La, Si♭, Do, Re♭, Mi♭, Mi, Fa♯" />
+
+**Disminuida (semitono-tono) de Mi (el caso difícil).** Mi mayor: Mi, Fa♯, Sol♯, La, Si, Do♯, Re♯. Baja la 2 (Fa♯ → Fa) y la 3 (Sol♯ → Sol), escribe la 3 normal (Sol♯), sube la 4 (La → La♯), deja la 5 y la 6 (Si, Do♯) y baja la 7 (Re♯ → Re). Resultado: **Mi, Fa, Sol, Sol♯, La♯, Si, Do♯, Re**. Comprobación: 1, 2, 1, 2, 1, 2, 1 semitonos.
+
+<Listen client:visible code='n("0 1 2 3 4 5 6").scale("Eb4:whole:tone").s("piano")' label="Tonos enteros de Mi♭" />
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7 8").scale("<G3:diminished E4:half-whole:diminished>").s("piano")' label="Sol disminuida tono-semitono y Mi disminuida semitono-tono" />
+
+## Los acordes que viven dentro
+
+Un acorde de tres notas se llama **tríada**: una nota de salida (la fundamental), su tercera y su quinta. Hay dos tríadas "normales" y dos deformadas, y las deformadas son justo las que caben en estas escalas.
+
+| Tríada | Semitonos entre sus notas | Desde Do | Dónde vive |
+|--------|---------------------------|----------|------------|
+| Mayor | 4 + 3 | Do, Mi, Sol | escala mayor |
+| Menor | 3 + 4 | Do, Mi♭, Sol | escala menor |
+| **Aumentada** | 4 + 4 (la quinta estirada un semitono) | Do, Mi, Sol♯ | tonos enteros |
+| **Disminuida** | 3 + 3 (la quinta encogida un semitono) | Do, Mi♭, Sol♭ | disminuidas |
+
+<Listen client:visible code='note("[c4,e4,g4] [c4,e4,g#4] [c4,eb4,g4] [c4,eb4,gb4]").s("piano").slow(2)' label="Do mayor, Do aumentada, Do menor y Do disminuida" />
+
+<Keyboard low="C4" high="B4" highlight={["C4", "E4", "G#4"]} labels="name" label="Do aumentada: Do, Mi, Sol♯" />
+
+<Keyboard low="C4" high="B4" highlight={["C4", "Eb4", "Gb4"]} labels="name" label="Do disminuida: Do, Mi♭, Sol♭" />
+
+Para escribir una tríada aumentada o disminuida:
+
+1. **Pon los tres nombres saltando de uno en uno**: fundamental, tercera, quinta. Desde Re: Re, Fa, La.
+2. **Cuenta semitonos** y ajusta con ♯ o ♭ sin cambiar los nombres. Aumentada: 4 y 4. Disminuida: 3 y 3.
+
+- **Re aumentada**: Re, Fa, La. De Re a Fa hay 3 y hacen falta 4 → Fa♯. De Fa♯ a La hay 3 y hacen falta 4 → La♯. Resultado: Re, Fa♯, La♯.
+- **Si disminuida**: Si, Re, Fa. De Si a Re hay 3 y de Re a Fa hay 3. Resultado: Si, Re, Fa, sin cambiar nada.
+- **Mi♭ disminuida (el caso difícil)**: Mi♭, Sol, Si. De Mi♭ a Sol hay 4 y hacen falta 3 → Sol♭. De Sol♭ a Si hay 5 y hacen falta 3: Si baja dos semitonos → Si𝄫 (doble bemol). Suena como La, pero se escribe Si porque la quinta de Mi tiene que llamarse Si.
+
+Con sostenidos pasa lo mismo hacia arriba: Si aumentada es Si, Re♯, Fa𝄪 (doble sostenido).
+
+## Repaso que también entra en la prueba
+
+- **Pentatónicas y blues**: la pentatónica mayor es la escala mayor sin la 4 y la 7; la menor es la menor natural sin la 2 y la 6; la de blues añade a la menor la nota 5 bajada un semitono.
+- **Intervalos**: cuenta las notas para la primera palabra (tercera, quinta…) y los semitonos para la segunda (mayor, menor, justa, aumentada, disminuida).
 
 <details>
-  <summary>¿Cómo se deletrea una escala de seis u ocho notas?</summary>
+  <summary>Para ir más lejos: la escala cromática</summary>
 
-Con siete letras no hay "una letra por grado": a la de tonos enteros le sobra una letra y a la disminuida le falta una. No hay un deletreo único; la app sigue el de `tonal`, que es el que verás en las respuestas: Do tonos enteros **Do Re Mi Fa♯ Sol♯ La♯** (sin Si), Do disminuida T-S **Do Re Mi♭ Fa Sol♭ La♭ La Si** (La dos veces) y Do disminuida S-T **Do Re♭ Mi♭ Mi Fa♯ Sol La Si♭** (Mi dos veces). La prueba elige tónicas donde ese deletreo no necesita dobles alteraciones.
+La escala **cromática** va tecla por tecla, sin saltarse ninguna: las doce. Es la más simétrica de todas, porque todos sus peldaños miden un semitono, y solo existe una.
 </details>
 
-La **cromática** (*chromatic*) usa las doce notas: es simétrica en cada semitono y sirve para notas de paso.
-
-<Listen client:visible code='n("0 1 2 3 4 5 6 7 8 9 10 11 12").scale("C4:chromatic").s("piano")' label="Escuchar la escala cromática desde Do" />
+<Callout tone="info" title="En resumen">
+  Una escala simétrica repite siempre el mismo dibujo de distancias, así que ninguna nota suena a casa. La de tonos enteros tiene seis notas a un tono y solo hay dos distintas. Las disminuidas alternan tono y semitono, tienen ocho notas y solo hay tres distintas. Dentro de la primera vive la tríada aumentada (4 + 4 semitonos) y dentro de las segundas la disminuida (3 + 3).
+</Callout>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Escribir la escala de tonos enteros y las dos disminuidas desde las tónicas de la prueba, repasar pentatónicas, deletrear tríadas disminuidas y aumentadas, e identificar intervalos.
+  Escribir la escala de tonos enteros de Do, Fa, Si♭, Mi♭, La♭ y Re♭; escribir las dos disminuidas (tono-semitono y semitono-tono) de Do, Sol, Re, La y Mi; y escribir tríadas aumentadas y disminuidas desde cualquier nota, incluidas las que necesitan doble bemol o doble sostenido. También repasas las pentatónicas y el blues, y nombrar intervalos subiendo y bajando.
 </Callout>
