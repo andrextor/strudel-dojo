@@ -1,6 +1,6 @@
 import { DEGREE_NAME_ES, SCALE_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote, noteTag } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import { spellScale } from '../../theory/scales.ts'
 import { normalizeText } from '../grade.ts'
 import type { Generator } from '../types.ts'
@@ -54,7 +54,7 @@ export const scaleDegree: Generator<Params> = {
         key: `scale-degree:${tonic}:${type}:${degree}:name`,
         generator: 'scale-degree',
         skill: 'scale-degrees',
-        prompt: `¿Cómo se llama el grado ${degree} de ${formatNote(tonic, 'latin')} ${typeEs}?`,
+        prompt: `¿Cómo se llama el grado ${degree} de ${noteTag(tonic)} ${typeEs}?`,
         input: { kind: 'text', placeholder: 'p. ej. dominante' },
         answer: { kind: 'text', accepted: [normalizeText(name)] },
         explanation: `El grado ${degree} se llama ${name}: ${DEGREE_WHY[degree] ?? ''}. El nombre es el mismo en cualquier escala mayor.`,
@@ -65,7 +65,7 @@ export const scaleDegree: Generator<Params> = {
       key: `scale-degree:${tonic}:${type}:${degree}:note`,
       generator: 'scale-degree',
       skill: 'scale-degrees',
-      prompt: `¿Qué nota es el grado ${degree} de ${formatNote(tonic, 'latin')} ${typeEs}?`,
+      prompt: `¿Qué nota es el grado ${degree} de ${noteTag(tonic)} ${typeEs}?`,
       input: {
         kind: 'note',
         via: ['text', 'keyboard'],
@@ -74,7 +74,7 @@ export const scaleDegree: Generator<Params> = {
         ),
       },
       answer: { kind: 'pitch-classes', notes: [note], spelling: 'strict' },
-      explanation: `${formatNote(tonic, 'latin')} ${typeEs}: ${notes.map((n) => noteTag(n)).join(', ')}. La nota número ${degree} es ${noteTag(note)}.`,
+      explanation: `${noteTag(tonic)} ${typeEs}: ${notes.map((n) => noteTag(n)).join(', ')}. La nota número ${degree} es ${noteTag(note)}.`,
     }
   },
 }

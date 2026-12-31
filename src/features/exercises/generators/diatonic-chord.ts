@@ -1,5 +1,5 @@
 import { diatonicTriads } from '../../theory/chords.ts'
-import { formatNote, noteTag } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { chordLabel, MAJOR_TONICS, MINOR_TONICS } from './_shared.ts'
 
@@ -33,7 +33,7 @@ function diatonic(mode: 'major' | 'minor'): Generator<Params> {
       const triads = diatonicTriads(tonic, mode) ?? []
       const target = rng.pick(triads)
       const others = rng.shuffle(triads.filter((t) => t.degree !== target.degree)).slice(0, 3)
-      const keyName = `${formatNote(tonic, 'latin')} ${modeEs}`
+      const keyName = `${noteTag(tonic)} ${modeEs}`
       const label = (t: (typeof triads)[number]) => chordLabel(t.root, t.quality)
       const askChord = rng.next() < 0.5
       const correct = askChord ? label(target) : target.roman

@@ -44,7 +44,7 @@ Calibrado para quien ya leyó partitura: va rápido y rellena huecos. Tiene prue
 | Tema | Teoría | Strudel |
 |------|--------|---------|
 | T01 Tríadas | Mayor, menor, disminuida, aumentada: construcción por terceras y por intervalos desde la raíz. | `note("[c,e,g]")`, `chord("C Am F G")`. |
-| T02 Inversiones y voicings | Fundamental, 1.ª y 2.ª inversión, cifrado con barra (C/E), voicings cerrados/abiertos, formas CAGED en guitarra. | `.voicing()`, `anchor`, `mode`. |
+| T02 Inversiones y disposición | Fundamental, 1.ª y 2.ª inversión, cifrado con barra (C/E), voicings cerrados/abiertos, formas CAGED en guitarra. | `.voicing()`, `anchor`, `mode`. |
 | T03 Campo armónico mayor | I ii iii IV V vi vii°, cifrado romano y americano, calidad por grado. | `n("0 3 4 0").chord(...)` / progresiones con `<>`. |
 | T04 Campo armónico menor | i ii° III iv v VI VII en menor natural; por qué aparece el V mayor (adelanto de M09). | `arp`, `struct`, patrones de acompañamiento. |
 

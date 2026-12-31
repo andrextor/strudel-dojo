@@ -1,6 +1,6 @@
 import { SCALE_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote, noteTag } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import { relativeMajor, spellScale } from '../../theory/scales.ts'
 import type { Generator } from '../types.ts'
 import { MAJOR_TONICS, MINOR_TONICS } from './_shared.ts'
@@ -22,7 +22,7 @@ function recipe(tonic: string, type: string): string {
   }
   const major = type === 'minor' ? relativeMajor(tonic) : null
   return major
-    ? ` Son las notas de su relativa mayor, ${formatNote(major, 'latin')} mayor, empezando en ${formatNote(tonic, 'latin')}.`
+    ? ` Son las notas de su relativa mayor, ${noteTag(major)} mayor, empezando en ${noteTag(tonic)}.`
     : ''
 }
 
@@ -68,7 +68,7 @@ export function scaleSpellingFor(
         key: `${id}:${tonic}:${type}`,
         generator: id,
         skill,
-        prompt: `Escribe la escala ${typeEs} de ${formatNote(tonic, 'latin')}.`,
+        prompt: `Escribe la escala ${typeEs} de ${noteTag(tonic)}.`,
         input: {
           kind: 'note-set',
           via: ['text', 'keyboard'],
@@ -77,7 +77,7 @@ export function scaleSpellingFor(
           spellAll,
         },
         answer: { kind: 'pitch-classes', notes, spelling: 'strict' },
-        explanation: `${formatNote(tonic, 'latin')} ${typeEs}: ${notes.map((n) => noteTag(n)).join(' ')}.${recipe(tonic, type)}`,
+        explanation: `${noteTag(tonic)} ${typeEs}: ${notes.map((n) => noteTag(n)).join(' ')}.${recipe(tonic, type)}`,
       }
     },
   }

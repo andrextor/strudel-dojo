@@ -31,7 +31,7 @@ Se entrega sola para validar el molde antes de aplicarlo a las otras 39.
 
 ### E1 · Cimientos — `feat/p19-foundations`
 
-- [ ] `02-content-model.md`: la sección "Reglas para escribir lecciones" apunta al spec 11; documentar los componentes nuevos.
+- [x] `02-content-model.md`: la sección "Reglas para escribir lecciones" apunta al spec 11; documentar los componentes nuevos.
 - [x] `CircleOfFifths` (estático, mayores fuera y menores dentro, resaltado opcional).
 - [x] `BeatGrid` (cuadrícula `●/·` de ocho pasos).
 - [x] `Envelope` (dibujo ADSR).
@@ -41,83 +41,83 @@ Se entrega sola para validar el molde antes de aplicarlo a las otras 39.
 
 ### E2 · M01 — `feat/p19-m01`
 
-- [ ] T01 Notas y alteraciones: orientación en el teclado; dobles alteraciones en el cuerpo.
-- [ ] T02 Tonos y semitonos: el conteo sale del desplegable, con tres ejemplos numerados; audio de la escala cromática.
-- [ ] T04 Ritmo y métrica: lección alrededor de la cuadrícula de ocho pasos; un audio por concepto.
-- [ ] Decidir si la prueba de T03 debe seguir incluyendo aumentadas y disminuidas (hoy `interval-name` no filtra `qualities` en `test`).
+- [x] T01 Notas y alteraciones: orientación en el teclado; dobles alteraciones en el cuerpo.
+- [x] T02 Tonos y semitonos: el conteo sale del desplegable, con tres ejemplos numerados; audio de la escala cromática.
+- [x] T04 Ritmo y métrica: lección alrededor de la cuadrícula de ocho pasos; un audio por concepto.
+- [x] Decidir si la prueba de T03 debe seguir incluyendo aumentadas y disminuidas (hoy `interval-name` no filtra `qualities` en `test`).
 
 ### E3 · M02 — `feat/p19-m02`
 
-- [ ] T01 Escala mayor: procedimiento de tres pasos; ejemplos Sol, Fa y Mi♭; corregir el pie del diapasón.
-- [ ] T02 Armaduras y círculo: círculo dibujado; los dos sentidos de la pregunta; armadura de las menores en el cuerpo.
-- [ ] T03 Grados: gancho del 7.º grado; origen de los nombres; dos tonalidades.
-- [ ] T04 Relativa menor: un solo método; comparar La mayor con La menor; ejemplos Re, Si y Sol menor.
+- [x] T01 Escala mayor: procedimiento de tres pasos; ejemplos Sol, Fa y Mi♭; corregir el pie del diapasón.
+- [x] T02 Armaduras y círculo: círculo dibujado; los dos sentidos de la pregunta; armadura de las menores en el cuerpo.
+- [x] T03 Grados: gancho del 7.º grado; origen de los nombres; dos tonalidades.
+- [x] T04 Relativa menor: un solo método; comparar La mayor con La menor; ejemplos Re, Si y Sol menor.
 
 ### E4 · M03 — `feat/p19-m03`
 
-- [ ] T01 Tríadas: receta en semitonos; cuatro ejemplos fuera de Do; corregir "Si♭𝄫".
-- [ ] T02 Inversiones: algoritmo para hallar la fundamental; inversiones de menores y disminuida.
-- [ ] T03 Campo armónico mayor: construirlo; patrón; ejemplo inverso.
-- [ ] T04 Campo armónico menor: filas alineadas; Mi menor y Re menor.
-- [ ] `m03.json`: `goal` de T02 y T04 según lo que se enseña y se evalúa.
+- [x] T01 Tríadas: receta en semitonos; cuatro ejemplos fuera de Do; corregir "Si♭𝄫".
+- [x] T02 Inversiones: algoritmo para hallar la fundamental; inversiones de menores y disminuida.
+- [x] T03 Campo armónico mayor: construirlo; patrón; ejemplo inverso.
+- [x] T04 Campo armónico menor: filas alineadas; Mi menor y Re menor.
+- [x] `m03.json`: `goal` de T02 y T04 según lo que se enseña y se evalúa.
 
 ### E5 · M04 — `feat/p19-m04`
 
-- [ ] T01 Funciones: tres finales; suplentes; ejemplos en Sol y Fa; el tritono pasa a "Para ir más lejos".
-- [ ] T02 Cadencias: la misma frase con cuatro finales; árbol de decisión para la prueba de oído.
-- [ ] T03 Progresiones: corregir la frase de funciones; método acordes → romanos; blues en tres renglones.
-- [ ] T04 Armonizar: comprobar `harmonize-note` contra la tabla "I o IV" y alinear lección y generador.
-- [ ] `m04.json`: `goal` de T02.
+- [x] T01 Funciones: tres finales; suplentes; ejemplos en Sol y Fa; el tritono pasa a "Para ir más lejos".
+- [x] T02 Cadencias: la misma frase con cuatro finales; árbol de decisión para la prueba de oído.
+- [x] T03 Progresiones: corregir la frase de funciones; método acordes → romanos; blues en tres renglones.
+- [x] T04 Armonizar: comprobar `harmonize-note` contra la tabla "I o IV" y alinear lección y generador.
+- [x] `m04.json`: `goal` de T02.
 
 ### E6 · M05 — `feat/p19-m05`
 
-- [ ] T01 Transportar por intervalo: sin "letras"; tabla de los seis intervalos; explicaciones de `m05.ts`.
-- [ ] T02 Entre tonalidades: capo e instrumentos con imagen y audio. Decidir con el dueño si se parte en dos temas (cambia el currículo: si se parte, actualizar los specs 01 y 05).
-- [ ] T03 Modulación: regla portable; tres ejemplos; corregir "cambio de camión".
-- [ ] T04 Círculo como mapa: círculo dibujado; receta del ii–V; los encadenados a "Para ir más lejos".
+- [x] T01 Transportar por intervalo: sin "letras"; tabla de los seis intervalos; explicaciones de `m05.ts`.
+- [x] T02 Entre tonalidades: capo e instrumentos con imagen y audio. Decidir con el dueño si se parte en dos temas (cambia el currículo: si se parte, actualizar los specs 01 y 05).
+- [x] T03 Modulación: regla portable; tres ejemplos; corregir "cambio de camión".
+- [x] T04 Círculo como mapa: círculo dibujado; receta del ii–V; los encadenados a "Para ir más lejos".
 
 ### E7 · M06 — `feat/p19-m06`
 
-- [ ] T01 Rotaciones: demostración con bajo fijo; "escala madre"; siete audios.
-- [ ] T02 Nota característica: dos familias; procedimiento; ejemplos en Fa, Sol y La.
-- [ ] T03 Modos paralelos: siete audios sobre Do; árbol para el oído.
-- [ ] T04 Progresiones modales: las cinco suenan; glosa de ♭VII; mini-sección de dictado.
+- [x] T01 Rotaciones: demostración con bajo fijo; "escala madre"; siete audios.
+- [x] T02 Nota característica: dos familias; procedimiento; ejemplos en Fa, Sol y La.
+- [x] T03 Modos paralelos: siete audios sobre Do; árbol para el oído.
+- [x] T04 Progresiones modales: las cinco suenan; glosa de ♭VII; mini-sección de dictado.
 
 ### E8 · M07 — `feat/p19-m07`
 
-- [ ] T01 Séptimas: tres tipos primero; lectura de símbolos; G7, Dmaj7 y Bø7.
-- [ ] T02 Campo con séptimas: porqué del V7 en el cuerpo; pregunta inversa.
-- [ ] T03 Notas de color: par mínimo antes de nombrar; decidir qué hacer con el ♯11 del IV en `tension-available`.
-- [ ] T04 Conducción de voces: notas guía solas; ii–V–I en Fa y Si♭.
+- [x] T01 Séptimas: tres tipos primero; lectura de símbolos; G7, Dmaj7 y Bø7.
+- [x] T02 Campo con séptimas: porqué del V7 en el cuerpo; pregunta inversa.
+- [x] T03 Notas de color: par mínimo antes de nombrar; decidir qué hacer con el ♯11 del IV en `tension-available`.
+- [x] T04 Conducción de voces: notas guía solas; ii–V–I en Fa y Si♭.
 
 ### E9 · M08 — `feat/p19-m08`
 
-- [ ] T01 Dominantes secundarias: receta y su inversa; ejemplos en Sol y Fa.
-- [ ] T02 Intercambio modal: paralela frente a relativa; ejemplos en Sol y Re; audio de ♭III.
-- [ ] T03 Sustitución tritonal: ortografía; reloj de 12 notas; la cadena con antes y después.
-- [ ] T04 Disminuidos de paso: definir cromatismo; el caso descendente suena; tabla.
+- [x] T01 Dominantes secundarias: receta y su inversa; ejemplos en Sol y Fa.
+- [x] T02 Intercambio modal: paralela frente a relativa; ejemplos en Sol y Re; audio de ♭III.
+- [x] T03 Sustitución tritonal: ortografía; reloj de 12 notas; la cadena con antes y después.
+- [x] T04 Disminuidos de paso: definir cromatismo; el caso descendente suena; tabla.
 
 ### E10 · M09 — `feat/p19-m09`
 
-- [ ] T01 Menores: cadena problema → solución con audio; receta en tres tonalidades; quitar la mención a `tonal`.
-- [ ] T02 Pentatónicas y blues: teclas negras; una caja visible; ejemplos Sol, Mi menor y Mi blues.
-- [ ] T03 Simétricas: dos teclados; repaso de tríada aumentada y disminuida con audio.
-- [ ] T04 Escala-acorde: dos reglas con par mínimo; resolver la contradicción dórico/eólico.
-- [ ] Revisar con el dueño el peso de alterada y lidio dominante en las pruebas.
+- [x] T01 Menores: cadena problema → solución con audio; receta en tres tonalidades; quitar la mención a `tonal`.
+- [x] T02 Pentatónicas y blues: teclas negras; una caja visible; ejemplos Sol, Mi menor y Mi blues.
+- [x] T03 Simétricas: dos teclados; repaso de tríada aumentada y disminuida con audio.
+- [x] T04 Escala-acorde: dos reglas con par mínimo; resolver la contradicción dórico/eólico.
+- [x] Revisar con el dueño el peso de alterada y lidio dominante en las pruebas.
 
 ### E11 · M10 — `feat/p19-m10`
 
-- [ ] T01 Forma y motivo: las formas suenan; enseñar a leer el formato de la prueba.
-- [ ] T02 Capas: sumar capas de una en una; unificar "golpes por compás" en lección y generador; quitar o enseñar "tresillo cubano" y "contratiempo".
-- [ ] T03 Timbre: cuatro ondas sobre la misma nota; un audio por etapa del ADSR, filtro y efecto; dibujo.
-- [ ] T04 Tensión: mini-pieza de ocho compases; corregir la glosa de *drop*; alinear "Para la prueba" con `tension-device`.
-- [ ] `m10.json`: `goal` de T02.
+- [x] T01 Forma y motivo: las formas suenan; enseñar a leer el formato de la prueba.
+- [x] T02 Capas: sumar capas de una en una; unificar "golpes por compás" en lección y generador; quitar o enseñar "tresillo cubano" y "contratiempo".
+- [x] T03 Timbre: cuatro ondas sobre la misma nota; un audio por etapa del ADSR, filtro y efecto; dibujo.
+- [x] T04 Tensión: mini-pieza de ocho compases; corregir la glosa de *drop*; alinear "Para la prueba" con `tension-device`.
+- [x] `m10.json`: `goal` de T02.
 
 ### E12 · Cierre — `feat/p19-closure`
 
-- [ ] Vaciar la lista de excepciones del test de contenido.
+- [x] Vaciar la lista de excepciones del test de contenido.
 - [ ] Recorrido de punta a punta con el perfil del dueño y el de su hijo.
-- [ ] `01-curriculum.md` y `README.md` si algún título, meta o tema cambió.
+- [x] `01-curriculum.md` y `README.md` si algún título, meta o tema cambió.
 
 ## Aceptación
 
@@ -136,4 +136,17 @@ Se entrega sola para validar el molde antes de aplicarlo a las otras 39.
 
 ## Desviaciones
 
-(Se llena durante la ejecución.)
+- **Una sola rama.** El dueño pidió todo en `feat/p19-clear-lessons`, con un commit por entrega, en vez de una rama y un PR por módulo. Por eso no hubo aprobación del dueño módulo a módulo: su lectura queda pendiente para todas las lecciones.
+- **Notación.** En vez de pasar la notación a cada generador, los generadores escriben las notas como `{{C#4}}` (`noteTag`) y la pantalla las convierte con `localizeQuestion` (`features/exercises/format.ts`). Los símbolos de acorde (C, Dm7) siguen en letras.
+- **Lista de excepciones del test.** Existió durante la ejecución y terminó vacía; el test final revisa las 40 lecciones sin excepciones.
+- **`<Listen>` muestra su rótulo.** Antes solo lo oían los lectores de pantalla.
+- **M01-T03, prueba.** Sigue incluyendo aumentadas y disminuidas; la lección las enseña en el cuerpo.
+- **M03-T02** pasó a llamarse "Inversiones y disposición".
+- **M04-T04.** `harmonize-note` solo pregunta los grados 2, 3, 4, 6 y 7, así que la respuesta siempre es única; la lección lo dice y conserva "I o IV" e "I o V" para los grados 1 y 5.
+- **M05-T02** no se partió en dos temas: sigue siendo uno, con tres partes.
+- **M07-T03.** `tension-available` toma 9, 11 y 13 de la escala, así que el 11 del IV es en realidad ♯11; la lección lo avisa y la lógica no cambió. Las respuestas siguen diciendo "Disponible" y "Evitada".
+- **M09.** El peso de la escala alterada y la lidia dominante en las pruebas no cambió.
+- **`key-signature`** solo pregunta tonalidad → armadura, y las tonalidades llegan hasta seis alteraciones aunque la mezcla diga siete. La lección enseña los dos sentidos.
+- **Canciones ancla.** Se usan Cumpleaños feliz, Estrellita, la Marcha nupcial, La primavera, la Quinta de Beethoven, la Pequeña serenata nocturna, Los Picapiedra, Over the Rainbow, Let It Be, Stand by Me, Despacito y Oye como va. Se escribieron de memoria; no se contrastaron con una partitura.
+- **Sin escuchar.** Cada fragmento de audio se evalúa en el test, pero nadie lo ha oído todavía, y las páginas solo se revisaron por muestreo en el navegador.
+- **Pendiente de lógica, fuera de alcance:** en `layer-role` el bajo con `*2` cambia de fundamental dos veces por compás mientras los acordes cambian una.

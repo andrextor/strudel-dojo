@@ -4,7 +4,7 @@ import type { Rng } from '../../../lib/random.ts'
 import type { TriadQuality } from '../../theory/chords.ts'
 import { SCALE_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote, noteTag } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import { characteristicNote, spellScale } from '../../theory/scales.ts'
 import type { Generator } from '../types.ts'
 import {
@@ -46,7 +46,7 @@ const DIFFERS: Record<Mode, string> = {
   locrian: 'bajan la 2.ª, la 3.ª, la 5.ª, la 6.ª y la 7.ª',
 }
 const pc = (n: string) => noteTag(n)
-const latin = (n: string) => formatNote(n, 'latin')
+const latin = (n: string) => noteTag(n)
 const spelled = (notes: readonly string[]) => notes.map(pc).join(' ')
 
 interface ModeParams {

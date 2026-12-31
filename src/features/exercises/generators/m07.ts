@@ -4,7 +4,7 @@ import { Chord, Key, Note } from 'tonal'
 import { diatonicChords } from '../../theory/chords.ts'
 import { CHORD_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote, noteTag } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { choiceQuestion, chordAudio, keyName, MAJOR_TONICS, prettySymbol } from './_shared.ts'
 import { erase, type Registered } from './erase.ts'
@@ -29,7 +29,7 @@ const american = (notes: readonly string[]) => notes.map((n) => noteTag(n)).join
 // "Re menor séptima (Dm7)": the chord as the app names it.
 function seventhLabel(symbol: string): string {
   const c = Chord.get(symbol)
-  return `${formatNote(c.tonic ?? '', 'latin')} ${CHORD_TYPE_ES[c.type] ?? c.type} (${prettySymbol(symbol)})`
+  return `${noteTag(c.tonic ?? '')} ${CHORD_TYPE_ES[c.type] ?? c.type} (${prettySymbol(symbol)})`
 }
 
 // One double accidental (C°7 → B𝄫) is part of the lesson; more (G♭°7) is noise.

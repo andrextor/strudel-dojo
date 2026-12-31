@@ -2,7 +2,7 @@ import { Chord, Note } from 'tonal'
 import type { Rng } from '../../../lib/random.ts'
 import { isTriadQuality, type TriadQuality, triadSymbol } from '../../theory/chords.ts'
 import { CHORD_TYPE_ES } from '../../theory/es.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { formatNote, noteTag } from '../../theory/notes.ts'
 import type { Question } from '../types.ts'
 
 // Pitch-class pools by accidental policy. Naturals first so "none" is a subset.
@@ -111,7 +111,7 @@ export function chordLabel(
 ): string {
   const symbol = `${formatNote(root, 'american')}${triadSymbol('', quality)}`
   const slash = inversion === 0 ? '' : `/${formatNote(bass, 'american')}`
-  return `${formatNote(root, 'latin')} ${CHORD_TYPE_ES[quality] ?? quality}${INVERSION_ES[inversion] ?? ''} (${symbol}${slash})`
+  return `${noteTag(root)} ${CHORD_TYPE_ES[quality] ?? quality}${INVERSION_ES[inversion] ?? ''} (${symbol}${slash})`
 }
 
 export function parseQualities(raw: unknown): TriadQuality[] | null {
@@ -154,4 +154,4 @@ export const chordAudio = (notes: readonly string[], octave = 3) =>
   `[${voiceUp(notes, octave).map(strudelNote).join(',')}]`
 
 export const keyName = (tonic: string, mode: 'major' | 'minor' = 'major') =>
-  `${formatNote(tonic, 'latin')} ${mode === 'major' ? 'mayor' : 'menor'}`
+  `${noteTag(tonic)} ${mode === 'major' ? 'mayor' : 'menor'}`

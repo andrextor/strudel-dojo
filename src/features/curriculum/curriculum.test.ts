@@ -330,16 +330,12 @@ test('theory questions show no code', () => {
   }
 })
 
-// Spec 11 (lesson pedagogy). Lessons still waiting for their rewrite are listed here; P19
-// removes each one as it is rewritten, and the list ends empty.
-const NOT_YET_CLEAR = new Set<string>([
-])
+// Spec 11 (lesson pedagogy): plain words, and something to hear before the first heading.
 const BANNED_WORDS =
   /\bletras?\b|\bdeletre\w*|avoid note|cuatriada|enharm|reharm|`tonal`|\bStrudel\b|En 30 segundos/i
 
-test('rewritten theory lessons follow the pedagogy spec', () => {
+test('theory lessons follow the pedagogy spec', () => {
   for (const file of readdirSync(lessonsDir).filter((f) => f.endsWith('.mdx'))) {
-    if (NOT_YET_CLEAR.has(file)) continue
     const mdx = readFileSync(`${lessonsDir}/${file}`, 'utf8')
     const body = mdx
       .split('\n')
