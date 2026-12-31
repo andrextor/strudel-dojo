@@ -56,3 +56,17 @@ test('spellAll depends on the exercise params, never on the single question', ()
   // The full tonic pool includes F♯ and G♭ major, so even C major asks on every key.
   assert.deepEqual(flags({ scales: ['major'] }), new Set([true]))
 })
+
+test('interval and semitone questions never use double sharps or flats', () => {
+  const cases = [
+    { generator: 'interval-name', params: { maxInterval: '8P', direction: 'both' } },
+    { generator: 'interval-build', params: { maxInterval: '8P' } },
+    { generator: 'semitone-count', params: { maxSemitones: 12 } },
+  ]
+  for (const entry of cases) {
+    for (let i = 0; i < 400; i++) {
+      const q = generateQuestion({ ...entry, weight: 1 }, `double:${i}`, new Set())
+      assert.ok(!/##|bb/.test(`${q.prompt} ${q.explanation}`), `${entry.generator}: ${q.prompt}`)
+    }
+  }
+})

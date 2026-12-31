@@ -3,7 +3,7 @@ import { needsRareSpelling } from '../../theory/instruments.ts'
 import { formatInterval, intervalSteps, transposeNote } from '../../theory/intervals.ts'
 import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
-import { INTERVAL_CATALOG, notePool } from './_shared.ts'
+import { INTERVAL_CATALOG, rootsFor } from './_shared.ts'
 
 interface Params {
   maxInterval: string
@@ -31,9 +31,8 @@ export const intervalBuild: Generator<Params> = {
       if (semis < 1 || semis > maxSemis) return false
       return params.qualities === null || params.qualities.includes(Interval.get(name).q)
     })
-    const roots = notePool('all')
     const interval = rng.pick(pool)
-    const root = rng.pick(roots)
+    const root = rng.pick(rootsFor(interval))
     const result = transposeNote(root, interval) ?? root
     const resultPc = result.replace(/-?\d+$/, '')
     return {
@@ -46,7 +45,7 @@ export const intervalBuild: Generator<Params> = {
         kind: 'note',
         via: ['text', 'keyboard', 'fretboard'],
         spellAll: needsRareSpelling(
-          pool.flatMap((i) => roots.map((r) => transposeNote(r, i) ?? r)),
+          pool.flatMap((i) => rootsFor(i).map((r) => transposeNote(r, i) ?? r)),
         ),
       },
       answer: { kind: 'pitch-classes', notes: [resultPc], spelling: 'strict' },
