@@ -208,7 +208,24 @@ export async function playOnce(code: string, { slow = 1, firstOnly = false }: On
   return null
 }
 
-export function playMidiNotes(midis: readonly number[]) {
-  if (midis.length === 0) return Promise.resolve(null)
-  return playOnce(`note("[${midis.join(',')}]").s("piano")`)
+const TAP_SECONDS = 0.8
+const TAP_LEAD = 0.02 // the sampler drops a note whose start time has already passed
+
+// Instrument taps skip the pattern evaluation, so the key sounds as soon as it is pressed.
+// A single tap cuts the previous one: its tail would blur the next note.
+export async function playMidiNotes(midis: readonly number[]) {
+  if (midis.length === 0) return null
+  unlockAudio()
+  hushAll()
+  const engine = await getEngine()
+  await engine.sounds
+  const cut = midis.length === 1 ? { cut: 1 } : {}
+  for (const note of midis) {
+    void engine.modules.webaudio.superdough(
+      { note, s: 'piano', clip: 1, release: 0.1, ...cut },
+      engine.getTime() + TAP_LEAD,
+      TAP_SECONDS,
+    )
+  }
+  return null
 }
