@@ -332,7 +332,7 @@ test('theory questions show no code', () => {
 
 // Spec 11 (lesson pedagogy): plain words, and something to hear before the first heading.
 const BANNED_WORDS =
-  /\bletras?\b|\bdeletre\w*|avoid note|cuatriada|enharm|reharm|`tonal`|\bStrudel\b|En 30 segundos/i
+  /\bletras?\b|\bcalidad(es)?\b|\bdeletre\w*|avoid note|cuatriada|enharm|reharm|`tonal`|\bStrudel\b|En 30 segundos/i
 
 test('theory lessons follow the pedagogy spec', () => {
   for (const file of readdirSync(lessonsDir).filter((f) => f.endsWith('.mdx'))) {
@@ -351,6 +351,12 @@ test('theory lessons follow the pedagogy spec', () => {
     )
     assert.ok((body.match(/<Listen/g) ?? []).length >= 4, `${file} needs at least four <Listen>`)
     assert.ok(body.includes('title="En resumen"'), `${file} must end with "En resumen"`)
+  }
+})
+
+test('no topic goal says "calidad"', () => {
+  for (const m of modules) {
+    for (const t of m.topics) assert.ok(!/calidad/i.test(t.goal), `${t.id} goal says "calidad"`)
   }
 })
 

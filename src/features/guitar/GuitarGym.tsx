@@ -819,7 +819,7 @@ export default function GuitarGym() {
                   value={arpQualities}
                   options={[
                     ['mm', 'Mayores y menores'],
-                    ['all', 'Las cuatro calidades'],
+                    ['all', 'Los cuatro tipos'],
                   ]}
                   onChange={(v) => setArpQualities(v as 'mm' | 'all')}
                 />

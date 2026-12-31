@@ -135,7 +135,7 @@
     {
       "id": "M01-T03",
       "title": "Intervalos",
-      "goal": "Nombrar cualquier intervalo hasta la octava por número y calidad, en papel, teclado, diapasón y de oído.",
+      "goal": "Ponerle nombre a la distancia entre dos notas (tercera mayor, quinta justa…) hasta la octava, en papel, teclado, diapasón y de oído.",
       "lesson": "m01-t03",
       "skills": ["interval-quality", "interval-ear"],
       "practice": {

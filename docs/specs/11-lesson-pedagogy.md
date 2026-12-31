@@ -54,7 +54,7 @@ Un adulto que retoma la música después de años y su hijo. Los dos leen en esp
 |-------------|----------|----------------------|
 | letras, "cuenta letras" | nombres de nota, "cuenta las notas" | "Do, Re, Mi… cada uno cuenta una vez, lleve ♯, ♭ o nada" |
 | deletreo, deletrear | cómo se escribe, escribir las notas | — |
-| calidad | tipo (mayor, menor, justa…) | "los libros lo llaman *calidad*; no significa mejor ni peor, sino qué tamaño exacto tiene" |
+| calidad | tipo, o directamente "grande o pequeña" | No se escribe nunca, ni como glosa: el dueño la rechazó dos veces. Tampoco en metas, títulos ni ejercicios |
 | mayor / menor (intervalos) | se mantienen | "mayor = la grande; menor = la pequeña, un semitono menos" |
 | justa | se mantiene | "justa = exacta: la 4.ª, la 5.ª y la 8.ª tienen un solo tamaño normal" |
 | aumentada / disminuida | se mantienen | "estirada un semitono / encogida un semitono" |
@@ -117,7 +117,7 @@ La versión actual es correcta pero es un algoritmo de clasificación: nunca dic
 1. **Gancho: cerca y lejos.** Dos `<Listen>`: Do–Re ("pegaditas") y Do–Sol ("lejos"). Sin nombres todavía.
 2. **Primera palabra: cuenta las notas.** Las notas son escalones. Subes de Do a Mi pisando Do, Re, Mi: tres escalones, así que es una **tercera**. Se cuenta la de salida, igual que al contar los pisos de un edificio. Tabla corta: 2 notas = segunda … 8 = octava. `<Keyboard>` con los escalones numerados y `<Staff>` para verlos como líneas y espacios. Aquí los ♯ y ♭ no cambian nada, **porque el nombre de la nota es el mismo**: Sol y Sol♭ son las dos "Sol".
 3. **El problema: dos terceras que no suenan igual.** `<Listen>` de Do–Mi y de Re–Fa. Las dos abarcan tres notas, pero en el teclado Do–Mi son 4 teclas de distancia y Re–Fa son 3, porque entre Mi y Fa no hay tecla negra. De ahí sale la segunda palabra.
-4. **Segunda palabra: grande o pequeña.** La tercera de 4 semitonos es la **mayor** (la grande); la de 3 es la **menor** (la pequeña). No es mejor ni peor: es un tamaño. Una sola vez, entre paréntesis: "los libros llaman a esta segunda palabra *calidad*". La mayor suena más abierta y la menor más recogida: par mínimo con `<Listen>`.
+4. **Segunda palabra: grande o pequeña.** La tercera de 4 semitonos es la **mayor** (la grande); la de 3 es la **menor** (la pequeña). No es mejor ni peor: es un tamaño. La palabra "calidad" no aparece. La mayor suena más abierta y la menor más recogida: par mínimo con `<Listen>`.
 5. **Las que tienen un solo tamaño: justas.** La 4.ª, la 5.ª y la 8.ª no tienen versión grande y pequeña; su tamaño normal se llama **justa** (exacta).
 6. **La regla de medir: desde Do, solo teclas blancas.** Todas salen mayores o justas. Tabla de siete columnas con sus semitonos, y `<Listen>`. Con un semitono menos, la mayor pasa a menor.
 7. **Tres ejemplos resueltos sobre el teclado**, cada uno con `<Keyboard>` numerado y `<Listen>`: Do → Mi (3 notas, 4 semitonos: tercera mayor), Re → Fa (3 y 3: tercera menor) y Mi♭ → Si♭ (5 notas; las dos bajan juntas, 7 semitonos: quinta justa).
