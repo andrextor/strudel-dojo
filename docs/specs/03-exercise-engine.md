@@ -106,7 +106,7 @@ La pregunta trae `audio`: código Strudel (p. ej. `note("c4 e4").s("piano")`) qu
 
 ### Juego "Atrapa la nota"
 
-Es la vista inicial de `/oido`; los ejercicios de siempre están en "Práctica libre". Las reglas son puras y tienen tests: `features/ear/game.ts` (puntaje, niveles) y `features/ear/songs.ts` (canciones, partitura en el tiempo, juez). `scene.ts` dibuja la escena en un canvas y `GameStage.tsx` es lo común a los dos modos. Entrada: pantalla, teclado del computador (con una octava) y MIDI si está activo en el perfil. El récord se guarda en `earBest`, uno por combinación de opciones o por canción.
+Es la vista inicial de `/oido`; los ejercicios de siempre están en "Práctica libre". Las reglas son puras y tienen tests: `features/ear/game.ts` (puntaje, niveles) y `features/ear/songs.ts` (canciones, partitura en el tiempo, juez). `scene.ts` dibuja la escena en un canvas y `GameStage.tsx` es lo común a los dos modos. Entrada: pantalla, teclado del computador (con una octava; cada tecla muestra su letra) y MIDI si está activo en el perfil. El récord se guarda en `earBest`, uno por combinación de opciones o por canción.
 
 **Oído infinito**
 

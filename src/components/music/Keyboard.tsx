@@ -22,6 +22,7 @@ interface Props extends InstrumentProps {
   high?: number
   labels?: 'name' | 'degree' | 'none'
   tonic?: string
+  shortcuts?: ReadonlyMap<string, string> | undefined // computer key that plays each place
 }
 
 const W = 28 // white key width (SVG units)
@@ -119,6 +120,7 @@ export default function Keyboard(props: Props) {
         : labels === 'degree'
           ? degreeLabel(key.midi, tonic)
           : '')
+    const shortcut = props.shortcuts?.get(at)
     const textFill = state ? 'fill-dojo-ink' : key.isBlack ? 'fill-key-white' : 'fill-belt-on'
     const Icon = state === 'correct' ? Check : state === 'wrong' ? X : null
     const xPercent = ((x + w / 2) / width) * 100
@@ -156,6 +158,16 @@ export default function Keyboard(props: Props) {
             class="text-dojo-ink"
             aria-hidden="true"
           />
+        )}
+        {shortcut && !Icon && (
+          <text
+            x={x + w / 2}
+            y={h - 22}
+            text-anchor="middle"
+            class={`${textFill} pointer-events-none font-mono text-[9px] font-bold opacity-70`}
+          >
+            {shortcut}
+          </text>
         )}
         {text && (
           <text

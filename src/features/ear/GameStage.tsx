@@ -1,6 +1,6 @@
 import { Flame, Pause, Play } from 'lucide-preact'
 import type { ComponentChildren, RefObject } from 'preact'
-import { useEffect, useRef } from 'preact/hooks'
+import { useEffect, useRef, useState } from 'preact/hooks'
 import type { States } from '../../components/music/instrument.tsx'
 import Keyboard from '../../components/music/Keyboard.tsx'
 import { buttonClass } from '../../components/ui/button.ts'
@@ -66,6 +66,8 @@ const MAX_WIDTH: Record<Octaves, string> = {
   3: '72rem',
 }
 const TONE = { good: 'text-dojo-success', bad: 'text-dojo-danger', plain: 'text-dojo-text' }
+// Only where there is likely a real keyboard: on a touch screen the letters are noise.
+const hasKeyboard = () => matchMedia('(hover: hover) and (pointer: fine)').matches
 const HOT_COMBO = 5
 export const isHot = (combo: number) => combo >= HOT_COMBO
 
@@ -77,6 +79,11 @@ export default function GameStage(props: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const live = useRef(props)
   live.current = props
+  const [shortcuts] = useState(() =>
+    octaves === 1 && hasKeyboard()
+      ? new Map(COMPUTER_KEYS.map((code, i) => [String(low + i), code.replace('Key', '')]))
+      : undefined,
+  )
   const times = multiplier(game.combo)
   const hot = isHot(game.combo)
 
@@ -194,6 +201,7 @@ export default function GameStage(props: Props) {
           high={high}
           labels="name"
           states={props.states}
+          shortcuts={shortcuts}
           onPick={(pick) => props.onPress(pick.midi)}
           label="Teclado del juego"
         />
@@ -210,9 +218,7 @@ export default function GameStage(props: Props) {
           <Pause size={18} aria-hidden="true" />
           Pausar
         </button>
-        {octaves === 1 && (
-          <p class="ml-auto hidden text-sm text-dojo-muted md:block">Toca con A–K y W–U</p>
-        )}
+        {shortcuts && <p class="ml-auto text-sm text-dojo-muted">Toca con las letras</p>}
       </div>
       {(midi.status.state === 'denied' || midi.status.state === 'unsupported') && (
         <p class="px-4 pb-3 text-sm text-dojo-warning md:px-6">{midi.status.reason}</p>
