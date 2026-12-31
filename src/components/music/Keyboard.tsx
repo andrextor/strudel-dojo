@@ -145,7 +145,7 @@ export default function Keyboard(props: Props) {
             x={x + w / 2}
             y={h - 8}
             text-anchor="middle"
-            class={`${textFill} pointer-events-none font-sans text-[10px] font-semibold`}
+            class={`${textFill} pointer-events-none font-sans ${key.isBlack ? 'text-[7px]' : 'text-[10px]'} font-semibold`}
           >
             {text}
           </text>

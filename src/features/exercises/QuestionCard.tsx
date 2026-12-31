@@ -391,7 +391,7 @@ export default function QuestionCard({
         )}
 
         {isNotes && via !== 'text' && picks.length > 0 && (
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex min-h-11 flex-wrap items-center gap-2">
             <span class="text-sm text-dojo-muted">Elegiste:</span>
             <ol class="flex flex-wrap gap-2" aria-live="polite">
               {picks.map((p) => (
@@ -436,6 +436,13 @@ export default function QuestionCard({
             Responder
           </button>
         )}
+        {/* Same slot as "Responder", so the button never moves when the result appears. */}
+        {showResult && onNext && (
+          <button type="button" class={buttonClass('primary')} onClick={onNext}>
+            Siguiente
+            <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        )}
       </form>
 
       {sensei && !done && (
@@ -476,12 +483,6 @@ export default function QuestionCard({
           <Callout tone="hint" title="Explicación">
             {question.explanation}
           </Callout>
-          {onNext && (
-            <button type="button" class={buttonClass('primary')} onClick={onNext}>
-              Siguiente
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
-          )}
         </div>
       )}
     </article>
