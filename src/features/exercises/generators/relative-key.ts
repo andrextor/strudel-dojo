@@ -1,5 +1,5 @@
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import { keySignature, relativeMajor, relativeMinor } from '../../theory/scales.ts'
 import type { Generator } from '../types.ts'
 import { MAJOR_TONICS, MINOR_TONICS } from './_shared.ts'
@@ -40,10 +40,10 @@ export const relativeKey: Generator<Params> = {
       key: `relative-key:${tonic}:${sourceMode}`,
       generator: 'relative-key',
       skill: 'relative-minor',
-      prompt: `¿Cuál es la tónica de la relativa ${toEs} de ${formatNote(tonic, 'latin')} ${fromEs}?`,
+      prompt: `¿Cuál es la tónica de la relativa ${toEs} de ${noteTag(tonic)} ${fromEs}?`,
       input: { kind: 'note', via: ['text', 'keyboard'], spellAll },
       answer: { kind: 'pitch-classes', notes: [relPc], spelling: 'strict' },
-      explanation: `${formatNote(tonic, 'latin')} ${fromEs} y ${formatNote(relPc, 'latin')} ${toEs} comparten armadura.`,
+      explanation: `Desde ${noteTag(tonic)} ${toMinor ? 'baja' : 'sube'} tres semitonos saltando un nombre de nota: llegas a ${noteTag(relPc)}. ${noteTag(tonic)} ${fromEs} y ${noteTag(relPc)} ${toEs} usan las mismas notas y comparten armadura.`,
     }
   },
 }

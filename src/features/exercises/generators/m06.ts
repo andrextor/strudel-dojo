@@ -4,7 +4,7 @@ import type { Rng } from '../../../lib/random.ts'
 import type { TriadQuality } from '../../theory/chords.ts'
 import { SCALE_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import { characteristicNote, spellScale } from '../../theory/scales.ts'
 import type { Generator } from '../types.ts'
 import {
@@ -35,8 +35,18 @@ const modeEs = (m: string) => SCALE_TYPE_ES[m] ?? m
 const LOWERED = [4, 7, 3, 6, 2, 5] as const
 
 const ordinal = (d: number) => `${d}.ª`
-const pc = (n: string) => formatNote(n, 'american')
-const latin = (n: string) => formatNote(n, 'latin')
+// How each mode differs from the major scale on the same tonic.
+const DIFFERS: Record<Mode, string> = {
+  lydian: 'solo cambia la 4.ª, que está subida',
+  ionian: 'no cambia ninguna nota',
+  mixolydian: 'solo baja la 7.ª',
+  dorian: 'bajan la 3.ª y la 7.ª',
+  aeolian: 'bajan la 3.ª, la 6.ª y la 7.ª',
+  phrygian: 'bajan la 2.ª, la 3.ª, la 6.ª y la 7.ª',
+  locrian: 'bajan la 2.ª, la 3.ª, la 5.ª, la 6.ª y la 7.ª',
+}
+const pc = (n: string) => noteTag(n)
+const latin = (n: string) => noteTag(n)
 const spelled = (notes: readonly string[]) => notes.map(pc).join(' ')
 
 interface ModeParams {
@@ -98,6 +108,11 @@ export const characteristicNoteGen: Generator<ModeParams> = {
     const note = characteristicNote(mode, tonic) ?? tonic
     const cmp = COMPARED[mode] ?? { with: 'ionian', degree: 1 }
     const other = spellScale(tonic, cmp.with)?.[cmp.degree - 1] ?? note
+    const inMajor = spellScale(tonic, 'major')?.[cmp.degree - 1] ?? note
+    const move =
+      inMajor === note
+        ? 'se queda igual'
+        : `${mode === 'lydian' ? 'sube' : 'baja'} un semitono sin cambiar de nombre`
     const all = params.modes.flatMap((m) => params.tonics.map((t) => characteristicNote(m, t) ?? t))
     return {
       id: '',
@@ -107,7 +122,7 @@ export const characteristicNoteGen: Generator<ModeParams> = {
       prompt: `¿Cuál es la nota característica de ${latin(tonic)} ${modeEs(mode)}?`,
       input: { kind: 'note', via: ['text', 'keyboard'], spellAll: needsRareSpelling(all) },
       answer: { kind: 'pitch-classes', notes: [note], spelling: 'strict' },
-      explanation: `En ${modeEs(mode)} la nota que da el color es la ${ordinal(cmp.degree)}: ${pc(note)} en ${latin(tonic)} ${modeEs(mode)}. Es la única que cambia frente a ${latin(tonic)} ${modeEs(cmp.with)}, que tiene ${pc(other)}.`,
+      explanation: `En ${modeEs(mode)} la nota que da el color es la ${ordinal(cmp.degree)}. En ${latin(tonic)} mayor la ${ordinal(cmp.degree)} es ${pc(inMajor)}; en ${modeEs(mode)} ${move}: ${pc(note)}. Es la única nota que cambia frente a ${latin(tonic)} ${modeEs(cmp.with)}, que tiene ${pc(other)}.`,
     }
   },
 }
@@ -133,7 +148,7 @@ export const parallelMode: Generator<ModeParams> = {
           ...base,
           key: `parallel-mode:name:${tonic}:${mode}`,
           prompt: `Desde ${latin(tonic)} suena ${spelled(notes)}. ¿Qué modo es?`,
-          explanation: `Es ${latin(tonic)} ${modeEs(mode)}. Compáralo con ${latin(tonic)} mayor: las notas que bajan o suben dicen el modo.`,
+          explanation: `Es ${latin(tonic)} ${modeEs(mode)}. Compáralo con ${latin(tonic)} mayor (${spelled(spellScale(tonic, 'major') ?? [])}): ${DIFFERS[mode]}.`,
         },
         `${latin(tonic)} ${modeEs(mode)}`,
         rng.shuffle(params.modes).map((m) => `${latin(tonic)} ${modeEs(m)}`),
@@ -155,7 +170,7 @@ export const parallelMode: Generator<ModeParams> = {
           ...base,
           key: `parallel-mode:${darker ? 'darker' : 'brighter'}:${[a, b].sort().join('-')}`,
           prompt: `Desde la misma tónica, ¿cuál suena más ${darker ? 'oscuro' : 'brillante'}?`,
-          explanation: `De brillante a oscuro: ${order}. Cuantas más notas bajadas frente al mayor, más oscuro.`,
+          explanation: `De brillante a oscuro: ${order}. Cuantas más notas bajadas frente a la escala mayor, más oscuro.`,
         },
         modeEs(answer),
         [modeEs(answer === a ? b : a)],
@@ -175,7 +190,7 @@ export const parallelMode: Generator<ModeParams> = {
         ...base,
         key: `parallel-mode:step:${tonic}:${brighter}`,
         prompt: `De ${latin(tonic)} ${modeEs(brighter)} a ${latin(tonic)} ${modeEs(darker)}, un paso más oscuro, ¿qué nota cambia?`,
-        explanation: `Baja la ${ordinal(degree)}: ${pc(before)} pasa a ${pc(after)}. Cada paso hacia lo oscuro baja un semitono una sola nota.`,
+        explanation: `Baja la ${ordinal(degree)}: ${pc(before)} pasa a ${pc(after)}. Cada paso hacia lo oscuro baja un semitono una sola nota, en este orden: 4.ª, 7.ª, 3.ª, 6.ª, 2.ª, 5.ª.`,
       },
       `Baja la ${ordinal(degree)}`,
       rng.shuffle(options),
@@ -205,10 +220,12 @@ export const earScale: Generator<ModeParams> = {
         skill: 'mode-ear',
         prompt: 'Escucha el modo, que sube y baja desde su tónica. ¿Cuál es?',
         audio,
-        explanation: `Es ${modeEs(mode)}. Busca su color: ${
+        explanation: `Es ${modeEs(mode)}. Primero la 3.ª: ${
+          MODES.indexOf(mode) < 3 ? 'está alta, suena a mayor' : 'está baja, suena a menor'
+        }. Luego su color: ${
           mode === 'ionian'
-            ? 'la escala mayor de siempre'
-            : `la ${ordinal(COMPARED[mode]?.degree ?? 1)} frente a ${modeEs(COMPARED[mode]?.with ?? 'ionian')}`
+            ? 'ninguna nota rara, es la escala mayor de siempre'
+            : `la ${ordinal(COMPARED[mode]?.degree ?? 1)}, que lo distingue del ${modeEs(COMPARED[mode]?.with ?? 'ionian')}`
         }.`,
       },
       modeEs(mode),
@@ -231,6 +248,14 @@ const VAMP_ROMAN: Record<string, string> = {
   phrygian: 'i–♭II',
   lydian: 'I–II',
   aeolian: 'i–♭VI–♭VII',
+}
+const VAMP_CLUE: Record<string, string> = {
+  dorian: 'El acorde de la casa es menor y el otro es mayor, 5 semitonos encima.',
+  mixolydian: 'El acorde de la casa es mayor y el otro es mayor, 2 semitonos debajo.',
+  phrygian: 'El acorde de la casa es menor y el otro es mayor, 1 semitono encima.',
+  lydian: 'El acorde de la casa es mayor y el otro es mayor, 2 semitonos encima.',
+  aeolian:
+    'El acorde de la casa es menor y hay otros dos, mayores: 4 y 2 semitonos debajo de la casa.',
 }
 const VAMP_MODES = Object.keys(VAMPS) as Mode[]
 
@@ -273,7 +298,7 @@ export const modalProgression: Generator<ModeParams & { ear: boolean }> = {
           ? `Escucha una vamp que gira sobre ${latin(tonic)} (el primer acorde es la tónica). ¿Qué modo sugiere?`
           : `Una vamp gira sobre ${latin(tonic)} alternando ${names}. ¿Qué modo sugiere?`,
         audio: `note("<${chords.map((c) => chordAudio(c.notes)).join(' ')}>").s("piano")`,
-        explanation: `${names}: es ${VAMP_ROMAN[mode]} en ${latin(tonic)} ${modeEs(mode)}, la vamp típica de ese modo.`,
+        explanation: `${names}: es ${VAMP_ROMAN[mode]} en ${latin(tonic)} ${modeEs(mode)}, la vamp típica de ese modo. ${VAMP_CLUE[mode] ?? ''}`,
       },
       modeEs(mode),
       rng.shuffle(params.modes).map(modeEs),
@@ -337,7 +362,7 @@ export const earMelody: Generator<MelodyParams> = {
       },
       audio: `note("${pitches.map(strudelNote).join(' ')}").s("piano").slow(${Math.ceil(params.length / 4)})`,
       answer: { kind: 'pitch-classes', notes, spelling: 'enharmonic' },
-      explanation: `La melodía es ${spelled(notes)}: grados ${degrees.map((d) => (d % scale.length) + 1).join(' ')}.`,
+      explanation: `La melodía es ${spelled(notes)}: grados ${degrees.map((d) => (d % scale.length) + 1).join(' ')} de la escala ${spelled(scale)}. Para cada nota pregúntate si sube o baja, y si va a la nota de al lado o se salta una.`,
     }
   },
 }

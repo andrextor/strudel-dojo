@@ -8,36 +8,100 @@ import Fretboard from '../../components/lesson/LessonFretboard.tsx'
 import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Un **semitono** es la distancia más pequeña: la tecla de al lado o el traste siguiente. Un **tono** son dos semitonos. Si tocas los 12 semitonos seguidos, tienes la **escala cromática**.
+Escucha dos pasitos. Los dos van de una nota a la de al lado, pero uno es más corto que el otro.
+
+<Listen client:visible code='note("c4 c#4 ~ ~").s("piano")' label="Un paso muy corto" />
+
+<Listen client:visible code='note("c4 d4 ~ ~").s("piano")' label="Un paso un poco más largo" />
+
+Toda la música se mide con esos dos pasos. En esta lección aprendes a reconocerlos y a contar cuántos pasos cortos hay entre dos notas cualesquiera.
+
+## El paso corto y el paso largo
+
+El paso corto es ir de una tecla **a la de al lado**, sea blanca o negra, sin saltarte ninguna. Se llama **semitono** y es la distancia más pequeña que hay en el teclado.
+
+<Keyboard low="C4" high="B4" count={["C4", "C#4"]} label="De Do a la tecla de al lado: 1 semitono" />
+
+El paso largo son dos semitonos seguidos: te saltas una tecla. Se llama **tono**.
+
+<Keyboard low="C4" high="B4" count={["C4", "D4"]} label="De Do a Re hay una tecla en medio: 2 semitonos, o sea, 1 tono" />
+
+**Un tono = dos semitonos.** No hay más unidades: todo lo demás es sumar.
+
+## Los dos escalones sin tecla negra
+
+Entre casi todas las teclas blancas vecinas hay una negra en medio, así que de una blanca a la siguiente hay un tono. Pero hay dos sitios donde no hay negra: entre **Mi y Fa** y entre **Si y Do**. Ahí las dos blancas se tocan, y por eso están a un semitono.
+
+<Keyboard low="C4" high="C5" highlight={["E4", "F4"]} compare={["B4", "C5"]} labels="name" label="Mi–Fa y Si–Do: teclas blancas pegadas, sin negra en medio" />
+
+Escucha la diferencia. Los dos pares son de teclas blancas vecinas, pero no miden lo mismo:
+
+<Listen client:visible code='note("c4 d4 ~ ~ e4 f4 ~ ~").s("piano")' label="Do–Re (un tono) y después Mi–Fa (un semitono)" />
+
+| De una blanca a la siguiente | Do–Re | Re–Mi | Mi–Fa | Fa–Sol | Sol–La | La–Si | Si–Do |
+|------------------------------|-------|-------|-------|--------|--------|-------|-------|
+| Distancia | tono | tono | **semitono** | tono | tono | tono | **semitono** |
+
+## Las doce teclas seguidas
+
+Si sales de un Do y tocas todas las teclas, blancas y negras, sin saltarte ninguna, llegas al Do siguiente después de **12 semitonos**. Esa subida tecla por tecla se llama **escala cromática**.
+
+<Listen client:visible code='note("c4 c#4 d4 d#4 e4 f4 f#4 g4 g#4 a4 a#4 b4 c5 ~ ~ ~").s("piano").slow(2)' label="La escala cromática subiendo: las 12 teclas, de Do a Do" />
+
+<Keyboard low="C4" high="C5" count={["C4", "C5"]} label="De Do al Do siguiente: 12 semitonos" />
+
+Las teclas negras tienen dos nombres (Do♯ es la misma tecla que Re♭). Para la escala cromática hay una costumbre: **subiendo se escriben con ♯ y bajando con ♭**. Así el nombre te dice hacia dónde vas: Do♯ es "Do, un poco más arriba"; Re♭ es "Re, un poco más abajo".
+
+<Staff client:visible abc={'X:1\nL:1/4\nK:C\nC ^C D ^D | E F ^F G | ^G A ^A B | c4 |]'} label="Subiendo desde Do, con sostenidos" />
+
+<Staff client:visible abc={'X:1\nL:1/4\nK:C\nc B _B A | _A G _G F | E _E D _D | C4 |]'} label="Bajando desde Do, con bemoles" />
+
+<Listen client:visible code='note("c5 b4 bb4 a4 ab4 g4 gb4 f4 e4 eb4 d4 db4 c4 ~ ~ ~").s("piano").slow(2)' label="La escala cromática bajando: las mismas 12 teclas" />
+
+## Cómo se cuentan los semitonos
+
+La regla es: **cuenta los saltos, no las teclas. La tecla de salida es el cero.**
+
+1. **Encuentra las dos teclas.** Si un nombre es raro, busca primero qué tecla es (Mi♯ es la tecla de Fa; La𝄫 es la tecla de Sol).
+2. **Pon el dedo en la primera y di "cero".**
+3. **Avanza hacia la derecha tecla por tecla**, blancas y negras, contando 1, 2, 3… hasta llegar a la segunda.
+
+¿Por qué empezar en cero? Porque lo que mides es cuánto te mueves. Si no te has movido, llevas cero pasos. Si contaras "uno" en la tecla de salida, de Do a Re te saldrían 3, y en realidad es un tono: 2 semitonos.
+
+### El número que acompaña a la nota
+
+En las preguntas las notas llevan un número: Do3, La3, Do4. Ese número dice **en qué zona del teclado** está la nota, de grave a aguda. Cambia en cada Do: después de Si3 viene Do4. En las preguntas la segunda nota siempre está más arriba que la primera, así que siempre cuentas hacia la derecha.
+
+## Tres ejemplos resueltos
+
+**De Do4 a Mi4.** Do es el cero. Do♯ 1, Re 2, Re♯ 3, Mi 4 → **4 semitonos**.
+
+<Keyboard low="C4" high="B4" count={["C4", "E4"]} label="De Do a Mi: 4 semitonos" />
+
+**De La3 a Re4.** Aquí el número cambia de 3 a 4 porque por el camino pasas por un Do. La es el cero. La♯ 1, Si 2, Do 3, Do♯ 4, Re 5 → **5 semitonos**. Ojo con Si–Do: es un solo paso, porque ahí no hay negra.
+
+<Keyboard low="F3" high="E4" count={["A3", "D4"]} label="De La3 a Re4: 5 semitonos, pasando por el escalón Si–Do" />
+
+**De Re♭4 a La𝄫4.** Primero las teclas: Re♭ es la negra a la izquierda de Re. La𝄫 son dos teclas a la izquierda de La, o sea, la tecla de Sol. Ahora cuenta: Re♭ es el cero. Re 1, Mi♭ 2, Mi 3, Fa 4, Sol♭ 5, Sol 6 → **6 semitonos**.
+
+<Keyboard low="C4" high="B4" count={["Db4", "G4"]} label="De Re♭ a La𝄫 (la tecla de Sol): 6 semitonos" />
+
+<Listen client:visible code='note("c4 e4 ~ ~ a3 d4 ~ ~ db4 g4 ~ ~").s("piano").slow(2)' label="Los tres ejemplos: 4, 5 y 6 semitonos" />
+
+Para comprobar tu cuenta, recuerda dos medidas fijas: de una blanca a la siguiente hay 2 (o 1 en Mi–Fa y Si–Do), y de una nota a la misma nota en la zona siguiente (Do3 a Do4) hay 12.
+
+## En la guitarra
+
+En la guitarra es todavía más fácil de ver: **cada traste es un semitono**. Dos trastes son un tono. Para contar semitonos en una cuerda, cuentas trastes.
+
+<Fretboard positions={[{ string: 5, fret: 0, name: "La" }, { string: 5, fret: 1, name: "La♯" }, { string: 5, fret: 2, name: "Si" }, { string: 5, fret: 3, name: "Do" }, { string: 5, fret: 4, name: "Do♯" }, { string: 5, fret: 5, name: "Re" }]} frets={7} label="En la cuerda de La, del aire al traste 5: de La a Re hay 5 trastes, 5 semitonos" />
+
+Es el mismo conteo del segundo ejemplo: de La a Re, 5 semitonos.
+
+<Callout tone="info" title="En resumen">
+  Un semitono es ir a la tecla de al lado, blanca o negra, o al traste siguiente. Un tono son dos semitonos. Entre Mi–Fa y Si–Do hay solo un semitono, porque no hay tecla negra. Para medir cualquier distancia, cuenta los saltos tecla por tecla empezando en cero. De una nota a la misma nota más arriba hay 12.
 </Callout>
 
-## Semitono y tono
-
-En el teclado, de una tecla a la siguiente (blanca o negra) hay un semitono. En la guitarra, de un traste al siguiente en la misma cuerda, también.
-
-<Keyboard low="C4" high="B4" highlight={["E", "F", "B"]} labels="name" label="Mi–Fa y Si–Do son semitonos sin tecla negra en medio" />
-
-Ojo con esos dos lugares: entre **Mi y Fa** y entre **Si y Do** hay un semitono aunque las dos teclas sean blancas. En todos los demás pares de blancas vecinas (Do–Re, Re–Mi, Fa–Sol, Sol–La, La–Si) hay un tono.
-
-<Listen client:visible code='note("e4 f4 ~ c4 d4").s("piano")' label="Escuchar un semitono (Mi–Fa) y un tono (Do–Re)" />
-
-## La escala cromática
-
-Subiendo se escribe con **sostenidos**, y bajando con **bemoles**. Son las mismas teclas, con el nombre que sigue la dirección:
-
-<Staff client:visible abc={'X:1\nL:1/4\nK:C\nC ^C D ^D | E F ^F G | ^G A ^A B | c4 |]'} label="Escala cromática ascendente desde Do, con sostenidos" />
-
-<Staff client:visible abc={'X:1\nL:1/4\nK:C\nc B _B A | _A G _G F | E _E D _D | C4 |]'} label="Escala cromática descendente desde Do, con bemoles" />
-
-<Fretboard highlight={["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]} frets={12} strings={[5]} label="La cromática en la 5.ª cuerda: del La al aire hasta el traste 12" />
-
-<details>
-  <summary>¿Cómo se cuentan los semitonos entre dos notas?</summary>
-
-Cuenta las teclas (o los trastes) que avanzas, sin contar la de salida. De Mi a Si♭: Fa, Fa♯, Sol, Sol♯, La, Si♭ son **6 semitonos**. Si las dos notas están en octavas distintas, suma 12 por cada octava completa.
-</details>
-
 <Callout tone="info" title="Para la prueba necesitas…">
-  Contar los semitonos entre dos notas, hasta una octava (12), con sostenidos o bemoles.
+  Contar cuántos semitonos hay de una nota a otra más aguda, hasta 12, y escribir el número. Las notas pueden llevar ♯, ♭ o nombres raros como Mi♯, Do♭ o La𝄫: busca primero la tecla y después cuenta.
 </Callout>

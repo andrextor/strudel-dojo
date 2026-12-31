@@ -7,41 +7,128 @@ import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  La **conducción de voces** (*voice leading*) es encadenar acordes moviendo cada voz lo menos posible. La clave son las **notas guía** (*guide tones*): la **3.ª** y la **7.ª** de cada acorde. En un ii–V–I, la 7.ª baja medio tono a la 3.ª del acorde siguiente y la 3.ª se queda como su 7.ª.
-</Callout>
+Escucha los mismos tres acordes tocados de dos maneras. Las notas de cada acorde son las mismas; solo cambia en qué orden están apiladas.
 
-## Notas guía
+<Listen client:visible code='note("<[d3,f3,a3,c4] [g3,b3,d4,f4] [c3,e3,g3,b3] [c3,e3,g3,b3]>").s("piano")' label="Primera manera: todo el bloque salta de un acorde a otro" />
 
-La 3.ª dice si el acorde es mayor o menor; la 7.ª, qué tipo de séptima es. La fundamental y la 5.ª se pueden dejar al bajo o quitar: las notas guía solas ya dicen el acorde.
+<Listen client:visible code='note("<[f3,a3,c4,d4] [f3,g3,b3,d4] [e3,g3,b3,c4] [e3,g3,b3,c4]>").s("piano")' label="Segunda manera: cada nota se mueve lo mínimo" />
+
+La segunda suena más suave, como si los acordes se derritieran uno en otro. Imagina que cada acorde lo cantan **cuatro cantantes**, uno por nota. En la primera versión los cuatro pegan un salto en cada cambio. En la segunda, nadie quiere dar saltos: cada uno se queda donde está o se mueve a la nota de al lado.
+
+## Voces: cada nota es un cantante
+
+A cada nota del acorde se le llama **voz**, como si la cantara una persona. La **conducción de voces** es decidir adónde va cada cantante cuando cambia el acorde, moviéndolo lo menos posible.
+
+Los tres acordes que oíste son Dm7, G7 y Cmaj7 (Re menor séptima, Sol séptima y Do mayor séptima). Son los acordes de los grados 2, 5 y 1 de Do mayor, y esa cadena se llama **ii–V–I**, que se lee "dos, cinco, uno". Es la más usada para volver a casa, y es la que pregunta la prueba.
+
+## Las dos voces que mandan: las notas guía
+
+Ahora escucha la misma cadena con solo tres notas por acorde: el bajo (la nota más grave, que toca la fundamental) y dos notas más.
+
+<Listen client:visible code={`stack(
+  note("<[f3,c4] [f3,b3] [e3,b3] [e3,b3]>"),
+  note("<d2 g2 c2 c2>")
+).s("piano")`} label="Dm7, G7 y Cmaj7 con solo el bajo y dos notas" />
+
+Se sigue entendiendo todo. Esas dos notas son la **3.ª** y la **7.ª** de cada acorde, y se llaman **notas guía** (en inglés, *guide tones*). Mandan porque son las que dicen de qué tipo es el acorde:
+
+- La 3.ª dice si es mayor o menor.
+- La 7.ª dice qué séptima lleva.
+
+Compruébalo. El bajo se queda en Re y solo cambian las notas guía:
+
+<Listen client:visible code={`stack(
+  note("<[f3,c4] [f#3,c4] [f#3,c#4]>"),
+  note("<d2 d2 d2>")
+).s("piano")`} label="Bajo en Re con Fa y Do (Dm7), con Fa♯ y Do (D7) y con Fa♯ y Do♯ (Dmaj7)" />
+
+Con el mismo bajo sonaron tres acordes distintos. En cambio, la fundamental y la 5.ª (Re y La) son iguales en los tres: no ayudan a distinguirlos.
+
+<Keyboard low="D4" high="D5" highlight={["D4", "A4"]} compare={["F4", "C5"]} labels="name" label="Dm7: Re y La son fundamental y 5.ª; en otro color, sus notas guía, Fa (3.ª) y Do (7.ª)" />
+
+### Cómo encontrar las notas guía
+
+1. **Escribe las cuatro notas del acorde** en orden: fundamental, 3.ª, 5.ª y 7.ª.
+2. **Quédate con la segunda y la cuarta.**
+
+- **Dm7** (Re, Fa, La, Do): **Fa y Do**.
+- **E♭maj7** (Mi♭, Sol, Si♭, Re): **Sol y Re**.
+- **A7** (La, Do♯, Mi, Sol): **Do♯ y Sol**.
+- **Bø7**, Si semidisminuido (Si, Re, Fa, La): **Re y La**. Lo que hace especial a este acorde es su 5.ª rebajada (Fa en vez de Fa♯), y la 5.ª no es nota guía. Por eso Bø7 tiene las mismas notas guía que Bm7.
+
+Las notas guía se escriben con el mismo nombre que tienen en el acorde. En D♭7 (Re♭, Fa, La♭, Do♭) son Fa y Do♭, no Fa y Si.
+
+<Listen client:visible code={`stack(
+  note("<[g3,d4] [c#3,g3] [d3,a3]>"),
+  note("<eb2 a1 b1>")
+).s("piano")`} label="Bajo y notas guía de E♭maj7, A7 y Bø7" />
+
+## Adónde va cada nota guía
+
+Mira las notas guía de Dm7, G7 y Cmaj7 una al lado de otra.
 
 <Keyboard low="E4" high="C5" highlight={["F4", "C5"]} labels="name" label="Notas guía de Dm7: Fa (3.ª) y Do (7.ª)" />
 <Keyboard low="E4" high="C5" highlight={["F4", "B4"]} labels="name" label="Notas guía de G7: Fa (7.ª) y Si (3.ª)" />
 <Keyboard low="E4" high="C5" highlight={["E4", "B4"]} labels="name" label="Notas guía de Cmaj7: Mi (3.ª) y Si (7.ª)" />
 
+En cada cambio, una se queda quieta y la otra baja a la tecla de al lado:
+
 | | Dm7 | → | G7 | → | Cmaj7 |
 |---|-----|---|----|---|-------|
-| Voz de arriba | Do (7.ª) | baja ½ | Si (3.ª) | se queda | Si (7.ª) |
-| Voz de abajo | Fa (3.ª) | se queda | Fa (7.ª) | baja ½ | Mi (3.ª) |
+| Cantante de arriba | Do (7.ª) | baja un semitono | Si (3.ª) | se queda | Si (7.ª) |
+| Cantante de abajo | Fa (3.ª) | se queda | Fa (7.ª) | baja un semitono | Mi (3.ª) |
 
-<Staff client:visible abc={'X:1\nL:1/2\nK:C\n[Fc] [FB] [EB] |]'} label="Notas guía del ii–V–I en Do: Fa–Do, Fa–Si, Mi–Si" />
+<Staff client:visible abc={'X:1\nL:1/2\nK:C\n[Fc] [FB] [EB] |]'} label="Las notas guía del ii–V–I en Do: Fa y Do, Fa y Si, Mi y Si" />
 
-## Cuatro voces con movimiento mínimo
+De ahí sale la regla, que vale para ii → V y para V → I en cualquier tonalidad mayor:
 
-Con los cuatro sonidos del acorde, mantén las notas comunes y mueve el resto a la nota más cercana. En Do mayor:
+- **La 7.ª baja un semitono y se vuelve la 3.ª** del acorde siguiente.
+- **La 3.ª se queda quieta y se vuelve la 7.ª** del acorde siguiente.
 
-<Listen client:visible code='note("<[f3,a3,c4,d4] [f3,g3,b3,d4] [e3,g3,b3,c4] [e3,g3,b3,c4]>").s("piano")' label="Escuchar ii–V–I en Do con ninguna voz saltando más de 2 semitonos" />
+¿Por qué importa? Vuelve a los dos audios del principio: cuando las notas guía saltan, se oyen tres acordes sueltos; cuando una se queda y la otra baja un escalón, se oye una sola frase.
 
-Compáralo con los tres acordes en estado fundamental, donde todo salta:
+## Dos ejemplos resueltos fuera de Do
 
-<Listen client:visible code='note("<[d3,f3,a3,c4] [g3,b3,d4,f4] [c3,e3,g3,b3] [c3,e3,g3,b3]>").s("piano")' label="Escuchar el mismo ii–V–I con saltos" />
+**En Fa mayor: Gm7 → C7 → Fmaj7.** Primero las notas de cada acorde: Gm7 es Sol, Si♭, Re, Fa; C7 es Do, Mi, Sol, Si♭; Fmaj7 es Fa, La, Do, Mi.
+
+- ¿Adónde va Fa, la 7.ª de Gm7? Baja un semitono: **Mi, la 3.ª de C7**.
+- ¿Adónde va Si♭, la 3.ª de Gm7? Se queda: **Si♭, la 7.ª de C7**.
+- ¿Adónde va Si♭, la 7.ª de C7? Baja un semitono: **La, la 3.ª de Fmaj7**.
+- ¿Adónde va Mi, la 3.ª de C7? Se queda: **Mi, la 7.ª de Fmaj7**.
+
+<Listen client:visible code={`stack(
+  note("<[bb3,f4] [bb3,e4] [a3,e4] [a3,e4]>"),
+  note("<g2 c2 f2 f2>")
+).s("piano")`} label="Bajo y notas guía de Gm7, C7 y Fmaj7" />
+
+**En Si♭ mayor: Cm7 → F7 → B♭maj7.** Cm7 es Do, Mi♭, Sol, Si♭; F7 es Fa, La, Do, Mi♭; B♭maj7 es Si♭, Re, Fa, La.
+
+- Si♭, la 7.ª de Cm7, baja a **La, la 3.ª de F7**.
+- Mi♭, la 3.ª de Cm7, se queda como **Mi♭, la 7.ª de F7**.
+- Mi♭, la 7.ª de F7, baja a **Re, la 3.ª de B♭maj7**.
+- La, la 3.ª de F7, se queda como **La, la 7.ª de B♭maj7**.
+
+<Listen client:visible code={`stack(
+  note("<[eb3,bb3] [eb3,a3] [d3,a3] [d3,a3]>"),
+  note("<c2 f2 bb1 bb1>")
+).s("piano")`} label="Bajo y notas guía de Cm7, F7 y B♭maj7" />
+
+Si en la prueba dudas, haz siempre lo mismo: escribe las cuatro notas de los dos acordes y busca, en el segundo, la nota más cercana a la que te preguntan. Será la misma nota o la de un semitono más abajo.
+
+## Con las cuatro voces
+
+Con el acorde completo la idea es la misma: las notas que los dos acordes comparten se quedan, y las demás van a la nota más cercana. Es lo que oíste en el segundo audio del principio: Dm7 con Fa abajo, G7 con Fa abajo y Cmaj7 con Mi abajo. Ningún cantante se mueve más de dos semitonos.
 
 <details>
-  <summary>¿Por qué funciona tan bien el ii–V–I?</summary>
+  <summary>Para ir más lejos: por qué esta cadena fluye tanto</summary>
 
-Las fundamentales bajan por quintas (Re → Sol → Do), y en cada paso una nota guía se queda y la otra baja medio tono. Por eso el ii–V–I suena tan fluido y es la base del jazz: puedes encadenarlo en otra tonalidad y las notas guía siguen bajando de a semitono.
+En el ii–V–I las fundamentales bajan de quinta en quinta (Re, Sol, Do). Con ese movimiento del bajo, en cada cambio una nota guía se queda y la otra baja un semitono. Si encadenas varios ii–V–I seguidos en tonalidades distintas, las notas guía siguen bajando por semitonos sin parar. Es uno de los sonidos más típicos del jazz.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Cada nota de un acorde es una voz, y al cambiar de acorde cada voz se mueve lo menos posible. Las notas guía son la 3.ª y la 7.ª: con ellas y el bajo ya se entiende el acorde. En ii → V y en V → I, la 7.ª baja un semitono y se vuelve 3.ª, y la 3.ª se queda y se vuelve 7.ª.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Escribir las notas guía (3.ª y 7.ª) de cualquier acorde maj7, 7, m7 o ø7, decir adónde va cada nota guía en ii → V y en V → I, y repasar tríadas, el campo armónico y la escala mayor.
+  Escribir las notas guía (3.ª y 7.ª) de cualquier acorde maj7, 7, m7 o ø7 con su nombre exacto, y decir adónde va cada nota guía en ii → V y en V → I de cualquier tonalidad mayor. También repasas tres cosas que ya sabes: la familia de tríadas de una tonalidad, escribir tríadas y escribir escalas mayores.
 </Callout>

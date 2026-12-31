@@ -7,48 +7,152 @@ import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Fretboard from '../../components/lesson/LessonFretboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Hay siete nombres de nota: **Do Re Mi Fa Sol La Si**, que en inglés son **C D E F G A B**. El sostenido (♯) sube un semitono y el bemol (♭) baja uno. Una misma tecla puede tener dos nombres: Do♯ y Re♭ suenan igual. Eso se llama **enarmonía**.
-</Callout>
+Un piano tiene 88 teclas y parece imposible aprendérselas. Pero escucha estas tres: suenan a la misma nota, solo que cada vez más aguda.
 
-## Dos idiomas para lo mismo
+<Listen client:visible code='note("c3 c4 c5 ~").s("piano")' label="La misma nota en tres alturas: grave, media y aguda" />
 
-En español usamos el sistema latino (Do, Re, Mi…). Strudel, `tonal` y casi toda la música en internet usan las letras americanas. Conviene pensar en los dos a la vez:
+Eso pasa porque **todo el teclado es el mismo dibujo de 12 teclas repetido** una y otra vez. Si te aprendes un dibujo, te sabes el piano entero. En esta lección aprendes a ponerle nombre a cualquier tecla.
 
-| Latino | Do | Re | Mi | Fa | Sol | La | Si |
-|--------|----|----|----|----|-----|----|----|
-| Americano | C | D | E | F | G | A | B |
+## El dibujo: negras de dos en dos y de tres en tres
 
-<Keyboard low="C4" high="B4" highlight={["C", "D", "E", "F", "G", "A", "B"]} labels="name" label="Las teclas blancas son las siete notas naturales" />
+Mira las teclas negras. No están repartidas por igual: van en un grupo de **dos**, luego un grupo de **tres**, y vuelta a empezar. Ese dibujo es tu mapa.
 
-## Sostenidos, bemoles y dobles
+La tecla blanca que está justo **a la izquierda del grupo de dos negras** se llama **Do**. Siempre.
 
-Las teclas negras están entre dos blancas, así que cada una tiene dos nombres: la de entre Do y Re es **Do♯** (Do sube) o **Re♭** (Re baja). Las dos suenan exactamente igual.
+<Keyboard low="C3" high="B4" highlight={["C"]} labels="name" label="Los Do: la tecla blanca a la izquierda de cada grupo de dos negras" />
 
-<Keyboard low="C4" high="B4" highlight={["C#", "Eb", "F#", "Ab", "Bb"]} labels="name" label="Las cinco teclas negras, con uno de sus dos nombres" />
+## Las siete teclas blancas
 
-<Listen client:visible code='note("f# gb").s("piano")' label="Escuchar Fa♯ y Sol♭: la misma tecla" />
+Desde Do, las teclas blancas hacia la derecha se llaman **Do, Re, Mi, Fa, Sol, La, Si**. Después de Si viene otro Do y los nombres se repiten.
 
-<details>
-  <summary>Mi♯, Do♭ y las dobles alteraciones</summary>
+<Keyboard low="C4" high="B4" highlight={["C", "D", "E", "F", "G", "A", "B"]} labels="name" label="Las siete teclas blancas con su nombre" />
 
-Entre Mi y Fa, y entre Si y Do, no hay tecla negra. Por eso **Mi♯ es la tecla de Fa** y **Do♭ es la tecla de Si**. Parecen nombres raros, pero aparecen en tonalidades como Fa♯ mayor o Sol♭ mayor.
+<Listen client:visible code='note("c4 d4 e4 f4 g4 a4 b4 c5").s("piano")' label="Do, Re, Mi, Fa, Sol, La, Si y el Do siguiente" />
 
-El **doble sostenido** (𝄪) sube dos semitonos y el **doble bemol** (𝄫) baja dos: Fa𝄪 suena como Sol, y Si𝄫 suena como La.
+Dos pistas para no perderte:
 
-<Listen client:visible code='note("e# f cb b").s("piano")' label="Escuchar Mi♯ = Fa y Do♭ = Si" />
-</details>
+- **Do** está a la izquierda del grupo de **dos** negras.
+- **Fa** está a la izquierda del grupo de **tres** negras.
+
+Cada distancia de un Do al Do siguiente se llama **octava**, porque el Do de arriba es la nota número ocho.
+
+### El otro nombre: C, D, E…
+
+En inglés, y en muchos cancioneros y aplicaciones, las mismas siete notas se llaman de otra forma. Es el nombre americano. Empieza en La, no en Do:
+
+| Nombre latino | Do | Re | Mi | Fa | Sol | La | Si |
+|---------------|----|----|----|----|-----|----|----|
+| Nombre americano | C | D | E | F | G | A | B |
+
+Aquí puedes responder con cualquiera de los dos. Elige uno y quédate con él mientras aprendes.
+
+## Las teclas negras: ♯ y ♭
+
+Escucha tres teclas seguidas: Do, la negra que tiene al lado y Re.
+
+<Listen client:visible code='note("c4 c#4 d4 ~").s("piano")' label="Do, la tecla negra de al lado y Re" />
+
+Las teclas negras no tienen nombre propio. Toman prestado el de la blanca vecina, con un signo:
+
+- **♯ (sostenido)** quiere decir "la tecla de la derecha".
+- **♭ (bemol)** quiere decir "la tecla de la izquierda".
+
+"La tecla de al lado" es la que toca a la tuya, sea blanca o negra. Ese paso tan pequeño se llama **semitono**. Los signos ♯ y ♭ se llaman **alteraciones**, porque alteran la nota: la mueven de su sitio.
+
+Así, la negra que está entre Do y Re es **Do♯** (la tecla a la derecha de Do).
+
+<Keyboard low="C4" high="B4" highlight={["C4"]} compare={["C#4"]} labels="name" label="Do♯: la tecla que está justo a la derecha de Do" />
+
+## Una tecla, dos nombres
+
+Esa misma negra también es la tecla a la izquierda de Re. Por eso también se llama **Re♭**.
+
+<Keyboard low="C4" high="B4" highlight={["D4"]} compare={["Db4"]} labels="name" label="Re♭: la tecla que está justo a la izquierda de Re. Es la misma tecla que Do♯" />
+
+<Listen client:visible code='note("c#4 ~ db4 ~").s("piano")' label="Do♯ y después Re♭: suenan exactamente igual" />
+
+Es como una persona con nombre y apodo: Francisco y Paco son el mismo señor. Do♯ y Re♭ son la misma tecla. A esos dos nombres de una misma tecla se les llama **enarmónicos**.
+
+Las cinco teclas negras tienen cada una sus dos nombres:
+
+| Entre | Do y Re | Re y Mi | Fa y Sol | Sol y La | La y Si |
+|-------|---------|---------|----------|----------|---------|
+| Con ♯ | Do♯ | Re♯ | Fa♯ | Sol♯ | La♯ |
+| Con ♭ | Re♭ | Mi♭ | Sol♭ | La♭ | Si♭ |
+
+Cuando te piden nombrar una tecla negra, los dos nombres valen.
+
+## Donde no hay tecla negra
+
+Entre **Mi y Fa** y entre **Si y Do** no hay tecla negra. Pero la regla no cambia: ♯ es la tecla de la derecha y ♭ la de la izquierda, sea del color que sea. Entonces:
+
+| Nombre raro | Mi♯ | Fa♭ | Si♯ | Do♭ |
+|-------------|-----|-----|-----|-----|
+| Es la tecla de | Fa | Mi | Do | Si |
+
+<Keyboard low="C4" high="B4" highlight={["E4"]} compare={["F4"]} labels="name" label="A la derecha de Mi no hay negra: Mi♯ cae en la tecla de Fa" />
+
+<Listen client:visible code='note("f4 ~ f4 ~").s("piano")' label="Mi♯ y Fa: la misma tecla, el mismo sonido" />
+
+Dicho al revés: las teclas blancas Do, Mi, Fa y Si también tienen un segundo nombre. **Do es Si♯, Fa es Mi♯, Mi es Fa♭ y Si es Do♭.**
+
+## Dos pasos: 𝄪 y 𝄫
+
+Hay dos signos más, que mueven la nota **dos teclas** en vez de una:
+
+- **𝄪 (doble sostenido)**: dos teclas a la derecha. También se escribe ♯♯.
+- **𝄫 (doble bemol)**: dos teclas a la izquierda. También se escribe ♭♭.
+
+Fa𝄪 es la tecla de Sol: desde Fa, una a la derecha es Fa♯ y otra más es Sol. Si𝄫 es la tecla de La: desde Si, una a la izquierda es Si♭ y otra más es La.
+
+<Keyboard low="C4" high="B4" highlight={["F4"]} compare={["G4"]} labels="name" label="Fa𝄪: dos teclas a la derecha de Fa. Cae en la tecla de Sol" />
+
+## Cómo se hace
+
+**Para nombrar una tecla marcada:**
+
+1. **Busca los grupos de negras.** Do está a la izquierda del grupo de dos; Fa, a la izquierda del grupo de tres.
+2. **Si es blanca**, cuenta desde Do o desde Fa hasta llegar a ella.
+3. **Si es negra**, nombra la blanca de su izquierda y añade ♯, o la blanca de su derecha y añade ♭.
+
+**Para dar el otro nombre de una nota (su enarmónico):**
+
+1. **Encuentra la tecla.**
+2. **Mira el nombre de nota vecino**: el anterior o el siguiente en la fila Do, Re, Mi, Fa, Sol, La, Si.
+3. **Cuenta cuántas teclas hay** desde esa vecina hasta la tuya. Una a la derecha es ♯ y dos son 𝄪. Una a la izquierda es ♭ y dos son 𝄫.
+
+## Tres ejemplos resueltos
+
+**La tecla negra del medio del grupo de tres.** El grupo de tres empieza después de Fa: las blancas de esa zona son Fa, Sol, La y Si. La negra del medio está entre Sol y La. Es **Sol♯** (a la derecha de Sol) o **La♭** (a la izquierda de La). Los dos nombres valen.
+
+<Keyboard low="C4" high="B4" highlight={["G4", "A4"]} compare={["G#4"]} labels="name" label="La negra entre Sol y La: Sol♯ o La♭" />
+
+**Otro nombre para Si♭.** Si♭ es la negra a la izquierda de Si. El nombre vecino por el otro lado es La, y la tecla está una a la derecha de La: **La♯**.
+
+**Otro nombre para Do.** Do es una tecla blanca, así que hay que mirar a sus vecinas. El nombre anterior a Do es Si, y Do está una tecla a la derecha de Si: **Si♯**. También vale mirar al otro lado: Do está dos teclas a la izquierda de Re, así que es **Re𝄫**.
+
+<Keyboard low="G3" high="F4" highlight={["B3"]} compare={["C4"]} labels="name" label="Do se puede llamar Si♯: es la tecla que está justo a la derecha de Si" />
+
+<Listen client:visible code='note("g#4 ~ ab4 ~ a#4 ~ bb4 ~").s("piano")' label="Sol♯ y La♭, y después La♯ y Si♭: cada pareja es una sola tecla" />
 
 ## En la guitarra
 
-Con la afinación estándar, las cuerdas al aire son, de la 6.ª (la más grave) a la 1.ª: **Mi La Re Sol Si Mi** (E A D G B E). Cada traste sube un semitono. Así se ven todos los Do hasta el traste 12:
+En la guitarra no hay teclas blancas y negras, pero la idea es la misma: **cada traste es un semitono**, igual que cada tecla.
 
-<Fretboard highlight={["C"]} frets={12} label="Todos los Do del diapasón hasta el traste 12" />
+Las cuerdas sin pisar (al aire) se llaman, de la más gruesa a la más fina: **Mi, La, Re, Sol, Si, Mi**. Para nombrar una nota, sal del nombre de la cuerda y avanza traste por traste, como si caminaras por el teclado.
+
+<Fretboard positions={[{ string: 6, fret: 0, name: "Mi" }, { string: 6, fret: 1, name: "Fa" }, { string: 6, fret: 2, name: "Fa♯" }, { string: 6, fret: 3, name: "Sol" }, { string: 6, fret: 4, name: "Sol♯" }, { string: 6, fret: 5, name: "La" }]} frets={7} label="La cuerda más gruesa, del aire al traste 5: Mi, Fa, Fa♯, Sol, Sol♯ y La" />
+
+Fíjate en que de Mi a Fa hay un solo traste: es el mismo sitio donde al teclado le falta la tecla negra.
 
 <Callout tone="hint" title="Truco">
-  En el traste 12 se repiten las cuerdas al aire, una octava más arriba. Lo que aprendas del 0 al 11 vale igual del 12 al 23.
+  En el traste 12 se repiten los nombres de las cuerdas al aire, una octava más arriba. Lo que aprendas del traste 0 al 11 vale igual del 12 en adelante.
+</Callout>
+
+<Callout tone="info" title="En resumen">
+  El teclado repite un dibujo de 12 teclas. Do es la blanca a la izquierda del grupo de dos negras, y las blancas se llaman Do, Re, Mi, Fa, Sol, La, Si. El ♯ es la tecla de la derecha y el ♭ la de la izquierda; 𝄪 y 𝄫 son dos teclas. Por eso cada tecla tiene más de un nombre: Do♯ y Re♭ son la misma, y Do también es Si♯.
 </Callout>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Nombrar la nota marcada en el teclado o el diapasón, con su alteración, y dar el enarmónico de cualquier nota, incluidas las dobles (Fa𝄪, Si𝄫). Puedes responder en latino o americano.
+  Nombrar la nota marcada en el teclado o en el diapasón, con su ♯ o su ♭ si es una tecla negra, y escribir otro nombre para una nota: las negras (Do♯ = Re♭) y también Do, Mi, Fa y Si (Do = Si♯, Mi = Fa♭). Puedes responder con el nombre latino o el americano.
 </Callout>

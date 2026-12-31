@@ -1,7 +1,24 @@
 // Answers and responses as text for review screens (result page, saved test answers).
 import type { Notation } from '../theory/es.ts'
-import { formatNote, parseNoteInput } from '../theory/notes.ts'
+import { formatNote, parseNoteInput, renderNotes } from '../theory/notes.ts'
 import type { Question, Response } from './types.ts'
+
+// Questions carry `{{note}}` tags; this is the copy a screen shows to one profile.
+export function localizeQuestion<Q extends Pick<Question, 'prompt' | 'explanation' | 'input'>>(
+  q: Q,
+  notation: Notation,
+): Q {
+  const input =
+    q.input.kind === 'choice' || q.input.kind === 'rhythm'
+      ? { ...q.input, options: q.input.options.map((o) => renderNotes(o, notation)) }
+      : q.input
+  return {
+    ...q,
+    prompt: renderNotes(q.prompt, notation),
+    explanation: renderNotes(q.explanation, notation),
+    input,
+  }
+}
 
 const notes = (list: string[], notation: Notation) =>
   list.map((n) => formatNote(parseNoteInput(n)?.pitchClass ?? n, notation)).join(' ')

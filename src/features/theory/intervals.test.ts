@@ -8,6 +8,7 @@ import {
   parseIntervalInput,
   transposeNote,
 } from './intervals.ts'
+import { renderNotes } from './notes.ts'
 
 const PARSE_CASES: [string, string | null][] = [
   ['5P', '5P'],
@@ -66,14 +67,14 @@ test('invertInterval', () => {
   assert.equal(invertInterval('2m'), '7M')
 })
 
-test('intervalSteps counts letters, then semitones', () => {
+test('intervalSteps counts note names, then semitones', () => {
   assert.equal(
-    intervalSteps('D4', '3m'),
-    'Letras: D, E, F = 3 → tercera. Semitonos: 3 → tercera menor.',
+    renderNotes(intervalSteps('D4', '3m'), 'latin'),
+    'Notas: Re, Mi, Fa = 3 → tercera. Semitonos: 3 → tercera menor.',
   )
   assert.equal(
-    intervalSteps('Ab3', '3m'),
-    'Letras: A, B, C = 3 → tercera. Semitonos: 3 → tercera menor. C♭ suena igual que B, pero se escribe con C: para el número cuenta como C.',
+    renderNotes(intervalSteps('Ab3', '3m'), 'american'),
+    'Notas: A, B, C = 3 → tercera. Semitonos: 3 → tercera menor. C♭ suena igual que B, pero se escribe como C: al contar notas vale como C.',
   )
   assert.equal(intervalSteps('C4', 'nope'), '')
 })

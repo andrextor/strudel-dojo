@@ -330,6 +330,30 @@ test('theory questions show no code', () => {
   }
 })
 
+// Spec 11 (lesson pedagogy): plain words, and something to hear before the first heading.
+const BANNED_WORDS =
+  /\bletras?\b|\bdeletre\w*|avoid note|cuatriada|enharm|reharm|`tonal`|\bStrudel\b|En 30 segundos/i
+
+test('theory lessons follow the pedagogy spec', () => {
+  for (const file of readdirSync(lessonsDir).filter((f) => f.endsWith('.mdx'))) {
+    const mdx = readFileSync(`${lessonsDir}/${file}`, 'utf8')
+    const body = mdx
+      .split('\n')
+      .filter((line) => !line.startsWith('import '))
+      .join('\n')
+    const banned = body.match(BANNED_WORDS)
+    assert.equal(banned, null, `${file} uses "${banned?.[0]}" (see the glossary in spec 11)`)
+    const firstListen = body.indexOf('<Listen')
+    const firstHeading = body.indexOf('\n## ')
+    assert.ok(
+      firstListen !== -1 && (firstHeading === -1 || firstListen < firstHeading),
+      `${file} must open with something to hear before its first heading`,
+    )
+    assert.ok((body.match(/<Listen/g) ?? []).length >= 4, `${file} needs at least four <Listen>`)
+    assert.ok(body.includes('title="En resumen"'), `${file} must end with "En resumen"`)
+  }
+})
+
 test('theory lessons teach no code', () => {
   for (const file of readdirSync(lessonsDir).filter((f) => f.endsWith('.mdx'))) {
     const mdx = readFileSync(`${lessonsDir}/${file}`, 'utf8')

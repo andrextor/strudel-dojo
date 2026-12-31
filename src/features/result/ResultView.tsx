@@ -6,7 +6,7 @@ import Apprentice from '../apprentice/Apprentice.tsx'
 import { examHref, moduleHref, nextStepHref, testHref, topicHref } from '../curriculum/paths.ts'
 import type { Module } from '../curriculum/schema.ts'
 import { SKILL_NAME_ES } from '../curriculum/skills.ts'
-import { formatAnswer, formatResponse } from '../exercises/format.ts'
+import { formatAnswer, formatResponse, localizeQuestion } from '../exercises/format.ts'
 import { grade } from '../exercises/grade.ts'
 import NeedProfile from '../profiles/NeedProfile.tsx'
 import { beltFor } from '../progress/points.ts'
@@ -169,7 +169,8 @@ export default function ResultView({ curriculum }: { curriculum: Module[] }) {
       <section class="space-y-3">
         <h2 class="font-display text-xl font-bold">Pregunta por pregunta</h2>
         <ol class="space-y-3">
-          {attempt.questions.map((q, i) => {
+          {attempt.questions.map((raw, i) => {
+            const q = localizeQuestion(raw, notation)
             const r = attempt.responses[i] ?? null
             const g = r === null ? null : grade(q, r)
             const ok = g?.correct === true

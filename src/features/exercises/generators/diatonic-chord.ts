@@ -1,5 +1,5 @@
 import { diatonicTriads } from '../../theory/chords.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { chordLabel, MAJOR_TONICS, MINOR_TONICS } from './_shared.ts'
 
@@ -12,6 +12,10 @@ function diatonic(mode: 'major' | 'minor'): Generator<Params> {
   const id = mode === 'major' ? 'diatonic-chord' : 'diatonic-chord-minor'
   const skill = mode === 'major' ? 'diatonic-chords-major' : 'diatonic-chords-minor'
   const modeEs = mode === 'major' ? 'mayor' : 'menor'
+  const pattern =
+    mode === 'major'
+      ? 'los acordes 1, 4 y 5 son mayores; 2, 3 y 6, menores; y 7, disminuido'
+      : 'los acordes 1, 4 y 5 son menores; 3, 6 y 7, mayores; y 2, disminuido'
   return {
     id,
     skill,
@@ -29,7 +33,7 @@ function diatonic(mode: 'major' | 'minor'): Generator<Params> {
       const triads = diatonicTriads(tonic, mode) ?? []
       const target = rng.pick(triads)
       const others = rng.shuffle(triads.filter((t) => t.degree !== target.degree)).slice(0, 3)
-      const keyName = `${formatNote(tonic, 'latin')} ${modeEs}`
+      const keyName = `${noteTag(tonic)} ${modeEs}`
       const label = (t: (typeof triads)[number]) => chordLabel(t.root, t.quality)
       const askChord = rng.next() < 0.5
       const correct = askChord ? label(target) : target.roman
@@ -44,7 +48,7 @@ function diatonic(mode: 'major' | 'minor'): Generator<Params> {
           : `En ${keyName}, ¿qué grado es el acorde de ${label(target)}?`,
         input: { kind: 'choice', options },
         answer: { kind: 'choice', index: options.indexOf(correct) },
-        explanation: `En ${keyName}, el grado ${target.roman} es ${label(target)}: ${target.notes.map((n) => formatNote(n, 'american')).join(' ')}.`,
+        explanation: `La escala de ${keyName} es ${triads.map((t) => noteTag(t.root)).join(' ')}. Su nota ${target.degree} es ${noteTag(target.root)}, y en una tonalidad ${modeEs} ${pattern}. Por eso el grado ${target.roman} es ${label(target)}: ${target.notes.map((n) => noteTag(n)).join(' ')}.`,
       }
     },
   }

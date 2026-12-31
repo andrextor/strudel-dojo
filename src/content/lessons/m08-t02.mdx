@@ -6,37 +6,119 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  El **intercambio modal** (*modal interchange*) es tomar prestado un acorde de la **menor paralela**: la tonalidad menor con la misma tónica (Do mayor ↔ Do menor). Los préstamos más usados son **iv, ♭VI, ♭VII y ♭III**. No cambian de tonalidad: solo oscurecen el color un momento.
-</Callout>
+Escucha esta frase dos veces. La segunda vez hay un acorde más, justo antes de volver al primero.
 
-## Misma tónica, otra escala
+<Listen client:visible code='note("<[c3,e3,g3] [c3,f3,a3] [c3,e3,g3] ~>").s("piano")' label="Do mayor, Fa mayor y vuelta a Do mayor" />
 
-Do mayor y Do menor comparten la tónica pero no la escala: Do menor tiene Mi♭, La♭ y Si♭. Los acordes que usan esas notas son los préstamos:
+<Listen client:visible code='note("<[c3,e3,g3] [c3,f3,a3] [c3,f3,ab3] [c3,e3,g3]>").s("piano")' label="Lo mismo, con un acorde nuevo antes de volver" />
 
-| Grado prestado | iv | ♭VI | ♭VII | ♭III |
-|----------------|----|-----|------|------|
-| En Do mayor | Fm | A♭ | B♭ | E♭ |
-| En lugar de | F (IV) | Am (vi) | B° (vii°) | Em (iii) |
+En la segunda versión el cielo se nubla un momento y luego vuelve a salir el sol. Solo bajó una nota: el La pasó a La♭. Ese acorde nublado no pertenece a Do mayor. Viene de **Do menor**, que vive en la misma casa y se lo prestó.
 
-El ♭ delante del romano dice que la fundamental está medio tono abajo de la del grado de la tonalidad mayor: el ♭VI de Do es La♭, no La.
+## Dos vecinos en la misma casa
 
-<Keyboard low="F3" high="E4" highlight={["F", "Ab", "C"]} labels="name" label="Fm, el iv prestado de Do menor: Fa, La♭ y Do" />
+Do mayor y Do menor empiezan y descansan en la misma nota, Do. Lo que cambia son tres notas de la escala: en Do menor, Mi, La y Si bajan un semitono (la tecla de al lado).
 
-## El iv menor y la cadencia ♭VI–♭VII–I
+<Listen client:visible code='note("c4 d4 e4 f4 g4 a4 b4 c5").s("piano")' label="La escala de Do mayor" />
 
-El iv menor después del IV mayor es uno de los sonidos más reconocibles del pop y del cine: solo baja una nota (La → La♭).
+<Listen client:visible code='note("c4 d4 eb4 f4 g4 ab4 bb4 c5").s("piano")' label="La escala de Do menor: misma casa, más oscura" />
 
-<Listen client:visible code='chord("<C F Fm C>").voicing().s("piano")' label="Escuchar C F Fm C: el iv menor prestado" />
+<Keyboard low="C4" high="C5" highlight={["C4", "D4", "F4", "G4", "C5"]} compare={["Eb4", "Ab4", "Bb4"]} labels="name" label="Do menor. En otro color, las tres notas que la distinguen de Do mayor: Mi♭, La♭ y Si♭" />
 
-<Listen client:visible code='chord("<C Ab Bb C>").voicing().s("piano")' label="Escuchar C A♭ B♭ C: la cadencia ♭VI–♭VII–I" />
+A Do menor se le llama la **menor paralela** de Do mayor. No la confundas con la relativa, que ya conoces:
+
+- **Relativa**: mismas notas, otra casa. La relativa de Do mayor es La menor.
+- **Paralela**: misma casa, otras notas. La paralela de Do mayor es Do menor.
+
+## Los cuatro acordes que se prestan
+
+Cada escala tiene su familia de acordes, uno sobre cada nota. Pon las dos familias en fila, una debajo de otra:
+
+| Puesto | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|--------|---|---|---|---|---|---|---|
+| Do mayor | C | Dm | Em | F | G | Am | B° |
+| Do menor | Cm | D° | **E♭** | **Fm** | Gm | **A♭** | **B♭** |
+
+(C es Do mayor, Dm es Re menor, B° es Si disminuido, E♭ es Mi bemol mayor.)
+
+El **intercambio modal** es usar, estando en Do mayor, un acorde de la fila de abajo. A ese acorde se le llama **préstamo**. No cambias de tonalidad: la casa sigue siendo Do mayor y solo se oscurece el color un momento. Los cuatro préstamos más usados son los que están en negrita.
+
+| Se escribe | Se lee | En Do mayor | Qué es |
+|------------|--------|-------------|--------|
+| iv | cuarto menor | Fm | el acorde del 4.º grado, pero menor |
+| ♭VI | sexto bemol | A♭ | un acorde mayor sobre el 6.º grado bajado un semitono |
+| ♭VII | séptimo bemol | B♭ | un acorde mayor sobre el 7.º grado bajado un semitono |
+| ♭III | tercero bemol | E♭ | un acorde mayor sobre el 3.er grado bajado un semitono |
+
+Un grado es el número de una nota dentro de la escala. Los romanos en minúscula (iv) son acordes menores y los que van en mayúscula (♭VI), mayores.
+
+## Cómo suena cada uno
+
+El **iv** es el del principio: F y luego Fm antes de volver a casa.
+
+<Keyboard low="F3" high="E4" highlight={["F3", "C4"]} compare={["Ab3"]} labels="name" label="Fm: Fa, La♭ y Do. En otro color, La♭, la única nota que cambia respecto a F" />
+
+El **♭VI** y el **♭VII** suelen ir juntos, subiendo hacia casa como en el final de una película de aventuras:
+
+<Listen client:visible code='note("<[c3,e3,g3] [ab2,c3,eb3] [bb2,d3,f3] [c3,e3,g3]>").s("piano")' label="C, A♭, B♭, C: sexto bemol, séptimo bemol y casa" />
+
+El **♭III** ocupa el lugar del iii. Compara la misma frase con el acorde de la familia (Em) y con el préstamo (E♭):
+
+<Listen client:visible code='note("<[c3,e3,g3] [e3,g3,b3] [f3,a3,c4] [c3,e3,g3]>").s("piano")' label="C, Em, F, C: todo de Do mayor" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [eb3,g3,bb3] [f3,a3,c4] [c3,e3,g3]>").s("piano")' label="C, E♭, F, C: con el tercero bemol, suena a rock" />
+
+## El ♭ del nombre no siempre es un ♭ en la nota
+
+Esta es la trampa más común. El ♭ delante del número romano quiere decir **"este grado, bajado un semitono"**. No quiere decir que la nota se escriba con ♭.
+
+En Do mayor coincide, porque todas sus notas son naturales y al bajarlas ganan un ♭. Pero en una tonalidad con sostenidos, bajar un semitono es **quitar el ♯**:
+
+| Tonalidad | Grados 3, 6 y 7 | iv | ♭VI | ♭VII | ♭III |
+|-----------|-----------------|----|-----|------|------|
+| Do mayor | Mi, La, Si | Fm | A♭ | B♭ | E♭ |
+| Sol mayor | Si, Mi, Fa♯ | Cm | E♭ | **F** | B♭ |
+| Re mayor | Fa♯, Si, Do♯ | Gm | B♭ | **C** | **F** |
+| Fa mayor | La, Re, Mi | B♭m | D♭ | E♭ | A♭ |
+
+En Sol mayor el séptimo grado es Fa♯; bajado un semitono es Fa. Así que el ♭VII de Sol mayor es **F**, Fa mayor, sin ningún bemol a la vista. En Re mayor pasa dos veces: el ♭VII es C y el ♭III es F.
+
+<Listen client:visible code='note("<[d3,f#3,a3] [c3,e3,g3] [g2,b2,d3] [d3,f#3,a3]>").s("piano")' label="En Re mayor: D, C, G, D. El C es el séptimo bemol" />
+
+<Listen client:visible code='note("<[g2,b2,d3] [g2,c3,e3] [g2,c3,eb3] [g2,b2,d3]>").s("piano")' label="En Sol mayor: G, C, Cm, G. El Cm es el cuarto menor" />
+
+## Cómo se hace
+
+**Para saber qué grado es un préstamo:**
+
+1. **Escribe la escala mayor** de la tonalidad.
+2. **Busca la fundamental del acorde** (la nota que le da nombre), sin mirar su ♯ o ♭, y cuenta qué número de nota es.
+3. **Compárala con la nota de la escala.** Si es la misma nota y el acorde es menor en el cuarto puesto, es el **iv**. Si está un semitono más abajo que la de la escala, pon un ♭ delante del número: **♭III, ♭VI o ♭VII**.
+
+**Para encontrar cuál de varios acordes es el préstamo:**
+
+1. **Repasa la familia** de la tonalidad mayor: I, IV y V son mayores; ii, iii y vi son menores.
+2. **El préstamo es el que no está en esa lista**: tiene una nota que la escala mayor no tiene, o es menor donde tocaba mayor.
+
+## Cuatro ejemplos resueltos
+
+**En Re mayor aparece B♭ (Si bemol mayor). ¿Qué grado es?** Escala: Re, Mi, Fa♯, Sol, La, Si, Do♯. Si es la sexta nota. El acorde está sobre Si♭, un semitono más abajo: **♭VI**.
+
+**En Sol mayor aparece F (Fa mayor). ¿Qué grado es?** Escala: Sol, La, Si, Do, Re, Mi, Fa♯. Fa es la séptima nota, y en la escala es Fa♯. El acorde está sobre Fa natural, un semitono más abajo: **♭VII**, aunque no lleve bemol.
+
+**En Fa mayor aparece B♭m (Si bemol menor). ¿Qué grado es?** Escala: Fa, Sol, La, Si♭, Do, Re, Mi. Si♭ es la cuarta nota, y es la misma de la escala: aquí no se bajó nada. Lo que cambió es el tipo: el IV de Fa mayor es B♭ mayor, y este es menor. Respuesta: **iv**. Ver un bemol en el nombre no significa que el grado lleve ♭.
+
+**En Sol mayor, ¿cuál es un préstamo de Sol menor: Em, C, F o D?** La familia de Sol mayor es G, Am, Bm, C, D, Em. Em, C y D están en ella. **F** no está: Sol mayor tiene Fa♯, no Fa. Es el ♭VII, prestado de Sol menor.
 
 <details>
-  <summary>¿Y si el préstamo va al revés?</summary>
+  <summary>Para ir más lejos: el préstamo al revés</summary>
 
-También se puede tomar prestado de la mayor estando en menor: el V mayor de La menor (E en lugar de Em) es el caso más común. En este cinturón trabajas el sentido más usado, de la menor paralela hacia la mayor.
+También se puede tomar prestado de la mayor estando en menor. El caso más común es usar el V mayor en una tonalidad menor: en La menor, E en lugar de Em. La prueba solo pregunta el sentido más usado, de la menor paralela hacia la mayor.
 </details>
 
+<Callout tone="info" title="En resumen">
+  La menor paralela tiene la misma casa y otras notas (Do mayor y Do menor); la relativa tiene las mismas notas y otra casa (Do mayor y La menor). El intercambio modal es usar en una tonalidad mayor un acorde de su menor paralela. Los cuatro préstamos más usados son iv, ♭VI, ♭VII y ♭III. El ♭ del número romano significa "grado bajado un semitono", lleve o no un bemol la nota: en Sol mayor el ♭VII es F.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Reconocer cuál de varios acordes viene de la menor paralela en cualquier tonalidad mayor y decir qué grado es (iv, ♭VI, ♭VII o ♭III). También repasas dominantes secundarias y los campos armónicos mayor y menor.
+  Reconocer cuál de varios acordes es un préstamo de la menor paralela, y decir qué grado es un préstamo dado (iv, ♭VI, ♭VII o ♭III), en cualquier tonalidad mayor. También repasas tres cosas que ya sabes: las dominantes secundarias y las familias de tríadas de las tonalidades mayores y menores.
 </Callout>

@@ -2,7 +2,7 @@
 import { Scale } from 'tonal'
 import type { Rng } from '../../../lib/random.ts'
 import { diatonicTriads } from '../../theory/chords.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { choiceQuestion, keyName, MAJOR_TONICS, strudelNote } from './_shared.ts'
 import { erase, type Registered } from './erase.ts'
@@ -29,7 +29,7 @@ const TRANSFORMS = [
 type Transform = (typeof TRANSFORMS)[number]
 
 const TRANSFORM_ES: Record<Transform, string> = {
-  transposition: 'Transposición (secuencia)',
+  transposition: 'Transporte (secuencia)',
   inversion: 'Inversión',
   retrograde: 'Retrogradación',
   augmentation: 'Aumentación',
@@ -37,11 +37,13 @@ const TRANSFORM_ES: Record<Transform, string> = {
 }
 
 const TRANSFORM_WHY: Record<Transform, string> = {
-  transposition: 'el mismo dibujo y el mismo ritmo, movidos por grados de la escala',
-  inversion: 'cada salto cambia de dirección (lo que subía, baja), con el mismo ritmo',
-  retrograde: 'las mismas notas y duraciones, de atrás hacia adelante',
-  augmentation: 'las mismas notas, cada una el doble de larga',
-  diminution: 'las mismas notas, cada una la mitad de larga',
+  transposition:
+    'las notas cambian y las figuras no, y todas las notas se mueven los mismos escalones hacia el mismo lado',
+  inversion:
+    'las figuras son las mismas y empieza en la misma nota, pero cada salto va al revés (lo que subía, baja)',
+  retrograde: 'son las mismas notas con las mismas figuras, leídas de atrás hacia adelante',
+  augmentation: 'son las mismas notas en el mismo orden, y cada una dura el doble',
+  diminution: 'son las mismas notas en el mismo orden, y cada una dura la mitad',
 }
 
 // Durations in eighth notes.
@@ -102,7 +104,7 @@ export const motifTransform: Generator<MotifParams> = {
       ds
         .map((d, i) => {
           const n = step(d)
-          return `${formatNote(n.slice(0, -1), 'latin')}${n.slice(-1)} ${FIGURE_ES[ls[i] ?? 2]}`
+          return `${noteTag(n)} ${FIGURE_ES[ls[i] ?? 2]}`
         })
         .join(' · ')
     const mini = (ds: number[], ls: number[]) =>
@@ -117,7 +119,7 @@ export const motifTransform: Generator<MotifParams> = {
         skill: 'form',
         prompt: `Motivo en ${keyName(tonic)}: ${show(degrees, durs)}. Variación: ${show(vDegrees, vDurs)}. ¿Qué transformación es?`,
         audio: `note("${mini(degrees, durs)} ~@4 ${mini(vDegrees, vDurs)}").s("piano").slow(${total / 8})`,
-        explanation: `Es una ${TRANSFORM_ES[transform].toLowerCase()}: ${TRANSFORM_WHY[transform]}.`,
+        explanation: `${TRANSFORM_ES[transform]}: ${TRANSFORM_WHY[transform]}.`,
       },
       TRANSFORM_ES[transform],
       rng.shuffle(Object.values(TRANSFORM_ES)),
@@ -149,7 +151,7 @@ interface Layer {
 
 const LAYER_TONICS = ['C', 'G', 'D', 'A', 'F', 'Bb', 'Eb'] as const
 
-const attacks = (n: number) => (n === 1 ? '1 ataque por compás' : `${n} ataques por compás`)
+const hitsPerBar = (n: number) => (n === 1 ? '1 golpe por compás' : `${n} golpes por compás`)
 
 function makeLayer(role: Role, tonic: string, rng: Rng): Layer {
   const triads = diatonicTriads(tonic, 'major') ?? []
@@ -160,11 +162,11 @@ function makeLayer(role: Role, tonic: string, rng: Rng): Layer {
     const [code, hits, text] = rng.pick([
       ['s("bd sd bd sd")', 4, 'bombo y caja alternados'],
       ['s("bd ~ sd ~")', 2, 'bombo y caja con silencios'],
-      ['s("bd(3,8)")', 3, 'bombo en tresillo cubano'],
+      ['s("bd(3,8)")', 3, 'bombo con tres golpes repartidos en el compás'],
       ['s("hh*8")', 8, 'hi-hat en corcheas'],
-      ['s("bd*2 [~ bd] sd")', 4, 'bombo sincopado y caja'],
+      ['s("bd*2 [~ bd] sd")', 4, 'bombo y caja con un ritmo irregular'],
     ] as const)
-    return { role, code, text: `${text}, ${attacks(hits)}`, audio: code, hits }
+    return { role, code, text: `${text}, ${hitsPerBar(hits)}`, audio: code, hits }
   }
   if (role === 'bass') {
     const [suffix, hits] = rng.pick([
@@ -177,7 +179,7 @@ function makeLayer(role: Role, tonic: string, rng: Rng): Layer {
     return {
       role,
       code,
-      text: `notas graves sobre la fundamental de cada acorde, ${attacks(count)}`,
+      text: `notas graves sobre la fundamental de cada acorde, ${hitsPerBar(count)}`,
       audio: `${code}.s("sawtooth")`,
       hits: count,
     }
@@ -185,11 +187,11 @@ function makeLayer(role: Role, tonic: string, rng: Rng): Layer {
   if (role === 'harmony') {
     const [tail, hits, text] = rng.pick([
       ['', 1, 'acordes sostenidos en el registro medio'],
-      ['.struct("~ x ~ x")', 2, 'acordes a contratiempo en el registro medio'],
+      ['.struct("~ x ~ x")', 2, 'acordes solo en los pulsos 2 y 4, en el registro medio'],
       ['.arp("0 1 2 1")', 4, 'acordes arpegiados en el registro medio'],
     ] as const)
     const code = `chord("<${symbols}>").voicing()${tail}`
-    return { role, code, text: `${text}, ${attacks(hits)}`, audio: `${code}.s("piano")`, hits }
+    return { role, code, text: `${text}, ${hitsPerBar(hits)}`, audio: `${code}.s("piano")`, hits }
   }
   const length = rng.pick([3, 5, 6, 8])
   const degrees = Array.from({ length }, () => rng.int(0, 7)).join(' ')
@@ -197,7 +199,7 @@ function makeLayer(role: Role, tonic: string, rng: Rng): Layer {
   return {
     role,
     code,
-    text: `una línea de notas sueltas en el registro agudo, ${attacks(length)}`,
+    text: `una línea de notas sueltas en el registro agudo, ${hitsPerBar(length)}`,
     audio: `${code}.s("piano")`,
     hits: length,
   }
@@ -271,7 +273,7 @@ export const layerRole: Generator<LayerParams> = {
       prompt: `${intro} ¿Qué capa es la más densa?`,
       input: { kind: 'choice', options: labels },
       answer: { kind: 'choice', index: busiest },
-      explanation: `Ataques por compás: ${layers.map((l, i) => `capa ${i + 1} = ${l.hits}`).join(', ')}. La más densa es la capa ${busiest + 1}.`,
+      explanation: `Golpes por compás: ${layers.map((l, i) => `capa ${i + 1} = ${l.hits}`).join(', ')}. La más densa es la que da más golpes: la capa ${busiest + 1}.`,
     }
   },
 }

@@ -1,7 +1,7 @@
 import { spellTriad, type TriadQuality } from '../../theory/chords.ts'
 import { CHORD_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { chordLabel, MAJOR_TONICS, parseQualities } from './_shared.ts'
 
@@ -15,6 +15,12 @@ const BUILD: Record<TriadQuality, string> = {
   minor: 'tercera menor y quinta justa',
   diminished: 'tercera menor y quinta disminuida',
   augmented: 'tercera mayor y quinta aumentada',
+}
+const SEMITONES: Record<TriadQuality, string> = {
+  major: '4 + 3',
+  minor: '3 + 4',
+  diminished: '3 + 3',
+  augmented: '4 + 4',
 }
 
 export const chordSpelling: Generator<Params> = {
@@ -43,7 +49,7 @@ export const chordSpelling: Generator<Params> = {
       prompt: `Escribe las notas del acorde de ${chordLabel(root, quality)}.`,
       input: { kind: 'note-set', via: ['text', 'keyboard'], ordered: false, count: 3, spellAll },
       answer: { kind: 'pitch-classes', notes, spelling: 'strict' },
-      explanation: `${formatNote(root, 'latin')} ${CHORD_TYPE_ES[quality]}: ${notes.map((n) => formatNote(n, 'american')).join(' ')}. Fundamental, ${BUILD[quality]}.`,
+      explanation: `${noteTag(root)} ${CHORD_TYPE_ES[quality]}: ${notes.map((n) => noteTag(n)).join(' ')}. Los tres nombres van saltando uno desde la fundamental, y la receta en semitonos es ${SEMITONES[quality]} (${BUILD[quality]}).`,
     }
   },
 }

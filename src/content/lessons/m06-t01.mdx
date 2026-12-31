@@ -4,54 +4,149 @@ title: Modos como rotaciones
 ---
 import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
-import Fretboard from '../../components/lesson/LessonFretboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Un **modo** (*mode*) es la escala mayor tocada desde otro de sus grados. Las teclas blancas desde Do son Do jónico; desde Re, Re dórico; desde Mi, Mi frigio… Siete grados, siete modos, con las mismas notas y otra tónica.
+Escucha esta melodía, que solo usa teclas blancas, con un Do grave sonando debajo.
+
+<Listen client:visible code='stack(note("c2").s("piano"), note("d4 f4 a4 b4 a4 f4 e4 d4").s("piano"))' label="Una melodía de teclas blancas sobre un Do grave" />
+
+Ahora la misma melodía, nota por nota, pero con un Re grave debajo.
+
+<Listen client:visible code='stack(note("d2").s("piano"), note("d4 f4 a4 b4 a4 f4 e4 d4").s("piano"))' label="La misma melodía sobre un Re grave" />
+
+Arriba no cambió nada y, sin embargo, el ambiente es otro: más serio, más misterioso. Lo único distinto es cuál de las notas hace de casa. Son las mismas siete fichas, pero cambiaste cuál es la casa.
+
+Eso es un **modo**: las notas de una escala mayor, con otra de sus notas haciendo de casa.
+
+## Siete casas con las mismas teclas
+
+Las teclas blancas son las siete notas de Do mayor. Cualquiera de las siete puede hacer de casa, así que salen siete modos. Cada uno tiene nombre:
+
+| Si la casa es… | El modo se llama | Notas |
+|----------------|------------------|-------|
+| Do | **jónico** (es la escala mayor de siempre) | Do Re Mi Fa Sol La Si |
+| Re | **dórico** | Re Mi Fa Sol La Si Do |
+| Mi | **frigio** | Mi Fa Sol La Si Do Re |
+| Fa | **lidio** | Fa Sol La Si Do Re Mi |
+| Sol | **mixolidio** | Sol La Si Do Re Mi Fa |
+| La | **eólico** (es la escala menor natural de siempre) | La Si Do Re Mi Fa Sol |
+| Si | **locrio** | Si Do Re Mi Fa Sol La |
+
+Mira la columna de las notas: cada fila es la anterior con la primera nota pasada al final. Por eso se dice que los modos son **rotaciones** de la escala mayor: es la misma fila, girada.
+
+<Keyboard low="D4" high="D5" highlight={["D", "E", "F", "G", "A", "B", "C"]} labels="degree" tonic="D" label="Re dórico: las teclas blancas numeradas desde Re, que es la casa" />
+
+Escucha los siete, cada uno con su casa sonando en el grave. Las notas son siempre las blancas; lo que cambia es el color.
+
+<Listen client:visible code='stack(note("c2").s("piano"), n("0 1 2 3 4 5 6 7").scale("C3:major").s("piano"))' label="Do jónico: la escala mayor" />
+
+<Listen client:visible code='stack(note("d2").s("piano"), n("0 1 2 3 4 5 6 7").scale("D3:dorian").s("piano"))' label="Re dórico: serio, pero no triste" />
+
+<Listen client:visible code='stack(note("e2").s("piano"), n("0 1 2 3 4 5 6 7").scale("E3:phrygian").s("piano"))' label="Mi frigio: oscuro, con la segunda nota pegada a la casa" />
+
+<Listen client:visible code='stack(note("f2").s("piano"), n("0 1 2 3 4 5 6 7").scale("F3:lydian").s("piano"))' label="Fa lidio: luminoso, como flotando" />
+
+<Listen client:visible code='stack(note("g2").s("piano"), n("0 1 2 3 4 5 6 7").scale("G3:mixolydian").s("piano"))' label="Sol mixolidio: alegre, pero sin el empujón final hacia la casa" />
+
+<Listen client:visible code='stack(note("a2").s("piano"), n("0 1 2 3 4 5 6 7").scale("A3:aeolian").s("piano"))' label="La eólico: la escala menor natural" />
+
+<Listen client:visible code='stack(note("b2").s("piano"), n("0 1 2 3 4 5 6 7").scale("B3:locrian").s("piano"))' label="Si locrio: inestable, no termina de sentirse en casa" />
+
+## La escala madre
+
+Los modos no viven solo en las teclas blancas. Puedes pedir un dórico con casa en La, o un mixolidio con casa en Mi. Para escribirlos no hace falta memorizar siete fórmulas: basta con encontrar de qué escala mayor salen sus notas. A esa escala la llamamos su **escala madre**.
+
+Re dórico sale de Do mayor porque Re es la 2.ª nota de Do mayor. Entonces **todo dórico tiene su casa en la 2.ª nota de su escala madre**. Y lo mismo con los demás: cada modo ocupa siempre el mismo número, que se llama **grado** (el número de la nota dentro de la escala).
+
+| Modo | Su casa es este grado de la escala madre | Cómo llegar a la escala madre desde la casa del modo | Con casa en Re |
+|------|------------------------------------------|--------------------------------------------------------|----------------|
+| jónico | 1.º | es ella misma | Re mayor |
+| dórico | 2.º | baja 2 semitonos, al nombre anterior | Do mayor |
+| frigio | 3.º | baja 4 semitonos, contando tres nombres | Si♭ mayor |
+| lidio | 4.º | sube 7 semitonos, contando cinco nombres | La mayor |
+| mixolidio | 5.º | baja 7 semitonos, contando cinco nombres | Sol mayor |
+| eólico | 6.º | sube 3 semitonos, contando tres nombres | Fa mayor |
+| locrio | 7.º | sube 1 semitono, al nombre siguiente | Mi♭ mayor |
+
+Un semitono es la tecla de al lado, blanca o negra. Al contar nombres se cuenta también el de salida: tres nombres bajando desde Re son Re, Do, Si.
+
+## Cómo se hace
+
+1. **Mira qué grado ocupa el modo** en la tabla.
+2. **Encuentra la escala madre** contando desde la casa del modo.
+3. **Escribe la escala madre** con sus ♯ o ♭.
+4. **Empieza por la casa del modo** y sigue en orden hasta dar la vuelta.
+
+Para el paso 3 necesitas la armadura de cada escala mayor, que es el aviso de qué notas llevan ♯ o ♭:
+
+| Con sostenidos | Notas con ♯ | | Con bemoles | Notas con ♭ |
+|----------------|-------------|---|-------------|-------------|
+| Sol mayor | Fa♯ | | Fa mayor | Si♭ |
+| Re mayor | Fa♯ Do♯ | | Si♭ mayor | Si♭ Mi♭ |
+| La mayor | Fa♯ Do♯ Sol♯ | | Mi♭ mayor | Si♭ Mi♭ La♭ |
+| Mi mayor | Fa♯ Do♯ Sol♯ Re♯ | | La♭ mayor | Si♭ Mi♭ La♭ Re♭ |
+| Si mayor | Fa♯ Do♯ Sol♯ Re♯ La♯ | | Re♭ mayor | Si♭ Mi♭ La♭ Re♭ Sol♭ |
+| Fa♯ mayor | Fa♯ Do♯ Sol♯ Re♯ La♯ Mi♯ | | Sol♭ mayor | Si♭ Mi♭ La♭ Re♭ Sol♭ Do♭ |
+
+## Cuatro ejemplos resueltos
+
+**La dórico.**
+
+1. El dórico ocupa el 2.º grado.
+2. Desde La, baja 2 semitonos al nombre anterior: Sol. La escala madre es Sol mayor.
+3. Sol mayor: Sol La Si Do Re Mi Fa♯.
+4. Desde La: **La Si Do Re Mi Fa♯ Sol**.
+
+<Listen client:visible code='stack(note("a2").s("piano"), n("0 1 2 3 4 5 6 7").scale("A3:dorian").s("piano"))' label="La dórico: las notas de Sol mayor con casa en La" />
+
+**Sol mixolidio.**
+
+1. El mixolidio ocupa el 5.º grado.
+2. Desde Sol, baja cinco nombres: Sol, Fa, Mi, Re, Do. Son 7 semitonos: la escala madre es Do mayor.
+3. Do mayor no tiene alteraciones.
+4. Desde Sol: **Sol La Si Do Re Mi Fa**.
+
+**Mi mixolidio.** Este es de los difíciles de la práctica.
+
+1. El mixolidio ocupa el 5.º grado.
+2. Desde Mi, baja cinco nombres: Mi, Re, Do, Si, La. Son 7 semitonos: la escala madre es La mayor.
+3. La mayor: La Si Do♯ Re Mi Fa♯ Sol♯.
+4. Desde Mi: **Mi Fa♯ Sol♯ La Si Do♯ Re**.
+
+<Listen client:visible code='stack(note("e2").s("piano"), n("0 1 2 3 4 5 6 7").scale("E3:mixolydian").s("piano"))' label="Mi mixolidio: las notas de La mayor con casa en Mi" />
+
+**Fa locrio.** Este es de los difíciles de la prueba.
+
+1. El locrio ocupa el 7.º grado.
+2. Desde Fa, sube 1 semitono al nombre siguiente: Sol♭. Tiene que llamarse Sol♭ y no Fa♯, porque el nombre siguiente a Fa es Sol. La escala madre es Sol♭ mayor.
+3. Sol♭ mayor: Sol♭ La♭ Si♭ Do♭ Re♭ Mi♭ Fa.
+4. Desde Fa: **Fa Sol♭ La♭ Si♭ Do♭ Re♭ Mi♭**.
+
+Aparece un Do♭, que es la misma tecla que Si. Se escribe Do♭ porque cada nombre de nota tiene que salir una sola vez, y el Si ya está usado en Si♭. Pasa algo parecido en Si lidio, cuya escala madre es Fa♯ mayor: **Si Do♯ Re♯ Mi♯ Fa♯ Sol♯ La♯**, con un Mi♯ que es la misma tecla que Fa.
+
+<Callout tone="hint" title="Comprueba siempre dos cosas">
+  La primera nota es la casa del modo, y los siete nombres (Do, Re, Mi, Fa, Sol, La, Si) aparecen una vez cada uno.
 </Callout>
 
-## Siete tónicas, las mismas notas
+## Repaso: escalas mayores y relativas
 
-Toca solo teclas blancas. Si empiezas y terminas en Re, el centro de gravedad cambia y la escala suena distinta, aunque no hayas tocado ningún sostenido ni bemol.
+La prueba incluye dos cosas que ya sabes y que aquí has usado:
 
-| Grado de Do mayor | Modo | En español | Desde las teclas blancas |
-|---|---|---|---|
-| 1 | Ionian | jónico | Do a Do (es la escala mayor) |
-| 2 | Dorian | dórico | Re a Re |
-| 3 | Phrygian | frigio | Mi a Mi |
-| 4 | Lydian | lidio | Fa a Fa |
-| 5 | Mixolydian | mixolidio | Sol a Sol |
-| 6 | Aeolian | eólico | La a La (es la menor natural) |
-| 7 | Locrian | locrio | Si a Si |
+- **Escribir una escala mayor.** Pon los siete nombres en orden desde la casa y añade las alteraciones de su armadura. Mi♭ mayor: Mi♭ Fa Sol La♭ Si♭ Do Re.
+- **La relativa.** Una tonalidad mayor y su relativa menor tienen las mismas notas y distinta casa. De la mayor a la menor bajas 3 semitonos contando tres nombres (Do mayor → La menor); de la menor a la mayor los subes (Mi menor → Sol mayor). Es la fila del eólico en la tabla de arriba: la menor natural es el modo eólico de su escala madre.
 
-<Keyboard low="D4" high="D5" highlight={["D", "E", "F", "G", "A", "B", "C"]} labels="degree" tonic="D" label="Re dórico: las teclas blancas contadas desde Re" />
-
-<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("D:dorian").s("piano")' label="Escuchar Re dórico" />
-
-<Listen client:visible code='n("1 2 3 4 5 6 7 8").scale("C:major").s("piano")' label="Escuchar Do mayor desde Re: las mismas ocho notas" />
-
-## Deletrear cualquier modo
-
-Para escribir un modo en otra tónica no hace falta memorizar siete fórmulas: busca su **mayor relativa**. Re dórico vive en Do mayor porque Re es el 2.º grado de Do. Entonces, Sol dórico vive en la mayor donde Sol es el 2.º grado: Fa mayor. Sol dórico = Sol La Si♭ Do Re Mi Fa.
-
-| Modo | Su tónica es el grado… de la mayor relativa | Ejemplo |
-|---|---|---|
-| dórico | 2.º | La dórico → Sol mayor: La Si Do Re Mi Fa♯ Sol |
-| frigio | 3.º | Si frigio → Sol mayor: Si Do Re Mi Fa♯ Sol La |
-| lidio | 4.º | Re lidio → La mayor: Re Mi Fa♯ Sol♯ La Si Do♯ |
-| mixolidio | 5.º | Re mixolidio → Sol mayor: Re Mi Fa♯ Sol La Si Do |
-| eólico | 6.º | Mi eólico → Sol mayor: Mi Fa♯ Sol La Si Do Re |
-| locrio | 7.º | Do♯ locrio → Re mayor: Do♯ Re Mi Fa♯ Sol La Si |
-
-<Fretboard highlight={["G", "A", "B", "C", "D", "E", "F#"]} frets={5} label="Las notas de Sol mayor: según dónde pongas la tónica son Sol jónico, La dórico, Si frigio, Do lidio, Re mixolidio, Mi eólico o Fa♯ locrio" />
+## Para ir más lejos
 
 <details>
-  <summary>¿Por qué se llaman griegos?</summary>
+  <summary>¿Por qué tienen esos nombres?</summary>
 
-Los nombres vienen de regiones de la antigua Grecia (Dóride, Frigia, Lidia…), pero los modos que usamos hoy no son los griegos originales: son los de la música medieval de la Iglesia, rebautizados en el Renacimiento. Hoy suenan en el jazz, el rock, el folk y las bandas sonoras.
+Los nombres vienen de pueblos y regiones de la antigua Grecia (los dorios, Frigia, Lidia…), pero los modos que usamos hoy no son los griegos originales: son los de la música medieval de la Iglesia, rebautizados siglos después. Hoy suenan en el jazz, el rock, el folk y las bandas sonoras.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Un modo son las notas de una escala mayor con otra de sus notas haciendo de casa. Hay siete: jónico, dórico, frigio, lidio, mixolidio, eólico y locrio, uno por cada grado. Para escribir cualquiera, encuentra su escala madre, escríbela y empieza por la casa del modo.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Escribir cualquiera de los siete modos desde una tónica, con el deletreo correcto (piensa en la mayor relativa), y repasar escalas mayores y relativas de M02.
+  Escribir las siete notas de cualquier modo desde Do, Re, Mi, Fa, Sol, La o Si, en orden y con sus ♯ o ♭; escribir escalas mayores; y dar la relativa menor de una tonalidad mayor o la relativa mayor de una menor.
 </Callout>

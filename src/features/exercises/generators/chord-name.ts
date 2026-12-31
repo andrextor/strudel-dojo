@@ -1,5 +1,5 @@
 import { spellTriad, TRIAD_QUALITIES, type TriadQuality } from '../../theory/chords.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { chordLabel, MAJOR_TONICS, parseQualities, voiceUp } from './_shared.ts'
 
@@ -45,11 +45,11 @@ export const chordName: Generator<Params> = {
       key: `chord-name:${root}:${quality}:${inversion}`,
       generator: 'chord-name',
       skill: 'inversions',
-      prompt: `¿Qué acorde forman ${order.map((n) => formatNote(n, 'latin')).join(', ')} (de la más grave a la más aguda)?`,
+      prompt: `¿Qué acorde forman ${order.map((n) => noteTag(n)).join(', ')} (de la más grave a la más aguda)?`,
       input: { kind: 'choice', options },
       marked: voiced,
       answer: { kind: 'choice', index: options.indexOf(correct) },
-      explanation: `Es ${correct}. Abajo está ${formatNote(bass, 'latin')}, ${BASS_ROLE[inversion]}.`,
+      explanation: `Ordenadas saltando un nombre quedan ${triad.map((n) => noteTag(n)).join(', ')}: la fundamental es ${noteTag(root)}. Abajo está ${noteTag(bass)}, ${BASS_ROLE[inversion]}. Es ${correct}.`,
     }
   },
 }

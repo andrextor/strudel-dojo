@@ -6,53 +6,132 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  **Armonizar** (*harmonize*) es elegir acordes para una melodía. La regla básica: en cada compás, busca un acorde que contenga las notas importantes de la melodía. Con solo **I, IV y V** cubres todas las notas de la escala mayor.
-</Callout>
+Escucha esta melodía sola. Después escúchala otra vez, con acordes debajo.
 
-## I, IV y V cubren la escala
-
-En Do mayor, I = Do–Mi–Sol, IV = Fa–La–Do y V = Sol–Si–Re. Entre los tres están las siete notas:
-
-| Nota de la melodía | Do | Re | Mi | Fa | Sol | La | Si |
-|--------------------|----|----|----|----|-----|----|----|
-| Acorde que la tiene | I o IV | V | I | IV | I o V | IV | V |
-
-Re, Mi, Fa, La y Si están en un solo acorde: la elección es clara. Do y Sol están en dos, y ahí decides por el camino: si vienes de la dominante, el I cierra; si quieres seguir, el IV o el V mantienen el movimiento.
-
-<Keyboard low="C4" high="C5" highlight={["F4", "A4", "C5"]} labels="name" label="IV de Do mayor: Fa, La y Do. Armoniza Fa y La" />
-
-## Escuchar la diferencia
-
-La misma melodía con Do mayor en todos los compases, y luego con el acorde que corresponde a cada uno:
+<Listen client:visible code='note("<[e4 g4] [f4 a4] [d4 b3] c4>").s("piano")' label="Una melodía sola" />
 
 <Listen client:visible code={`stack(
-  note("<[e5 g5] [f5 a5] [d5 b4] c5>").s("piano"),
-  chord("<C C C C>").voicing().s("piano")
-)`} label="Escuchar la melodía con C en todos los compases" />
+  note("<[e4 g4] [f4 a4] [d4 b3] c4>").s("piano"),
+  note("<[c3,e3,g3] [c3,f3,a3] [b2,d3,g3] [c3,e3,g3]>").s("piano")
+)`} label="La misma melodía con acordes debajo" />
+
+Los acordes son la ropa de la melodía: no cambian quién es, pero la visten. Y como con la ropa, no cualquiera le queda bien. Escucha la misma melodía con un solo acorde todo el rato:
 
 <Listen client:visible code={`stack(
-  note("<[e5 g5] [f5 a5] [d5 b4] c5>").s("piano"),
-  chord("<C F G C>").voicing().s("piano")
-)`} label="Escuchar la melodía armonizada con I–IV–V–I" />
+  note("<[e4 g4] [f4 a4] [d4 b3] c4>").s("piano"),
+  note("<[c3,e3,g3] [c3,e3,g3] [c3,e3,g3] [c3,e3,g3]>").s("piano")
+)`} label="La misma melodía con un solo acorde: en el segundo y el tercer compás algo roza" />
 
-En el compás 2, Fa y La chocan con Do mayor. Con Fa mayor encajan. Y fíjate: el final V → I con Do arriba es una cadencia auténtica perfecta.
+Elegir los acordes que acompañan una melodía se llama **armonizar**. Esta lección te enseña la regla básica: **el acorde tiene que contener la nota de la melodía**.
 
-## Ritmo armónico
+## Con tres acordes alcanza
 
-El **ritmo armónico** (*harmonic rhythm*) es cada cuánto cambia el acorde. Hasta ahora fue uno por compás, pero si la melodía cambia de zona a mitad de compás, también puede cambiar el acorde:
+En una tonalidad mayor hay tres acordes principales: el **I**, el **IV** y el **V**. Son los acordes mayores que nacen sobre las notas 1, 4 y 5 de la escala. En Do mayor son C (Do mayor), F (Fa mayor) y G (Sol mayor).
+
+Mira sus notas, con el número que tiene cada una en la escala:
+
+| Acorde | Notas en Do mayor | Números en la escala |
+|--------|-------------------|----------------------|
+| **I** · C | Do, Mi, Sol | 1, 3, 5 |
+| **IV** · F | Fa, La, Do | 4, 6, 1 |
+| **V** · G | Sol, Si, Re | 5, 7, 2 |
+
+<Keyboard low="C4" high="D5" highlight={["G4", "B4", "D5"]} labels="degree" tonic="C" label="El V de Do mayor: Sol, Si y Re, que son las notas 5, 7 y 2 de la escala" />
+
+Entre los tres tienen las siete notas de la escala. Por eso con I, IV y V puedes vestir cualquier melodía que no se salga de la escala. Dale la vuelta a la tabla y tienes la respuesta para cada nota:
+
+| Nota de la melodía | 1 · Do | 2 · Re | 3 · Mi | 4 · Fa | 5 · Sol | 6 · La | 7 · Si |
+|--------------------|--------|--------|--------|--------|---------|--------|--------|
+| Acorde que la contiene | I o IV | **V** | **I** | **IV** | I o V | **IV** | **V** |
+
+Para recordarlo: **1-3-5 es el I, 4-6-1 es el IV, 5-7-2 es el V**.
+
+Las notas 2, 3, 4, 6 y 7 están en un solo acorde: no hay nada que decidir. Las notas 1 y 5 están en dos, y ahí eliges según el momento de la frase (más abajo verás cómo). **La práctica y la prueba solo te preguntan por las cinco notas que tienen una única respuesta.**
+
+## Por qué: una nota de fuera roza
+
+Escucha la nota Fa sobre el acorde de Do mayor, y después sobre el de Fa mayor.
+
+<Listen client:visible code='stack(note("f4"), note("[c3,e3,g3]")).s("piano")' label="Fa sobre Do mayor (Do, Mi, Sol): roza" />
+
+<Listen client:visible code='stack(note("f4"), note("[c3,f3,a3]")).s("piano")' label="Fa sobre Fa mayor (Fa, La, Do): encaja" />
+
+En Do mayor no hay Fa, pero hay Mi, que está pegado a Fa: a un solo semitono, la tecla de al lado. Dos notas tan juntas sonando a la vez se pelean. En Fa mayor el Fa es una nota del acorde y descansa.
+
+Eso era lo que rozaba al principio. En el segundo compás la melodía canta Fa y La, y debajo seguía sonando Do mayor.
+
+## Cómo se hace
+
+La pregunta es de este estilo: "En Sol mayor, la melodía se queda en Fa♯ todo el compás. ¿Cuál de los acordes principales (I, IV, V) la contiene?".
+
+1. **Escribe la escala mayor** de la tonalidad, numérala del 1 al 7 y mira qué número tiene la nota de la melodía.
+2. **Busca el número en la regla:** 3 va con el I; 4 y 6 van con el IV; 7 y 2 van con el V.
+3. **Tradúcelo a la tonalidad.** El I, el IV y el V son los acordes mayores sobre las notas 1, 4 y 5 de la escala.
+
+## Tres ejemplos resueltos
+
+**En Sol mayor, la melodía se queda en Fa♯.** Escala: Sol, La, Si, Do, Re, Mi, Fa♯. Fa♯ es la nota 7, y el 7 va con el V. La nota 5 es Re. Respuesta: **V: Re mayor (D)**, que tiene Re, Fa♯ y La.
+
+**En Fa mayor, la melodía se queda en Si♭.** Escala: Fa, Sol, La, Si♭, Do, Re, Mi. Si♭ es la nota 4, y el 4 va con el IV. Respuesta: **IV: Si♭ mayor (B♭)**, que tiene Si♭, Re y Fa.
+
+**En Mi mayor, la melodía se queda en Do♯.** Este tiene más sostenidos. Escala: Mi, Fa♯, Sol♯, La, Si, Do♯, Re♯. Do♯ es la nota 6, y el 6 va con el IV. La nota 4 es La. Respuesta: **IV: La mayor (A)**, que tiene La, Do♯ y Mi.
 
 <Listen client:visible code={`stack(
-  note("<[c5 d5] [e5 f5] [g5 b4] c5>").s("piano"),
-  chord("<[C G] [C F] [C G] C>").voicing().s("piano")
-)`} label="Escuchar dos acordes por compás siguiendo la melodía" />
+  note("<f#4 g4>").s("piano"),
+  note("<[d3,f#3,a3] [d3,g3,b3]>").s("piano")
+)`} label="En Sol mayor: Fa♯ sobre Re mayor (el V) y después Sol sobre Sol mayor (el I)" />
+
+## Armonizar una melodía entera
+
+Una melodía de verdad tiene varias notas por compás (un compás es cada grupo de cuatro pulsos: 1, 2, 3, 4). No hace falta que todas estén en el acorde. Mandan las importantes:
+
+- Las que caen en el **tiempo fuerte**: el primer pulso del compás, el "1" cuando cuentas. Ahí cae el peso.
+- Las que duran más.
+
+Con eso, los pasos son:
+
+1. **Busca las notas importantes** de cada compás.
+2. **Elige el acorde que las contiene**, con la regla 1-3-5, 4-6-1, 5-7-2.
+3. **Si la nota es la 1 o la 5, decide por el momento.** Al empezar y al terminar la frase, el I, porque es la casa. En el penúltimo compás, el V, porque V → I es la manera más firme de cerrar (la cadencia auténtica).
+
+La melodía del principio, compás por compás:
+
+| Compás | 1 | 2 | 3 | 4 |
+|--------|---|---|---|---|
+| Notas | Mi, Sol | Fa, La | Re, Si | Do |
+| Números | 3, 5 | 4, 6 | 2, 7 | 1 |
+| Acorde | I · C | IV · F | V · G | I · C |
+
+En el compás 4, Do podría llevar el I o el IV. Como la frase termina ahí, va el I.
+
+## Cada cuánto cambia el acorde
+
+Hasta ahora hubo un acorde por compás. Pero el acorde puede cambiar más seguido o menos. A eso se le llama **ritmo armónico**: cada cuánto cambia el acorde.
+
+Escucha otra melodía, que sube por pasos, primero con un acorde por compás y después con dos:
+
+<Listen client:visible code={`stack(
+  note("<[c4 d4] [e4 f4] [g4 b3] c4>").s("piano"),
+  note("<[c3,e3,g3] [c3,e3,g3] [b2,d3,g3] [c3,e3,g3]>").s("piano")
+)`} label="Un acorde por compás: C, C, G, C" />
+
+<Listen client:visible code={`stack(
+  note("<[c4 d4] [e4 f4] [g4 b3] c4>").s("piano"),
+  note("<[[c3,e3,g3] [b2,d3,g3]] [[c3,e3,g3] [c3,f3,a3]] [[c3,e3,g3] [b2,d3,g3]] [c3,e3,g3]>").s("piano")
+)`} label="Dos acordes por compás, uno para cada nota: C G, C F, C G, C" />
+
+Las dos sirven. Con un acorde por compás, la segunda nota de cada compás pasa rápido y no molesta. Con dos, cada nota tiene su propio acorde y la música se siente más movida.
 
 <details>
-  <summary>¿Y las notas que no están en el acorde?</summary>
+  <summary>Para ir más lejos: las notas de paso</summary>
 
-No todas las notas tienen que estar en el acorde. Las que caen en tiempo débil y van de paso entre dos notas del acorde se llaman **notas de paso** (*passing tones*): suenan bien porque se mueven enseguida. Lo que importa es que las notas de los tiempos fuertes pertenezcan al acorde.
+Una nota que no está en el acorde, cae fuera del tiempo fuerte y va caminando de una nota del acorde a otra se llama **nota de paso**. Suena bien porque se mueve enseguida. En el ejemplo de un acorde por compás, el Re del primer compás es una nota de paso entre Do y Mi.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Armonizar es elegir acordes para una melodía, y la regla básica es que el acorde contenga la nota. Con I, IV y V alcanza: las notas 1, 3 y 5 de la escala están en el I; las notas 4, 6 y 1, en el IV; y las notas 5, 7 y 2, en el V. Mandan las notas del tiempo fuerte y las largas.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Elegir entre I, IV y V el acorde que contiene una nota de la melodía, en cualquier tonalidad mayor. Repasarás también las funciones, las cadencias, las escalas mayores y el deletreo de tríadas.
+  Elegir entre I, IV y V el acorde que contiene una nota de la melodía (la 2, la 3, la 4, la 6 o la 7 de la escala) en cualquier tonalidad mayor. También repasarás el papel de cada acorde, las cadencias leídas, las escalas mayores y las notas de las tríadas mayores, menores y disminuidas.
 </Callout>

@@ -10,7 +10,7 @@
     {
       "id": "M05-T01",
       "title": "Transportar por intervalo",
-      "goal": "Mover melodías y acordes un intervalo dado conservando el deletreo correcto.",
+      "goal": "Subir melodías y acordes un intervalo dado y escribir cada nota con el ♯ o ♭ de la tonalidad nueva.",
       "skills": ["transpose-interval"],
       "lesson": "m05-t01",
       "practice": {
@@ -151,7 +151,7 @@
     {
       "id": "M05-T04",
       "title": "El círculo como mapa",
-      "goal": "Usar el círculo de quintas para encontrar tonalidades vecinas y encadenar ii–V.",
+      "goal": "Usar el círculo de quintas para encontrar tonalidades vecinas y el ii–V que lleva a cada tonalidad.",
       "skills": ["circle-of-fifths"],
       "lesson": "m05-t04",
       "practice": {

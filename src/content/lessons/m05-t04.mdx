@@ -3,47 +3,128 @@ topic: M05-T04
 title: El círculo como mapa
 ---
 import Listen from '../../features/strudel/Listen.tsx'
+import CircleOfFifths from '../../components/lesson/CircleOfFifths.tsx'
 import Callout from '../../components/ui/Callout.tsx'
-import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  El **círculo de quintas** (*circle of fifths*) ordena las doce tonalidades mayores: cada paso a la derecha sube una quinta y suma un ♯ (o quita un ♭). Las vecinas son las tonalidades más cercanas, y recorrerlo hacia la izquierda, de quinta en quinta, es el camino de muchas progresiones: ii–V–I.
+Escucha estos tres acordes. Cada uno empuja al siguiente, y el último suena a llegada.
+
+<Listen client:visible code='chord("<Dm G C C>").voicing().s("piano")' label="Tres acordes que caen uno sobre otro hasta llegar a casa" />
+
+Ese camino aparece en miles de canciones, y siempre se puede encontrar en el mismo dibujo: un reloj que en lugar de horas tiene notas. Los músicos lo llaman **círculo de quintas** y lo usan como mapa.
+
+## El reloj
+
+<CircleOfFifths label="El círculo de quintas: Do a las 12; por fuera las tonalidades mayores, por dentro las menores, y entre las dos el número de ♯ o ♭" />
+
+Así se lee:
+
+- **Do mayor está a las 12** y no tiene sostenidos ni bemoles.
+- **Cada hora a la derecha sube una quinta** y suma un sostenido: Sol (1 ♯), Re (2 ♯), La (3 ♯), Mi (4 ♯), Si (5 ♯), Fa♯ (6 ♯).
+- **Cada hora a la izquierda baja una quinta** y suma un bemol: Fa (1 ♭), Si♭ (2 ♭), Mi♭ (3 ♭), La♭ (4 ♭), Re♭ (5 ♭).
+
+Una **quinta** es la distancia de cinco nombres de nota y 7 semitonos (7 teclas de al lado): de Do a Sol pisas Do, Re, Mi, Fa, Sol.
+
+<Listen client:visible code='chord("<C G D A E B>").voicing().s("piano")' label="El reloj hacia la derecha, de las 12 a las 5: Do, Sol, Re, La, Mi, Si" />
+
+<Listen client:visible code='chord("<C F Bb Eb Ab Db>").voicing().s("piano")' label="El reloj hacia la izquierda, de las 12 a las 7: Do, Fa, Si♭, Mi♭, La♭, Re♭" />
+
+Abajo el círculo se cierra. A las 6 está Fa♯ mayor y a las 7, Re♭ mayor. Por eso **a la derecha de Fa♯ está Re♭**, y a la izquierda de Re♭ está Fa♯. No hay truco: Re♭ es la misma tecla que Do♯, que está una quinta arriba de Fa♯. Es una tecla con dos nombres, y se usa el nombre que da la armadura más corta.
+
+<Callout tone="hint" title="Un truco para recordar el orden">
+  La fila de los sostenidos que ya conoces, Fa, Do, Sol, Re, La, Mi, Si, es el reloj leído de las 11 a las 5.
 </Callout>
 
-## El mapa
+## Qué te dice el mapa
 
-Hacia la derecha (una quinta arriba): **C → G → D → A → E → B → F♯**. Hacia la izquierda (una quinta abajo): **C → F → B♭ → E♭ → A♭ → D♭ → G♭**. F♯ y G♭ suenan igual: ahí el círculo se cierra.
+### La hora de al lado
 
-| ♭ | 5 | 4 | 3 | 2 | 1 | 0 | 1 | 2 | 3 | 4 | 5 | ♯ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | D♭ | A♭ | E♭ | B♭ | F | **C** | G | D | A | E | B | |
+Para saber qué tonalidad está a la derecha de otra, sube una quinta; para la de la izquierda, baja una quinta. Sin el dibujo se hace en dos pasos:
 
-Lo que te dice el mapa:
+1. **Cuenta cinco nombres de nota**, hacia arriba o hacia abajo.
+2. **Comprueba los 7 semitonos** y ajusta con ♯ o ♭.
 
-- **Vecinas**: las tonalidades a un paso comparten seis de siete notas. Son las modulaciones más suaves (lo viste en el tema anterior).
-- **Distancia**: cuantos más pasos, más notas cambian. De C a A hay tres pasos: tres sostenidos nuevos.
-- **Relativas**: cada tonalidad mayor comparte su lugar con su relativa menor (C con Am, G con Em).
+- **A la derecha de Re:** Re, Mi, Fa, Sol, La. Hay 7 semitonos: **La mayor**.
+- **A la izquierda de Si♭:** Si, La, Sol, Fa, Mi. De Si♭ bajando a Mi hay solo 6 semitonos; falta uno, así que es **Mi♭ mayor**.
+- **A la derecha de Si:** Si, Do, Re, Mi, Fa. De Si a Fa hay 6 semitonos; falta uno, así que es **Fa♯ mayor**.
 
-<Listen client:visible code='chord("<C G D A E B>").voicing().s("piano")' label="Escuchar el círculo hacia la derecha: C G D A E B" />
+### Las vecinas
 
-<Listen client:visible code='chord("<C F Bb Eb Ab Db>").voicing().s("piano")' label="Escuchar el círculo hacia la izquierda: C F B♭ E♭ A♭ D♭" />
+Las dos tonalidades que están a una hora de otra son sus **vecinas**: solo se diferencian de ella en una nota, y por eso mudarse a una vecina suena suave. Las vecinas de Sol mayor son Re mayor (a la derecha) y Do mayor (a la izquierda). Las de Si♭ mayor son Fa mayor y Mi♭ mayor.
 
-## Quintas que caen: ii–V–I
+<CircleOfFifths highlight={["C", "G", "D"]} minors={false} label="Sol mayor y sus dos vecinas: Re mayor a la derecha y Do mayor a la izquierda" />
 
-En una tonalidad mayor, ii → V → I baja de quinta en quinta: en Do, Dm → G → C (Re está una quinta arriba de Sol, y Sol una quinta arriba de Do). Es el círculo recorrido hacia la izquierda.
+### La armadura
 
-Si encadenas varios ii–V, cada uno lleva a una tonalidad un tono más abajo: Dm–G (hacia C), Cm–F (hacia B♭), B♭m–E♭ (hacia A♭).
+La armadura es el aviso de cuántos sostenidos o bemoles tiene una tonalidad. En el reloj es la hora: La mayor está a las 3 y tiene 3 sostenidos; La♭ mayor está cuatro horas a la izquierda y tiene 4 bemoles.
 
-<Listen client:visible code='chord("<Dm7 G7 Cm7 F7 Bbm7 Eb7 Ab Ab>").voicing().s("piano")' label="Escuchar ii–V encadenados que bajan un tono: hacia C, B♭ y A♭" />
+### La relativa menor
 
-<Keyboard low="C3" high="B4" highlight={["D", "G", "C"]} labels="name" label="Re, Sol, Do: las fundamentales de ii–V–I en Do mayor, de quinta en quinta" />
+Cada tonalidad mayor tiene una menor **relativa**: usa exactamente las mismas notas, pero su casa es otra. Están en el anillo de dentro, en la misma hora que su mayor: La menor con Do mayor, Mi menor con Sol mayor.
+
+- **De la mayor a su relativa menor: baja 3 semitonos**, contando tres nombres. Mi♭ mayor: Mi, Re, Do → **Do menor**.
+- **De la menor a su relativa mayor: sube 3 semitonos**, contando tres nombres. Fa♯ menor: Fa, Sol, La → **La mayor**.
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<C4:major A3:minor>").s("piano")' label="Do mayor y su relativa, La menor: las mismas notas con otra casa" />
+
+## El camino a casa: ii–V
+
+Vuelve a los tres acordes del principio. En Do mayor eran Dm, G y C. Aquí los acordes van con su nombre corto: **C** es Do mayor, **G** es Sol mayor, y la **m** quiere decir menor (**Dm** es Re menor).
+
+Con las notas de una tonalidad se forman siete acordes, que se numeran con romanos: en mayúscula si son mayores y en minúscula si son menores. Dm es el **ii** de Do mayor (se lee "el dos"), G es el **V** ("el cinco") y C es el **I** ("el uno"). La pareja **ii–V**, "dos cinco", es el camino más usado para llegar a una casa.
+
+Míralo en el reloj: Re está a las 2, Sol a la 1 y Do a las 12. El ii–V–I baja una hora en cada acorde.
+
+<CircleOfFifths highlight={["D", "G", "C"]} minors={false} label="Para llegar a Do: el V es Sol, una hora a la derecha; el ii es Re, dos horas a la derecha" />
+
+### Cómo encontrar el ii–V que lleva a una tonalidad
+
+1. **Busca la meta** en el reloj.
+2. **Una hora a la derecha está el V.** Es un acorde mayor.
+3. **Dos horas a la derecha está el ii.** Es un acorde menor: ponle la m.
+4. **Escríbelos en orden: ii–V.**
+
+¿Por qué importa cuál eliges? Escucha el ii–V de Do y luego el de su vecina Sol, los dos intentando llegar a C:
+
+<Listen client:visible code='chord("<Dm G C C Am D C C>").voicing().s("piano")' label="Dm–G llega a Do con naturalidad; Am–D (el ii–V de Sol) no encaja" />
+
+### Cuatro ejemplos resueltos
+
+- **¿Qué ii–V lleva a Do mayor?** Una hora a la derecha, Sol; dos horas, Re. **Dm–G**.
+- **¿Qué ii–V lleva a Si♭ mayor?** Una hora a la derecha, Fa; dos horas, Do. **Cm–F**.
+- **¿Qué ii–V lleva a Re♭ mayor?** Una hora a la derecha, La♭; dos horas, Mi♭. **E♭m–A♭**.
+- **¿Qué ii–V lleva a Fa♯ mayor?** Una hora a la derecha el dibujo dice Re♭ y dos horas, La♭. Pero Fa♯ mayor se escribe con sostenidos, así que se usan sus otros nombres, Do♯ y Sol♯: **G♯m–C♯**.
+
+<Listen client:visible code='chord("<Cm F Bb Bb>").voicing().s("piano")' label="El ii–V que lleva a Si♭ mayor: Cm, F y llegada a B♭" />
+
+Para comprobar una respuesta sin el dibujo: el V empieza una quinta arriba de la meta, y el ii una quinta arriba del V.
+
+## Repaso: mudarse a una vecina
+
+El reloj resume el tema anterior. Para modular a una vecina pasas por un acorde que esté en las dos tonalidades (el pivote) y tocas la dominante de la nueva, que es su V: el acorde mayor **una hora a su derecha**.
+
+- De Do mayor a Sol mayor: sirven de pivote C, Em, G y Am; la dominante de Sol es D.
+- De Do mayor a Fa mayor: sirven de pivote C, Dm, F y Am; la dominante de Fa es C.
+
+## Para ir más lejos
 
 <details>
-  <summary>¿Por qué el círculo y no la escala cromática?</summary>
+  <summary>ii–V encadenados</summary>
 
-En orden cromático (C, C♯, D…) las tonalidades vecinas casi no comparten notas: Do mayor y Re♭ mayor solo tienen dos en común (Fa y Do). En el círculo, cada paso cambia una sola nota. Por eso es el mapa que usan quienes componen para planear modulaciones y quienes improvisan para seguir ii–V.
+Si tocas un ii–V detrás de otro y cada vez bajas dos horas, cada pareja apunta a una tonalidad un tono más grave: Dm–G (hacia Do), Cm–F (hacia Si♭), B♭m–E♭ (hacia La♭). Es un recurso típico del jazz.
+
+<Listen client:visible code='chord("<Dm7 G7 Cm7 F7 Bbm7 Eb7 Ab Ab>").voicing().s("piano")' label="ii–V encadenados que apuntan a Do, a Si♭ y a La♭, donde por fin descansan" />
 </details>
 
+<details>
+  <summary>¿Por qué de quinta en quinta y no nota por nota?</summary>
+
+Si ordenas las tonalidades tecla por tecla (Do, Re♭, Re…), dos seguidas casi no comparten notas: Do mayor y Re♭ mayor solo tienen en común Fa y Do. En el círculo, cada hora cambia una sola nota. Por eso sirve de mapa: la distancia en el reloj es la distancia al oído.
+</details>
+
+<Callout tone="info" title="En resumen">
+  El círculo de quintas es un reloj de tonalidades: una hora a la derecha es una quinta arriba y un sostenido más; una hora a la izquierda, una quinta abajo y un bemol más. Las vecinas están a una hora, las relativas menores en el anillo interior, y para llegar a una tonalidad el V está una hora a su derecha y el ii, dos.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Decir qué tonalidad está una quinta arriba o abajo en el círculo, nombrar las dos vecinas de una tonalidad mayor, reconocer el ii–V que lleva a cada tonalidad, y repasar armaduras y relativas.
+  Decir qué tonalidad mayor está a la derecha o a la izquierda de otra; nombrar sus dos vecinas; elegir el ii–V que lleva a una tonalidad; elegir el acorde pivote o la dominante al modular a una vecina; decir cuántos sostenidos o bemoles tiene una armadura; y dar la relativa menor de una mayor o la relativa mayor de una menor.
 </Callout>

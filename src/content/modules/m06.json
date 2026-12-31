@@ -10,7 +10,7 @@
     {
       "id": "M06-T01",
       "title": "Modos como rotaciones",
-      "goal": "Deletrear los siete modos (jónico, dórico, frigio, lidio, mixolidio, eólico y locrio) como rotaciones de una escala mayor, desde cualquier tónica natural.",
+      "goal": "Escribir las notas de los siete modos (jónico, dórico, frigio, lidio, mixolidio, eólico y locrio) a partir de su escala madre, desde cualquier tónica natural.",
       "skills": ["mode-spelling"],
       "lesson": "m06-t01",
       "practice": {
@@ -148,7 +148,7 @@
     {
       "id": "M06-T04",
       "title": "Progresiones modales",
-      "goal": "Reconocer y tocar las vamps de cada modo (i–IV dórico, I–♭VII mixolidio, i–♭II frigio, I–II lidio, i–♭VI–♭VII eólico) sobre drones y pedales.",
+      "goal": "Reconocer, leyendo los acordes o de oído, la vamp de cada modo (i–IV dórico, I–♭VII mixolidio, i–♭II frigio, I–II lidio, i–♭VI–♭VII eólico).",
       "skills": ["modal-progressions", "melodic-dictation"],
       "lesson": "m06-t04",
       "practice": {

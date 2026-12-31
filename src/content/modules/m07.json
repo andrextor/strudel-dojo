@@ -10,7 +10,7 @@
     {
       "id": "M07-T01",
       "title": "Acordes de séptima",
-      "goal": "Construir maj7, 7, m7, m7♭5, dim7 y mMaj7 desde cualquier fundamental, con el deletreo correcto.",
+      "goal": "Construir maj7, 7, m7, m7♭5, dim7 y mMaj7 desde cualquier fundamental, con el nombre exacto de cada nota.",
       "skills": ["seventh-chords"],
       "lesson": "m07-t01",
       "practice": {
@@ -62,7 +62,7 @@
     {
       "id": "M07-T02",
       "title": "Campo armónico con séptimas",
-      "goal": "Nombrar los siete acordes de séptima de cualquier tonalidad mayor (Imaj7 iim7 iiim7 IVmaj7 V7 vim7 viiø7) y tocarlos como progresión.",
+      "goal": "Nombrar los siete acordes de séptima de cualquier tonalidad mayor (Imaj7 iim7 iiim7 IVmaj7 V7 vim7 viiø7) y decir qué grado es un acorde dado.",
       "skills": ["diatonic-sevenths"],
       "lesson": "m07-t02",
       "practice": {
@@ -108,7 +108,7 @@
     {
       "id": "M07-T03",
       "title": "Tensiones",
-      "goal": "Reconocer qué tensiones (9, 11, 13) están disponibles y cuáles se evitan sobre cada acorde de séptima diatónico.",
+      "goal": "Reconocer qué notas de color (9, 11 y 13) están disponibles y cuáles chocan sobre cada acorde de séptima de una tonalidad mayor.",
       "skills": ["tensions"],
       "lesson": "m07-t03",
       "practice": {

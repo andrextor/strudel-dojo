@@ -82,6 +82,13 @@ export function formatNote(pc: string, notation: Notation): string {
   return `${base}${accidental}${octave}`
 }
 
+// Generators cannot know the profile's notation, so they emit `{{C#4}}` and the UI renders it.
+export const noteTag = (name: string): string => `{{${name}}}`
+
+export function renderNotes(text: string, notation: Notation): string {
+  return text.replace(/\{\{([^}]*)\}\}/g, (_, name: string) => formatNote(name, notation))
+}
+
 export function sameSpelling(a: string, b: string): boolean {
   const na = Note.get(a)
   const nb = Note.get(b)

@@ -1,6 +1,6 @@
 import { Interval, Note } from 'tonal'
 import { formatInterval, intervalSteps } from '../../theory/intervals.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { INTERVAL_CATALOG, notePool } from './_shared.ts'
 
@@ -52,10 +52,10 @@ export const intervalName: Generator<Params> = {
       key: `interval-name:${root}>${high}`,
       generator: 'interval-name',
       skill: 'interval-quality',
-      prompt: `¿Qué intervalo hay de ${formatNote(first, 'american')} a ${formatNote(second, 'american')}?`,
+      prompt: `¿Qué intervalo hay de ${noteTag(first)} a ${noteTag(second)}?`,
       input: { kind: 'text', placeholder: 'p. ej. 3M o tercera mayor' },
       answer: { kind: 'text', accepted: [name] },
-      explanation: `De ${formatNote(root, 'american')} a ${formatNote(high, 'american')} hay una ${formatInterval(name, 'long')}. ${intervalSteps(root, name)}`,
+      explanation: `De ${noteTag(root)} a ${noteTag(high)} hay una ${formatInterval(name, 'long')}. ${intervalSteps(root, name)}`,
     }
   },
 }

@@ -10,7 +10,7 @@
     {
       "id": "M09-T01",
       "title": "Menor armónica y melódica",
-      "goal": "Construir la menor armónica y la melódica desde cualquier tónica, saber por qué existen y reconocer sus modos clave: frigio dominante, lidio dominante y alterada.",
+      "goal": "Construir la menor armónica y la melódica, saber qué problema resuelve cada una y escribir las tres escalas que salen de ellas: frigio dominante, lidio dominante y alterada.",
       "skills": ["minor-variants"],
       "lesson": "m09-t01",
       "practice": {
@@ -77,7 +77,7 @@
     {
       "id": "M09-T02",
       "title": "Pentatónicas y blues",
-      "goal": "Construir la pentatónica mayor, la menor y la escala de blues, tocarlas en las cinco cajas de la guitarra e improvisar con ellas.",
+      "goal": "Construir la pentatónica mayor, la menor y la escala de blues, entender por qué casi nada choca en ellas y encontrarlas en una caja de la guitarra.",
       "skills": ["pentatonic-blues"],
       "lesson": "m09-t02",
       "practice": {
@@ -132,7 +132,7 @@
     {
       "id": "M09-T03",
       "title": "Simétricas",
-      "goal": "Construir la escala de tonos enteros y las dos disminuidas (tono-semitono y semitono-tono), y entender por qué se repiten y tienen pocas transposiciones.",
+      "goal": "Construir la escala de tonos enteros y las dos disminuidas (tono-semitono y semitono-tono), entender por qué hay tan pocas distintas y escribir las tríadas aumentadas y disminuidas que viven dentro.",
       "skills": ["symmetric-scales"],
       "lesson": "m09-t03",
       "practice": {
@@ -192,7 +192,7 @@
     {
       "id": "M09-T04",
       "title": "Escala-acorde",
-      "goal": "Elegir la escala que encaja con cada acorde según su tipo y su contexto: los siete modos sobre las cuatriadas diatónicas, y frigio dominante, lidio dominante, alterada y menor melódica fuera de la tonalidad.",
+      "goal": "Elegir la escala que encaja con cada acorde: los siete modos sobre los acordes de séptima de una tonalidad mayor, y frigio dominante, lidio dominante, alterada y menor melódica cuando el acorde trae notas de fuera.",
       "skills": ["chord-scale"],
       "lesson": "m09-t04",
       "practice": {

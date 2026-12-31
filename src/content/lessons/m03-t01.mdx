@@ -5,45 +5,138 @@ title: Tríadas
 import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Fretboard from '../../components/lesson/LessonFretboard.tsx'
+import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Una **tríada** son tres notas apiladas por terceras: **fundamental**, **tercera** y **quinta**. La calidad depende de esas dos distancias: **mayor** (3M + 5J), **menor** (3m + 5J), **disminuida** (3m + 5d) y **aumentada** (3M + 5A).
-</Callout>
+Escucha estos dos sonidos. En cada uno suenan tres notas a la vez. Del primero al segundo solo cambia una nota, y aun así el primero suena claro y el segundo, más triste.
 
-## Apilar terceras
+<Listen client:visible code='note("[c3,e3,g3] ~ [c3,eb3,g3] ~").s("piano")' label="Tres notas a la vez, dos veces: solo cambia la del medio" />
 
-Desde Do, salta una letra cada vez: **Do, Mi, Sol**. Do–Mi es una tercera mayor (4 semitonos) y Do–Sol una quinta justa (7): Do mayor.
+Varias notas que suenan juntas forman un **acorde**. El acorde más sencillo tiene tres notas y se llama **tríada**. Esta lección te enseña cómo se eligen esas tres notas, por qué hay cuatro tipos de tríada y cómo escribir cualquiera.
 
-<Keyboard low="C4" high="B4" highlight={["C4", "E4", "G4"]} labels="name" label="Do mayor: Do, Mi, Sol" />
+## Una tecla sí, una no, una sí
 
-<Listen client:visible code='note("[c3,e3,g3]").s("piano")' label="Escuchar Do mayor" />
+Pon un dedo en Do. Sáltate Re y toca Mi. Sáltate Fa y toca Sol. Ya tienes una tríada: **Do, Mi, Sol**.
 
-| Calidad | Tercera | Quinta | Sobre Do | Cifrado |
-|---------|---------|--------|----------|---------|
-| Mayor | 3M (4) | 5J (7) | Do Mi Sol | C |
-| Menor | 3m (3) | 5J (7) | Do Mi♭ Sol | Cm |
-| Disminuida | 3m (3) | 5d (6) | Do Mi♭ Sol♭ | C° (Cdim) |
-| Aumentada | 3M (4) | 5A (8) | Do Mi Sol♯ | C+ (Caug) |
+<Keyboard low="C4" high="B4" highlight={["C4", "E4", "G4"]} labels="name" label="Una blanca sí, una no, una sí: Do, Mi, Sol" />
 
-<Listen client:visible code='note("<[c3,e3,g3] [c3,eb3,g3] [c3,eb3,gb3] [c3,e3,g#3]>").s("piano")' label="Escuchar las cuatro calidades sobre Do" />
+<Listen client:visible code='note("c4 e4 g4 [c4,e4,g4]").s("piano")' label="Do, Mi y Sol: primero una por una y después juntas" />
 
-<Callout tone="hint" title="Para el oído">
-  La mayor suena luminosa, la menor oscura, la disminuida tensa (pide moverse) y la aumentada suspendida, como sin resolver.
-</Callout>
+En el pentagrama una tríada parece un muñeco de nieve: tres bolas apiladas, las tres sobre línea o las tres sobre espacio.
 
-<details>
-  <summary>¿Y el deletreo?</summary>
+<Staff client:visible abc={'X:1\nL:1/1\nK:C\n[CEG] | [DFA] | [EGB] |]'} label="Tres muñecos de nieve: Do–Mi–Sol, Re–Fa–La y Mi–Sol–Si" />
 
-Las tres notas son letras alternas: si la fundamental es Fa♯, las letras son Fa, La y Do. Fa♯ menor es **Fa♯, La, Do♯**, nunca Fa♯, La, Re♭. Por eso aparecen nombres como Si♭𝄫 o Fa𝄪 en algunas disminuidas y aumentadas.
-</details>
+Cada bola tiene su nombre:
+
+- La de abajo es la **fundamental**. Es la que le da el nombre al acorde.
+- La del medio es la **tercera**, porque está tres nombres de nota más arriba: Do, Re, Mi.
+- La de arriba es la **quinta**, porque está cinco nombres más arriba: Do, Re, Mi, Fa, Sol.
+
+Como siempre saltas un nombre, las tres notas de una tríada solo pueden llamarse de siete maneras. Lo que cambia después son los ♯ y los ♭.
+
+| Fundamental | Do | Re | Mi | Fa | Sol | La | Si |
+|-------------|----|----|----|----|-----|----|----|
+| Tercera | Mi | Fa | Sol | La | Si | Do | Re |
+| Quinta | Sol | La | Si | Do | Re | Mi | Fa |
+
+## El problema: dos muñecos que no suenan igual
+
+Do–Mi–Sol y Re–Fa–La se arman igual: una blanca sí, una no, una sí. Pero no suenan igual.
+
+<Listen client:visible code='note("[c3,e3,g3] ~ [d3,f3,a3] ~").s("piano")' label="Do–Mi–Sol y después Re–Fa–La" />
+
+La razón está en las teclas negras. Cuenta los **semitonos** (un semitono es pasar a la tecla de al lado, blanca o negra; la tecla de salida es el cero). De Do a Mi hay 4. De Re a Fa hay 3, porque entre Mi y Fa no hay tecla negra.
+
+<Keyboard low="C4" high="B4" count={["C4", "E4"]} label="De Do a Mi: 4 semitonos" />
+
+<Keyboard low="C4" high="B4" count={["D4", "F4"]} label="De Re a Fa: 3 semitonos" />
+
+Tú ya conoces esas dos distancias. La de 4 semitonos es la **tercera mayor** (la grande) y la de 3 es la **tercera menor** (la pequeña). El muñeco de Do tiene la bola del medio un poco más arriba que el de Re.
+
+## Los cuatro tipos de tríada
+
+Cada tipo tiene su receta: cuántos semitonos hay de la bola de abajo a la del medio, y cuántos de la del medio a la de arriba.
+
+| Tipo | Receta en semitonos | Sobre Do | Cómo suena |
+|------|---------------------|----------|------------|
+| **Mayor** | 4 + 3 | Do, Mi, Sol | Clara y firme |
+| **Menor** | 3 + 4 | Do, Mi♭, Sol | Más oscura, triste |
+| **Disminuida** | 3 + 3 | Do, Mi♭, Sol♭ | Apretada, inquieta |
+| **Aumentada** | 4 + 4 | Do, Mi, Sol♯ | Flotante, como sin suelo |
+
+Fíjate en qué cambia de una a otra. Siempre es una sola bola, un solo semitono:
+
+- De mayor a menor, **baja la del medio**.
+- De menor a disminuida, **baja también la de arriba**.
+- De mayor a aumentada, **sube la de arriba**.
+
+<Listen client:visible code='note("[c3,e3,g3] ~ [c3,eb3,g3] ~").s("piano")' label="Mayor y menor: baja la nota del medio (Mi → Mi♭)" />
+
+<Listen client:visible code='note("[c3,eb3,g3] ~ [c3,eb3,gb3] ~").s("piano")' label="Menor y disminuida: baja la nota de arriba (Sol → Sol♭)" />
+
+<Listen client:visible code='note("[c3,e3,g3] ~ [c3,e3,g#3] ~").s("piano")' label="Mayor y aumentada: sube la nota de arriba (Sol → Sol♯)" />
+
+Los nombres "disminuida" y "aumentada" salen de la quinta, la distancia de la bola de abajo a la de arriba. En la mayor y en la menor mide 7 semitonos (4 + 3 o 3 + 4): es la quinta justa, la de tamaño normal. En la disminuida mide 6: está encogida un semitono. En la aumentada mide 8: está estirada un semitono.
+
+### El nombre corto de un acorde
+
+Los acordes se suelen escribir con un nombre corto. Usa las notas a la manera inglesa: C = Do, D = Re, E = Mi, F = Fa, G = Sol, A = La, B = Si.
+
+| Nombre corto | C | Cm | C° | C+ |
+|--------------|---|----|----|----|
+| Se lee | Do mayor | Do menor | Do disminuido | Do aumentado |
+
+Si no lleva nada detrás, el acorde es mayor. La "m" es de menor.
+
+## Cómo se escribe una tríada
+
+1. **Escribe los tres nombres saltando uno**, todavía sin ♯ ni ♭. Desde Fa: Fa, La, Do.
+2. **Ponle a la fundamental su ♯ o su ♭**, si lo lleva.
+3. **Cuenta los semitonos de la receta y ajusta** la del medio y la de arriba con ♯ o ♭. El nombre de la nota no se toca.
+
+El paso 3 importa. Fa♯ menor es Fa♯, La, Do♯. Si escribes Re♭ en vez de Do♯ suena igual, porque es la misma tecla, pero ya no es un muñeco de nieve: te saltaste dos nombres. La práctica y la prueba lo cuentan como error.
+
+## Tres ejemplos resueltos
+
+**Re mayor (D).** Nombres: Re, Fa, La. Receta: 4 + 3. De Re a Fa hay 3 semitonos y hacen falta 4: sube Fa a **Fa♯**. De Fa♯ a La hay 3: está bien. Respuesta: **Re, Fa♯, La**.
+
+<Keyboard low="C4" high="B4" highlight={["D4", "F#4", "A4"]} labels="name" label="Re mayor: Re, Fa♯, La" />
+
+**Mi♭ menor (E♭m).** Nombres: Mi, Sol, Si, y la fundamental es Mi♭. Receta: 3 + 4. De Mi♭ a Sol hay 4 semitonos y hacen falta 3: baja Sol a **Sol♭**. De Sol♭ a Si hay 5 y hacen falta 4: baja Si a **Si♭**. Respuesta: **Mi♭, Sol♭, Si♭**.
+
+<Keyboard low="C4" high="B4" highlight={["Eb4", "Gb4", "Bb4"]} labels="name" label="Mi♭ menor: Mi♭, Sol♭, Si♭" />
+
+**Sol♭ disminuido (G♭°).** Este es de los difíciles. Nombres: Sol, Si, Re, y la fundamental es Sol♭. Receta: 3 + 3. De Sol♭ a Si hay 5 semitonos y hacen falta 3: hay que bajar Si **dos** semitonos. Eso se escribe con doble bemol: **Si𝄫**. Suena en la tecla de La, pero se sigue llamando Si. De Si𝄫 a Re hay 5 y hacen falta 3: baja Re dos semitonos, **Re𝄫**. Respuesta: **Sol♭, Si𝄫, Re𝄫**.
+
+<Keyboard low="C4" high="C5" highlight={["Gb4", "Bbb4", "Dbb5"]} labels="name" label="Sol♭ disminuido: Sol♭, Si𝄫 (la tecla de La) y Re𝄫 (la tecla de Do)" />
+
+En las aumentadas pasa lo contrario y aparece el doble sostenido (𝄪), que sube dos semitonos. Fa♯ aumentado es Fa♯, La♯, Do𝄪.
+
+<Listen client:visible code='note("<[d3,f#3,a3] [eb3,gb3,bb3] [gb3,a3,c4]>").s("piano")' label="Los tres ejemplos: Re mayor, Mi♭ menor y Sol♭ disminuido" />
+
+## De oído: dos preguntas
+
+Para reconocer el tipo sin ver las notas, hazte dos preguntas en orden:
+
+1. **¿Suena tranquila, como para quedarse ahí?** Entonces es mayor o menor. Si es clara, mayor. Si es oscura, menor.
+2. **¿Suena rara, como si tuviera que moverse?** Entonces es disminuida o aumentada. Si suena apretada y nerviosa, disminuida. Si suena abierta y flotante, aumentada.
+
+<Listen client:visible code='note("<[f3,a3,c4] [f3,ab3,c4] [f3,ab3,b3] [f3,a3,c#4]>").s("piano")' label="Los cuatro tipos sobre Fa: mayor, menor, disminuido y aumentado" />
 
 ## En la guitarra
 
-La forma de "Mi mayor" al aire contiene solo tres notas distintas, repetidas en varias octavas:
+El acorde de Mi mayor usa las seis cuerdas, pero solo tiene tres notas distintas, repetidas: Mi, Sol♯ y Si.
 
-<Fretboard highlight={["E", "G#", "B"]} frets={4} label="Mi, Sol♯ y Si: Mi mayor en las primeras posiciones" />
+<Fretboard positions={[{ string: 6, fret: 0 }, { string: 5, fret: 2 }, { string: 4, fret: 2 }, { string: 3, fret: 1, name: "Sol♯" }, { string: 2, fret: 0 }, { string: 1, fret: 0 }]} frets={4} label="Mi mayor: Mi, Si, Mi, Sol♯, Si, Mi" />
+
+Levanta el dedo de la 3.ª cuerda y Sol♯ baja a Sol: la bola del medio bajó un semitono y el acorde ahora es Mi menor.
+
+<Fretboard positions={[{ string: 6, fret: 0 }, { string: 5, fret: 2 }, { string: 4, fret: 2 }, { string: 3, fret: 0 }, { string: 2, fret: 0 }, { string: 1, fret: 0 }]} frets={4} label="Mi menor: Mi, Si, Mi, Sol, Si, Mi" />
+
+<Callout tone="info" title="En resumen">
+  Una tríada son tres notas que se eligen saltando un nombre: fundamental, tercera y quinta. Hay cuatro tipos según los semitonos entre ellas: mayor (4 + 3), menor (3 + 4), disminuida (3 + 3) y aumentada (4 + 4). Para escribirla, primero pones los tres nombres y después ajustas con ♯ o ♭ sin cambiarlos.
+</Callout>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Escribir las tres notas de cualquier tríada mayor, menor, disminuida o aumentada con el deletreo correcto, reconocer su calidad de oído y nombrar intervalos de módulos anteriores.
+  Escribir las tres notas de cualquier tríada mayor, menor, disminuida o aumentada con los nombres correctos; reconocer de oído cuál de los cuatro tipos suena; y nombrar intervalos hasta la octava, subiendo y bajando, como en el primer módulo.
 </Callout>

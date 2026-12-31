@@ -3,46 +3,173 @@ topic: M02-T02
 title: Armaduras y círculo de quintas
 ---
 import Listen from '../../features/strudel/Listen.tsx'
+import CircleOfFifths from '../../components/lesson/CircleOfFifths.tsx'
 import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  La **armadura** son las alteraciones al inicio del pentagrama: dicen la tonalidad sin repetirlas en cada nota. Los sostenidos entran siempre en el orden **Fa Do Sol Re La Mi Si**; los bemoles, al revés: **Si Mi La Re Sol Do Fa**.
-</Callout>
+Escucha la escala de La mayor. Para que suene bien necesita tres sostenidos: Do♯, Fa♯ y Sol♯.
 
-## Leer una armadura
+<Listen client:visible code='note("a3 b3 c#4 d4 e4 f#4 g#4 a4").s("piano")' label="La mayor: La, Si, Do♯, Re, Mi, Fa♯, Sol♯, La" />
 
-<Staff client:visible abc={'X:1\nL:1/4\nK:E\nE F G A | B c d e |]'} label="Mi mayor: cuatro sostenidos en la armadura (Fa, Do, Sol y Re)" />
+Imagina ahora una canción entera hecha con esas notas. Habría que escribir un ♯ delante de cada Do, de cada Fa y de cada Sol, cientos de veces. Sería como una receta que repitiera "sin sal" en cada renglón, en vez de avisarlo una vez al principio.
 
-<Staff client:visible abc={'X:1\nL:1/4\nK:Ab\nA B c d | e f g a |]'} label="La♭ mayor: cuatro bemoles en la armadura (Si, Mi, La y Re)" />
+La música hace justo eso: avisa una vez, al principio. En esta lección aprendes a leer ese aviso y a saber cuál le toca a cada escala.
 
-Dos trucos para encontrar la tonalidad mayor:
+## El aviso del principio
 
-- **Con sostenidos**: sube un semitono desde el último. Cuatro sostenidos terminan en Re♯, así que la tonalidad es **Mi mayor**.
-- **Con bemoles**: la tonalidad es el **penúltimo** bemol. Cuatro bemoles (Si, Mi, La, Re) dan **La♭ mayor**. La excepción es un solo bemol: Fa mayor.
+Compara estos dos pentagramas. Suenan exactamente igual. En el primero, cada ♯ va delante de su nota. En el segundo, los tres ♯ están juntos al principio y ya no hace falta repetirlos.
 
-## El círculo de quintas
+<Staff client:visible abc={'X:1\nL:1/4\nK:C\nA B ^c d | e ^f ^g a |]'} label="La mayor con un ♯ delante de cada nota que lo necesita" />
 
-Si subes una quinta justa desde Do, la nueva tonalidad suma un sostenido; si bajas una quinta (o subes una cuarta), suma un bemol.
+<Staff client:visible abc={'X:1\nL:1/4\nK:A\nA B c d | e f g a |]'} label="La mayor con los tres ♯ avisados al principio" />
 
-| Sostenidos | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|------------|---|---|---|---|---|---|---|---|
-| Mayor | Do | Sol | Re | La | Mi | Si | Fa♯ | Do♯ |
+Ese grupo de ♯ o ♭ al principio del pentagrama se llama **armadura**. Quiere decir: "en toda la canción, estas notas van siempre con ♯ (o con ♭)".
 
-| Bemoles | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---------|---|---|---|---|---|---|---|
-| Mayor | Fa | Si♭ | Mi♭ | La♭ | Re♭ | Sol♭ | Do♭ |
+Dos palabras más que vas a ver:
 
-Las tonalidades **vecinas** en el círculo comparten seis de sus siete notas: por eso pasar de Do a Sol suena tan natural.
+- Los ♯ y los ♭ se llaman **alteraciones**. "Sin alteraciones" quiere decir que no hay ninguno.
+- La **tonalidad** de una canción es la escala con la que está hecha. Una canción "en La mayor" usa las notas de la escala de La mayor, y su nota casa es La.
 
-<Listen client:visible code='n("0 2 4 7").scale("<C G D A E>:major").s("piano")' label="Escuchar el arpegio subiendo por quintas: Do, Sol, Re, La, Mi" />
+Cada tonalidad tiene su armadura. Do mayor no lleva nada, porque usa solo teclas blancas.
+
+## Los sostenidos llegan de uno en uno
+
+Do mayor no tiene sostenidos. Sol mayor tiene uno. Escucha qué pasa con la escala de Sol si le quitas ese sostenido, y después cómo suena con él.
+
+<Listen client:visible code='note("<[g3 a3 b3 c4 d4 e4 f4 g4] [g3 a3 b3 c4 d4 e4 f#4 g4]>").s("piano")' label="Desde Sol con Fa (suena rara al final) y con Fa♯ (Sol mayor)" />
+
+Si sigues construyendo escalas mayores, aparece un orden:
+
+| Escala mayor | Sostenidos |
+|--------------|------------|
+| Do | ninguno |
+| Sol | Fa♯ |
+| Re | Fa♯, Do♯ |
+| La | Fa♯, Do♯, Sol♯ |
+| Mi | Fa♯, Do♯, Sol♯, Re♯ |
+| Si | Fa♯, Do♯, Sol♯, Re♯, La♯ |
+| Fa♯ | Fa♯, Do♯, Sol♯, Re♯, La♯, Mi♯ |
+
+Cada escala conserva los sostenidos de la anterior y añade **uno nuevo**. Por eso los sostenidos entran siempre en el mismo orden:
+
+**Fa – Do – Sol – Re – La – Mi – Si**
+
+Si una armadura tiene tres sostenidos, son los tres primeros de esa fila: Fa♯, Do♯ y Sol♯. Nunca otros.
+
+## Con los bemoles, lo mismo al revés
+
+| Escala mayor | Bemoles |
+|--------------|---------|
+| Fa | Si♭ |
+| Si♭ | Si♭, Mi♭ |
+| Mi♭ | Si♭, Mi♭, La♭ |
+| La♭ | Si♭, Mi♭, La♭, Re♭ |
+| Re♭ | Si♭, Mi♭, La♭, Re♭, Sol♭ |
+| Sol♭ | Si♭, Mi♭, La♭, Re♭, Sol♭, Do♭ |
+
+Los bemoles entran en el orden contrario al de los sostenidos:
+
+**Si – Mi – La – Re – Sol – Do – Fa**
+
+Es la misma fila leída de derecha a izquierda. Con aprenderte una, tienes las dos.
+
+## El reloj de las tonalidades
+
+Todo lo anterior cabe en un dibujo: un reloj.
+
+<CircleOfFifths minors={false} label="El círculo de quintas como un reloj: Do a las 12; cada hora a la derecha suma un ♯ y cada hora a la izquierda suma un ♭" />
+
+- **Do** está a las 12: cero alteraciones.
+- Cada hora **hacia la derecha** suma un sostenido: Sol (1), Re (2), La (3), Mi (4), Si (5), Fa♯ (6).
+- Cada hora **hacia la izquierda** suma un bemol: Fa (1), Si♭ (2), Mi♭ (3), La♭ (4), Re♭ (5).
+- Abajo del todo, a las 6, hay una tecla con dos nombres: **Fa♯** (6 sostenidos) o **Sol♭** (6 bemoles).
+
+Este dibujo se llama **círculo de quintas**. Una quinta es la distancia que abarca cinco notas contando la de salida: Do, Re, Mi, Fa, Sol. Cada hora hacia la derecha sube una quinta: de Do a Sol, de Sol a Re, de Re a La…
+
+<Listen client:visible code='n("0 2 4 7").scale("<C G D A E>:major").s("piano")' label="Cinco horas del reloj hacia la derecha: Do, Sol, Re, La y Mi mayor" />
+
+Las tonalidades vecinas en el reloj se parecen mucho: comparten seis de sus siete notas. Escucha Do mayor y Sol mayor: solo cambia el Fa, que pasa a Fa♯.
+
+<Listen client:visible code='note("<[c4 d4 e4 f4 g4 a4 b4 c5] [g3 a3 b3 c4 d4 e4 f#4 g4]>").s("piano")' label="Do mayor y Sol mayor: vecinas en el reloj, una sola nota distinta" />
+
+Un detalle bonito: el orden de los sostenidos está escrito en el propio reloj. Empieza en Fa (a las 11) y lee hacia la derecha: Fa, Do, Sol, Re, La, Mi, Si.
+
+## De la tonalidad a la armadura
+
+Es lo que te preguntan: "¿qué armadura tiene La mayor?".
+
+1. **Busca la tonalidad en el reloj.**
+2. **Cuenta las horas desde Do.** Ese número es la cantidad de alteraciones.
+3. **Mira hacia qué lado está.** A la derecha son sostenidos; a la izquierda, bemoles.
+
+Si no tienes el reloj delante, aprende las dos filas contando con los dedos:
+
+| Alteraciones | 1 | 2 | 3 | 4 | 5 | 6 |
+|--------------|---|---|---|---|---|---|
+| Con sostenidos | Sol | Re | La | Mi | Si | Fa♯ |
+| Con bemoles | Fa | Si♭ | Mi♭ | La♭ | Re♭ | Sol♭ |
+
+Y una pista para saber de qué lado está: llevan bemoles **Fa** y todas las tonalidades que tienen ♭ en el nombre. Las demás llevan sostenidos.
+
+### Tres ejemplos resueltos
+
+**La mayor.** Está a las 3, a la derecha: **3 sostenidos**. Son los tres primeros de la fila: Fa♯, Do♯ y Sol♯.
+
+<CircleOfFifths highlight={["A"]} minors={false} label="La mayor está tres horas a la derecha de Do: 3 sostenidos" />
+
+**Mi♭ mayor.** Tiene ♭ en el nombre, así que está a la izquierda. Fa (1), Si♭ (2), Mi♭ (3): **3 bemoles**. Son Si♭, Mi♭ y La♭.
+
+<CircleOfFifths highlight={["Eb"]} minors={false} label="Mi♭ mayor está tres horas a la izquierda de Do: 3 bemoles" />
+
+**Si mayor, un caso difícil.** No tiene ♭ en el nombre y no es Fa: va con sostenidos. Sol (1), Re (2), La (3), Mi (4), Si (5): **5 sostenidos**. No lo confundas con Si♭ mayor, que está al otro lado y lleva 2 bemoles.
+
+<Listen client:visible code='note("<[a3 b3 c#4 d4 e4 f#4 g#4 a4] [eb4 f4 g4 ab4 bb4 c5 d5 eb5] [b3 c#4 d#4 e4 f#4 g#4 a#4 b4]>").s("piano")' label="La mayor (3 ♯), Mi♭ mayor (3 ♭) y Si mayor (5 ♯)" />
+
+## De la armadura a la tonalidad
+
+Al revés: ves una armadura en una partitura y quieres saber la tonalidad mayor.
+
+**Con el reloj:** cuenta los sostenidos y avanza esas horas hacia la derecha desde Do. Si son bemoles, hacia la izquierda.
+
+**Sin el reloj**, hay un atajo para cada caso:
+
+- **Con sostenidos:** mira el último sostenido y sube a la tecla de al lado. Ese último sostenido es siempre la nota pegada por debajo a la nota casa.
+- **Con bemoles:** la tonalidad es el **penúltimo** bemol. Si solo hay un bemol, es Fa mayor.
+
+<Staff client:visible abc={'X:1\nL:1/4\nK:E\nE F G A | B c d e |]'} label="Cuatro sostenidos: Fa♯, Do♯, Sol♯ y Re♯. El último es Re♯; la tecla de al lado hacia arriba es Mi: Mi mayor" />
+
+<Staff client:visible abc={'X:1\nL:1/4\nK:Ab\nA B c d | e f g a |]'} label="Cuatro bemoles: Si♭, Mi♭, La♭ y Re♭. El penúltimo es La♭: La♭ mayor" />
+
+## Las tonalidades menores
+
+Hay tonalidades que suenan más oscuras: las **menores**. Escucha La menor después de Do mayor. Las dos usan solo teclas blancas, pero La menor tiene su casa en La.
+
+<Listen client:visible code='note("<[c4 d4 e4 f4 g4 a4 b4 c5] [a3 b3 c4 d4 e4 f4 g4 a4]>").s("piano")' label="Do mayor y La menor: las mismas teclas blancas, distinta casa" />
+
+Como usan las mismas notas, **llevan la misma armadura**: ninguna alteración. Pasa con todas: cada tonalidad menor comparte armadura con una mayor. En el reloj, la menor está escrita por dentro, en la misma hora que su compañera mayor (Lam quiere decir La menor).
+
+<CircleOfFifths label="Por fuera, las tonalidades mayores; por dentro, la menor que comparte armadura con cada una" />
+
+Para saber la armadura de una tonalidad menor:
+
+1. **Búscala en el anillo de dentro.**
+2. **Lee la hora**, igual que con las mayores.
+
+Sin el reloj: sube **tres semitonos** desde la nota casa de la menor, saltando un nombre de nota. Llegas a su compañera mayor, y la armadura es la de esa.
+
+- **Mi menor.** Tres semitonos arriba de Mi, saltando Fa: Sol. Sol mayor lleva 1 sostenido, así que Mi menor lleva **1 sostenido**.
+- **Do menor.** Tres semitonos arriba de Do, saltando Re: Mi♭. Mi♭ mayor lleva 3 bemoles, así que Do menor lleva **3 bemoles**.
 
 <details>
-  <summary>¿Y la armadura de una menor?</summary>
+  <summary>Para ir más lejos: siete sostenidos y siete bemoles</summary>
 
-Cada tonalidad menor comparte armadura con una mayor (su relativa, que ves en el tema 4). La menor y Do mayor no llevan alteraciones; Mi menor y Sol mayor llevan un sostenido.
+El reloj podría seguir una hora más por cada lado. Do♯ mayor lleva los siete sostenidos y Do♭ mayor los siete bemoles. Suenan igual que Re♭ mayor (5 bemoles) y Si mayor (5 sostenidos), así que casi siempre se escriben de la forma corta.
 </details>
 
+<Callout tone="info" title="En resumen">
+  La armadura es el aviso al principio del pentagrama que dice qué notas llevan ♯ o ♭ en toda la canción. Los sostenidos entran en el orden Fa, Do, Sol, Re, La, Mi, Si y los bemoles al revés. En el reloj, Do está a las 12; cada hora a la derecha suma un sostenido y cada hora a la izquierda, un bemol. Cada tonalidad menor comparte armadura con la mayor de su misma hora.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Pasar de armadura a tonalidad y de tonalidad a armadura, hasta siete sostenidos o bemoles.
+  Decir cuántos sostenidos o bemoles lleva una tonalidad mayor, eligiendo entre cuatro opciones como "3 sostenidos", "2 bemoles" o "sin alteraciones". Pueden salir Do, Sol, Re, La, Mi, Si, Fa♯, Fa, Si♭, Mi♭, La♭, Re♭ y Sol♭.
 </Callout>

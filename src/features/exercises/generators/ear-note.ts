@@ -1,4 +1,4 @@
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { type Accidentals, isAccidentals, notePool, randomPitch, strudelNote } from './_shared.ts'
 
@@ -34,7 +34,7 @@ export const earNote: Generator<Params> = {
         ? `note("c4 ~ ${target} ~").s("piano")`
         : `note("${target}").s("piano")`,
       answer: { kind: 'pitch-classes', notes: [pc], spelling: 'enharmonic' },
-      explanation: `La nota es ${formatNote(pc, 'latin')} (${formatNote(pc, 'american')}).`,
+      explanation: `La nota es ${noteTag(pc)}.`,
     }
   },
 }

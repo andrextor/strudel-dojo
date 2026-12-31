@@ -4,40 +4,124 @@ title: Relativa menor y menor natural
 ---
 import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
-import Fretboard from '../../components/lesson/LessonFretboard.tsx'
+import CircleOfFifths from '../../components/lesson/CircleOfFifths.tsx'
 import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Toda tonalidad mayor tiene una **relativa menor** que empieza en su **6.º grado** y usa las mismas notas (la misma armadura). La relativa de Do mayor es **La menor**. Su fórmula es **T-S-T-T-S-T-T**.
-</Callout>
+Escucha estas dos melodías. Están hechas con las mismas teclas blancas y empiezan igual. Solo cambia dónde terminan: la primera en Do y la segunda en La.
 
-## Mismas notas, otro centro
+<Listen client:visible code='note("g4 e4 d4 c4 d4 e4 d4 c4").s("piano")' label="Termina en Do: suena clara" />
 
-Do mayor y La menor usan exactamente las teclas blancas. Lo que cambia es la nota que se siente como "casa".
+<Listen client:visible code='note("g4 e4 d4 c4 d4 c4 b3 a3").s("piano")' label="Las mismas teclas, pero termina en La: suena más oscura" />
 
-<Keyboard low="A3" high="A4" highlight={["A", "B", "C", "D", "E", "F", "G"]} labels="name" label="La menor natural: La Si Do Re Mi Fa Sol" />
+Son las mismas piezas, pero con otra casa. De eso trata esta lección: toda escala mayor tiene una compañera que usa sus mismas notas y suena distinta porque descansa en otra nota.
 
-<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("<C:major A:minor>").s("piano")' label="Escuchar Do mayor y luego La menor" />
+## Mismas notas, otra casa
 
-<Callout tone="hint" title="Atajo">
-  La relativa menor está una **tercera menor abajo** (3 semitonos) de la tónica mayor. Al revés, la relativa mayor está una 3m arriba de la menor: de Mi menor sube a **Sol mayor**.
-</Callout>
+Si tocas las teclas blancas de Do a Do, tienes Do mayor. Si tocas las mismas teclas blancas de La a La, tienes otra escala: **La menor**.
 
-## La menor natural
+<Keyboard low="A3" high="A4" highlight={["A", "B", "C", "D", "E", "F", "G"]} labels="name" label="La menor: las teclas blancas, empezando y terminando en La" />
 
-Con la fórmula T-S-T-T-S-T-T, los semitonos caen entre los grados 2–3 y 5–6. Por eso suena más oscura: su 3.ª, su 6.ª y su 7.ª son menores.
+<Listen client:visible code='note("<[c4 d4 e4 f4 g4 a4 b4 c5] [a3 b3 c4 d4 e4 f4 g4 a4]>").s("piano")' label="Do mayor y después La menor: las mismas siete notas" />
 
-<Staff client:visible abc={'X:1\nL:1/4\nK:Em\nE F G A | B c d e |]'} label="Mi menor natural, con la misma armadura de Sol mayor (Fa♯)" />
+A estas dos escalas se las llama **relativas**, como dos parientes: La menor es la **relativa menor** de Do mayor, y Do mayor es la **relativa mayor** de La menor. La nota casa de cada escala es su **tónica**: Do en una, La en la otra.
 
-<Fretboard highlight={["A", "B", "C", "D", "E", "F", "G"]} frets={5} label="La menor natural del traste 0 al 5: las mismas notas que Do mayor" />
+## Relativa y paralela: no las confundas
+
+Hay dos maneras de emparejar una escala mayor con una menor, y tienen nombres parecidos:
+
+- **Relativa** = mismas notas, otra casa. Do mayor y La menor.
+- **Paralela** = misma casa, otras notas. La mayor y La menor.
+
+Escucha la pareja paralela. Las dos empiezan en La, pero la menor tiene tres notas un semitono más bajas (la tercera, la sexta y la séptima). Por eso suena más oscura.
+
+<Listen client:visible code='note("<[a3 b3 c#4 d4 e4 f#4 g#4 a4] [a3 b3 c4 d4 e4 f4 g4 a4]>").s("piano")' label="La mayor y después La menor: misma casa, tres notas distintas" />
+
+<Keyboard low="A3" high="A4" highlight={["A", "B", "D", "E"]} compare={["C#", "F#", "G#"]} labels="name" label="La mayor: las tres notas del otro color bajan un semitono en La menor (a Do, Fa y Sol)" />
+
+En esta lección trabajamos solo con la relativa.
+
+## Cómo encontrar la relativa
+
+**De mayor a menor: baja tres semitonos, saltando un nombre de nota.**
+
+1. **Sal de la tónica de la escala mayor.**
+2. **Baja tres semitonos**: tres teclas hacia la izquierda, blancas o negras.
+3. **Ponle el nombre correcto**: tiene que ser dos nombres de nota más abajo. De Do, saltas Si y llegas a La.
+
+<Keyboard low="C4" high="C5" count={["C5", "A4"]} label="De Do bajas tres semitonos y llegas a La: La menor" />
+
+**De menor a mayor: lo mismo, pero subiendo.** Sube tres semitonos saltando un nombre. De La, saltas Si y llegas a Do.
+
+¿Para qué sirve lo de "saltar un nombre"? Porque la tecla a la que llegas puede tener dos nombres y solo uno es el bueno. Tres semitonos debajo de Mi♭ está la tecla de Do, que también se puede llamar Si♯. Bajando dos nombres desde Mi (Mi, Re, Do) sabes que es Do.
+
+Una comprobación: la tónica de la relativa menor es siempre el **grado 6** de la escala mayor. En Do mayor (Do, Re, Mi, Fa, Sol, La, Si) la sexta nota es La.
+
+## Cuatro ejemplos resueltos
+
+**La relativa menor de Sol mayor.** Desde Sol bajas tres semitonos: Fa♯, Fa, Mi. Dos nombres más abajo de Sol (Sol, Fa, Mi) está Mi. Respuesta: **Mi menor**.
+
+**La relativa mayor de Si menor.** Ahora subes. Desde Si: Do, Do♯, Re. Dos nombres más arriba de Si (Si, Do, Re) está Re. Respuesta: **Re mayor**.
+
+**Un caso difícil: la relativa menor de Fa♯ mayor.** Desde Fa♯ bajas tres semitonos: Fa, Mi, y la negra que hay debajo de Mi. Esa negra se puede llamar Re♯ o Mi♭. Dos nombres más abajo de Fa (Fa, Mi, Re) está Re, así que es **Re♯ menor**, no Mi♭ menor.
+
+<Keyboard low="C4" high="B4" count={["F#4", "D#4"]} label="De Fa♯ bajas tres semitonos: la tecla de llegada se llama Re♯" />
+
+**Otro caso difícil: la relativa mayor de Do♯ menor.** Desde Do♯ subes tres semitonos: Re, Re♯, Mi. Dos nombres más arriba de Do (Do, Re, Mi) está Mi. Respuesta: **Mi mayor**.
+
+<Listen client:visible code='note("<[g3 a3 b3 c4 d4 e4 f#4 g4] [e3 f#3 g3 a3 b3 c4 d4 e4]>").s("piano")' label="Sol mayor y su relativa, Mi menor: las mismas notas, con Fa♯" />
+
+## La armadura es la misma
+
+La armadura es el aviso al principio del pentagrama que dice qué notas llevan ♯ o ♭. Como dos escalas relativas usan las mismas notas, **llevan la misma armadura**.
+
+Para saber la armadura de una tonalidad menor:
+
+1. **Encuentra su relativa mayor** (sube tres semitonos saltando un nombre).
+2. **Di la armadura de esa mayor.**
+
+- **Mi menor** → su relativa es Sol mayor → **1 sostenido**.
+- **Do menor** → su relativa es Mi♭ mayor → **3 bemoles**.
+- **Fa♯ menor** → su relativa es La mayor → **3 sostenidos**.
+
+En el reloj de las tonalidades, cada menor está escrita por dentro, en la misma hora que su relativa mayor (Mim quiere decir Mi menor).
+
+<CircleOfFifths highlight={["G", "Eb", "A"]} label="Mi menor comparte hora con Sol; Do menor con Mi♭; Fa♯ menor con La" />
+
+<Staff client:visible abc={'X:1\nL:1/4\nK:Em\nE F G A | B c d e |]'} label="Mi menor: un sostenido en la armadura (Fa♯), igual que Sol mayor" />
+
+## Escribir la escala menor
+
+La escala que sale de usar tal cual las notas de la relativa mayor se llama **menor natural**. Para escribirla:
+
+1. **Encuentra la relativa mayor.**
+2. **Escribe las notas de esa escala mayor.**
+3. **Vuelve a escribirlas empezando por la tónica menor.**
+
+**Mi menor.** Su relativa es Sol mayor: Sol, La, Si, Do, Re, Mi, Fa♯. Empezando en Mi: **Mi, Fa♯, Sol, La, Si, Do, Re**.
+
+**Re menor.** Su relativa es Fa mayor: Fa, Sol, La, Si♭, Do, Re, Mi. Empezando en Re: **Re, Mi, Fa, Sol, La, Si♭, Do**.
+
+**Do♯ menor, un caso difícil.** Su relativa es Mi mayor: Mi, Fa♯, Sol♯, La, Si, Do♯, Re♯. Empezando en Do♯: **Do♯, Re♯, Mi, Fa♯, Sol♯, La, Si**.
+
+<Listen client:visible code='note("<[e3 f#3 g3 a3 b3 c4 d4 e4] [d4 e4 f4 g4 a4 bb4 c5 d5] [c#4 d#4 e4 f#4 g#4 a4 b4 c#5]>").s("piano")' label="Mi menor, Re menor y Do♯ menor" />
+
+Para comprobar el resultado, mide los pasos. Recuerda que un tono (T) son dos teclas y un semitono (S) es la tecla de al lado. La menor natural siempre sigue esta receta:
+
+**T – S – T – T – S – T – T**
+
+Y, como en la mayor, cada nombre de nota aparece una sola vez.
 
 <details>
-  <summary>¿Por qué "natural"?</summary>
+  <summary>Para ir más lejos: ¿por qué "natural"?</summary>
 
-Porque hay otras menores: la **armónica** sube el 7.º grado para tener sensible, y la **melódica** sube también el 6.º. Las vas a ver en M09; la natural es la que comparte armadura sin cambios.
+Porque existen otras dos escalas menores, que cambian una o dos notas de esta para que el final tire más hacia la tónica. La natural es la que no cambia nada: usa las notas de su relativa mayor tal cual.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Cada escala mayor tiene una relativa menor: usa las mismas notas y la misma armadura, pero su casa está tres semitonos más abajo (dos nombres de nota). La relativa de Do mayor es La menor. Al revés, de la menor a su relativa mayor subes tres semitonos. Relativa es mismas notas y otra casa; paralela es misma casa y otras notas.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Encontrar la relativa menor o mayor de cualquier tonalidad (hasta siete alteraciones), escribir la escala menor natural y reconocer su armadura.
+  Decir la tónica de la relativa menor de una tonalidad mayor y de la relativa mayor de una menor, con el nombre de nota correcto (Re♯, no Mi♭); escribir en orden las siete notas de una escala menor natural; y decir cuántos sostenidos o bemoles lleva una tonalidad menor.
 </Callout>

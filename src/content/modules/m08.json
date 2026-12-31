@@ -10,7 +10,7 @@
     {
       "id": "M08-T01",
       "title": "Dominantes secundarias",
-      "goal": "Construir el V7 de cualquier grado (V/ii, V/iii, V/IV, V/V, V/vi), insertarlo antes de su acorde y oír cómo resuelve.",
+      "goal": "Encontrar el V7 de cualquier grado (V/ii, V/iii, V/IV, V/V, V/vi) y reconocer a qué grado anuncia una dominante secundaria.",
       "skills": ["secondary-dominants"],
       "lesson": "m08-t01",
       "practice": {
@@ -49,7 +49,7 @@
     {
       "id": "M08-T02",
       "title": "Intercambio modal",
-      "goal": "Tomar prestados de la menor paralela los acordes iv, ♭VI, ♭VII y ♭III, y comparar cómo cambia el color.",
+      "goal": "Reconocer los acordes prestados de la menor paralela (iv, ♭VI, ♭VII y ♭III) y decir qué grado es cada uno.",
       "skills": ["modal-interchange"],
       "lesson": "m08-t02",
       "practice": {
@@ -89,7 +89,7 @@
     {
       "id": "M08-T03",
       "title": "Sustitución tritonal",
-      "goal": "Cambiar un V7 por el dominante a un tritono (♭II7), que comparte su tercera y su séptima, y reharmonizar un ii–V–I.",
+      "goal": "Cambiar un V7 por el dominante a un tritono (♭II7), que comparte su tercera y su séptima, y rearmonizar un ii–V–I.",
       "skills": ["tritone-sub"],
       "lesson": "m08-t03",
       "practice": {
@@ -137,7 +137,7 @@
     {
       "id": "M08-T04",
       "title": "Disminuidos de paso y cromatismo",
-      "goal": "Conectar dos acordes a un tono de distancia con un disminuido de paso y escribir líneas de bajo cromáticas.",
+      "goal": "Conectar dos acordes a un tono de distancia con un disminuido de paso, subiendo o bajando, para que el bajo avance por semitonos.",
       "skills": ["passing-chords"],
       "lesson": "m08-t04",
       "practice": {

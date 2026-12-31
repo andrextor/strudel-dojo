@@ -7,62 +7,166 @@ import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Fretboard from '../../components/lesson/LessonFretboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Para llevar una melodía de una tonalidad a otra, piensa en **grados**: si en Do mayor toca 1–3–5–3, en La mayor toca también 1–3–5–3, con las notas de La mayor. El **capo** de la guitarra y los **instrumentos transpositores** (B♭, E♭, F) son transportes que pasan todo el tiempo.
-</Callout>
+Un amigo te enseña una melodía así: "va uno, tres, cinco, tres". No te dijo ninguna nota, y aun así puedes tocarla donde quieras. Escúchala dos veces, en dos sitios distintos.
 
-## Por grados
+<Listen client:visible code='n("0 2 4 2").scale("<C4:major A3:major>").s("piano")' label="La melodía uno, tres, cinco, tres, primero desde Do y luego desde La" />
 
-Escribe debajo de cada nota su grado en la tonalidad de origen, y luego busca esos grados en la de destino:
+Esta lección tiene tres partes que son la misma idea: tocar la misma música en otro sitio. Primero con números, después con el capo de la guitarra y al final con los instrumentos que leen una nota y suenan otra.
 
-| | 1 | 3 | 5 | 3 | 4 | 2 | 7 | 1 |
-|---|---|---|---|---|---|---|---|---|
-| Do mayor | Do | Mi | Sol | Mi | Fa | Re | Si | Do |
-| La mayor | La | Do♯ | Mi | Do♯ | Re | Si | Sol♯ | La |
+## Parte 1: números en vez de nombres
 
-La armadura de destino pone las alteraciones sola: en La mayor, Fa♯, Do♯ y Sol♯.
+Toda escala mayor tiene siete notas. Si las numeras del 1 al 7 empezando por la nota casa, cada número es un **grado**: el número de la nota dentro de la escala.
 
-<Keyboard low="A3" high="A4" highlight={["A", "B", "C#", "D", "E", "F#", "G#"]} labels="degree" tonic="A" label="La mayor con sus grados: el 3 es Do♯ y el 7 es Sol♯" />
+<Keyboard low="C4" high="B4" highlight={["C", "D", "E", "F", "G", "A", "B"]} labels="degree" tonic="C" label="Do mayor con sus grados: Do es el 1, Mi el 3, Sol el 5" />
 
-<Listen client:visible code='n("<[0 2 4 2] [3 1 -1 0]>").scale("<C4:major C4:major A3:major A3:major>").s("piano")' label="Escuchar la melodía en Do mayor y luego en La mayor" />
+<Keyboard low="A3" high="A4" highlight={["A", "B", "C#", "D", "E", "F#", "G#"]} labels="degree" tonic="A" label="La mayor con sus grados: La es el 1, Do♯ el 3, Mi el 5" />
 
-## El capo
+"Uno, tres, cinco, tres" es Do, Mi, Sol, Mi en Do mayor, y La, Do♯, Mi, Do♯ en La mayor. Los números son los mismos; las notas las pone cada escala.
 
-El **capo** aprieta todas las cuerdas en un traste. Tú tocas las formas de siempre, y suenan tantos semitonos más arriba como el traste del capo.
+Una **tonalidad** es eso: una escala con su nota casa. Pasar una melodía de una tonalidad a otra es cambiar de escala y conservar los números.
 
-<Fretboard highlight={["A", "C#", "E"]} frets={7} label="Con el capo en el traste 2, la forma de Sol suena La mayor: La, Do♯ y Mi" />
+### Cómo se hace
 
-| Forma que tocas | Capo | Suena |
-|-----------------|------|-------|
-| Sol (G) | 2 | La (A) |
-| Do (C) | 3 | Mi♭ (E♭) |
-| Mi menor (Em) | 5 | La menor (Am) |
-| Re (D) | 2 | Mi (E) |
+1. **Escribe la escala de salida** y numérala del 1 al 7.
+2. **Cambia cada nota de la melodía por su número.**
+3. **Escribe la escala de llegada** y numérala.
+4. **Lee los mismos números** en la escala de llegada.
 
-Para el camino inverso, resta: si quieres que suene Fa con capo en el traste 5, toca la forma de Do (Fa menos 5 semitonos).
+Para escribir una escala mayor, pon los siete nombres en orden desde la nota casa y añade los ♯ o ♭ de su **armadura**, que es el aviso de qué notas van alteradas en esa tonalidad:
 
-<Listen client:visible code='chord("<G A>").voicing().s("piano")' label="Escuchar la forma de Sol sin capo y lo que suena con capo en el traste 2" />
+| Tonalidad mayor | Armadura | | Tonalidad mayor | Armadura |
+|-----------------|----------|---|-----------------|----------|
+| Do | sin alteraciones | | Fa | 1 bemol: Si♭ |
+| Sol | 1 sostenido: Fa♯ | | Si♭ | 2 bemoles: Si♭ Mi♭ |
+| Re | 2 sostenidos: Fa♯ Do♯ | | Mi♭ | 3 bemoles: Si♭ Mi♭ La♭ |
+| La | 3 sostenidos: Fa♯ Do♯ Sol♯ | | La♭ | 4 bemoles: Si♭ Mi♭ La♭ Re♭ |
+| Mi | 4 sostenidos: Fa♯ Do♯ Sol♯ Re♯ | | Re♭ | 5 bemoles: Si♭ Mi♭ La♭ Re♭ Sol♭ |
+| Si | 5 sostenidos: los anteriores y La♯ | | Sol♭ | 6 bemoles: los anteriores y Do♭ |
+| Fa♯ | 6 sostenidos: los anteriores y Mi♯ | | | |
 
-## Instrumentos transpositores
+Los sostenidos siempre llegan en el mismo orden: Fa, Do, Sol, Re, La, Mi, Si. Los bemoles llegan en el orden contrario: Si, Mi, La, Re, Sol, Do, Fa.
 
-Algunos instrumentos leen una nota y suena otra. Se nombran por la nota que suena cuando leen Do:
+Ejemplo: La♭ mayor. Los nombres son La, Si, Do, Re, Mi, Fa, Sol. Su armadura tiene Si♭, Mi♭, La♭ y Re♭. La escala es **La♭ Si♭ Do Re♭ Mi♭ Fa Sol**.
 
-| Instrumento | Lee Do y suena | Para escribir su parte |
-|-------------|----------------|------------------------|
-| Clarinete y trompeta en Si♭ | Si♭ (una 2.ª mayor abajo) | sube una 2.ª mayor |
-| Saxo alto en Mi♭ | Mi♭ (una 6.ª mayor abajo) | sube una 6.ª mayor |
-| Corno en Fa | Fa (una 5.ª justa abajo) | sube una 5.ª justa |
+### Tres ejemplos resueltos
 
-El saxo tenor también está en Si♭, pero suena una novena mayor abajo: la misma nota, una octava más grave.
+**De Do mayor a La mayor: Do Mi Sol Si.**
 
-<Listen client:visible code='note("<[c4 d4 e4 f4] [d4 e4 f#4 g4]>").s("piano")' label="Escuchar la melodía de concierto y la parte escrita para clarinete en Si♭ (una 2.ª mayor arriba)" />
+| Grado | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|-------|---|---|---|---|---|---|---|
+| Do mayor | Do | Re | Mi | Fa | Sol | La | Si |
+| La mayor | La | Si | Do♯ | Re | Mi | Fa♯ | Sol♯ |
+
+La melodía es 1, 3, 5, 7. En La mayor: **La Do♯ Mi Sol♯**.
+
+**De Sol mayor a Fa mayor: Sol Si Do Fa♯.**
+
+| Grado | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|-------|---|---|---|---|---|---|---|
+| Sol mayor | Sol | La | Si | Do | Re | Mi | Fa♯ |
+| Fa mayor | Fa | Sol | La | Si♭ | Do | Re | Mi |
+
+La melodía es 1, 3, 4, 7. En Fa mayor: **Fa La Si♭ Mi**. El Fa♯ era el 7 y ahora el 7 es Mi, sin sostenido. El Do era el 4 y ahora el 4 es Si♭.
+
+Escucha qué pasa si copias sin mirar la escala y escribes Si en vez de Si♭:
+
+<Listen client:visible code='note("<[g4 b4 c5 f#4] [f4 a4 bb4 e4] [f4 a4 b4 e4]>").s("piano")' label="En Sol mayor, bien pasada a Fa mayor (con Si♭) y mal pasada (con Si)" />
+
+**De Mi♭ mayor a Mi mayor: Mi♭ La♭ Re Sol.** Este es de los difíciles: se sale de bemoles y se entra en sostenidos.
+
+| Grado | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|-------|---|---|---|---|---|---|---|
+| Mi♭ mayor | Mi♭ | Fa | Sol | La♭ | Si♭ | Do | Re |
+| Mi mayor | Mi | Fa♯ | Sol♯ | La | Si | Do♯ | Re♯ |
+
+La melodía es 1, 4, 7, 3. En Mi mayor: **Mi La Re♯ Sol♯**. El La♭ pierde su bemol y el Re gana un sostenido: las alteraciones las decide la escala de llegada, no la melodía vieja.
+
+<Listen client:visible code='note("<[eb4 ab4 d5 g4] [e4 a4 d#5 g#4]>").s("piano")' label="Mi♭ La♭ Re Sol en Mi♭ mayor, y Mi La Re♯ Sol♯ en Mi mayor" />
+
+## Parte 2: el capo, un dedo postizo
+
+Tu amiga canta más agudo que tú y la canción que tocas en la guitarra le queda baja. No hace falta aprender acordes nuevos. Escucha el acorde de antes y el que ella necesita:
+
+<Listen client:visible code='chord("<G A>").voicing().s("piano")' label="El acorde de Sol mayor y, un poco más arriba, el de La mayor" />
+
+El **capo** (o cejilla) es una pinza que aprieta las seis cuerdas en un traste, como un dedo postizo. Tú pones los dedos igual que siempre, pero más arriba, y todo suena más agudo.
+
+<Fretboard positions={[{ string: 6, fret: 3 }, { string: 5, fret: 2 }, { string: 4, fret: 0 }, { string: 3, fret: 0 }, { string: 2, fret: 0 }, { string: 1, fret: 3 }]} frets={7} label="La forma de Sol sin capo: suena Sol mayor (Sol, Si y Re)" />
+
+<Fretboard positions={[{ string: 6, fret: 2, name: "capo" }, { string: 5, fret: 2, name: "capo" }, { string: 1, fret: 2, name: "capo" }, { string: 6, fret: 5 }, { string: 5, fret: 4 }, { string: 4, fret: 2 }, { string: 3, fret: 2 }, { string: 2, fret: 2 }, { string: 1, fret: 5 }]} frets={7} label="El capo aprieta las seis cuerdas en el traste 2. La misma forma de Sol, dos trastes más arriba, suena La mayor (La, Do♯ y Mi)" />
+
+La regla sale de que **cada traste es un semitono**, es decir, una tecla de al lado en el piano:
+
+- **Lo que suena** = la forma que tocas, subida tantos semitonos como el traste del capo.
+- **La forma que tocas** = lo que quieres oír, bajado esos mismos semitonos.
+
+Para contar semitonos usa esta fila, que tiene todas las notas en orden. Las que van juntas son una sola tecla con dos nombres.
+
+| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|----|----|
+| Do | Do♯ / Re♭ | Re | Re♯ / Mi♭ | Mi | Fa | Fa♯ / Sol♭ | Sol | Sol♯ / La♭ | La | La♯ / Si♭ | Si |
+
+Después de Si vuelve Do. El tipo de acorde no cambia: una forma mayor suena mayor y una menor suena menor.
+
+En los ejercicios los acordes llevan su nombre corto entre paréntesis: **G** es Sol mayor, **A** es La mayor y la **m** quiere decir menor (**Em** es Mi menor).
+
+### Cuatro ejemplos resueltos
+
+- **Forma de Sol, capo en el traste 2.** Desde Sol, dos pasos a la derecha: Sol♯, **La**. Suena La mayor.
+- **Forma de Mi menor, capo en el traste 5.** Desde Mi, cinco pasos: Fa, Fa♯, Sol, Sol♯, **La**. Suena La menor.
+- **Forma de La, capo en el traste 1.** Desde La, un paso: **Si♭**. Suena Si♭ mayor.
+- **Al revés: quieres que suene Fa mayor con el capo en el traste 5.** Desde Fa, cinco pasos a la izquierda: Mi, Mi♭, Re, Re♭, **Do**. Tocas la forma de Do.
+
+<Listen client:visible code='chord("<Em Am C F>").voicing().s("piano")' label="Mi menor y La menor (capo en el 5); Do mayor y Fa mayor (capo en el 5)" />
+
+## Parte 3: instrumentos que leen una nota y suenan otra
+
+Una pianista y un clarinetista leen la misma partitura y tocan los dos exactamente lo que está escrito. Escucha el resultado:
+
+<Listen client:visible code='stack(note("c4 d4 e4 c4").s("piano"), note("bb3 c4 d4 bb3").s("piano"))' label="Piano y clarinete leyendo las mismas notas: Do Re Mi Do" />
+
+Suena mal, y ninguno se equivocó. El clarinete está construido de forma que **suena más grave de lo que lee**: cuando lee Do, suena Si♭. Por eso se llama "clarinete en Si♭". Para que toquen juntos hay que escribirle su parte más arriba, y así lo que sale es lo mismo:
+
+<Listen client:visible code='note("<[d4 e4 f#4 d4] [c4 d4 e4 c4]>").s("piano")' label="Lo que se le escribe al clarinete (Re Mi Fa♯ Re) y lo que suena de verdad (Do Re Mi Do)" />
+
+<Keyboard low="C4" high="B4" highlight={["D4"]} compare={["C4"]} labels="name" label="El clarinete en Si♭ lee Re y suena Do, dos teclas más abajo" />
+
+Hay tres familias. El apellido del instrumento es la nota que suena cuando lee Do:
+
+| Instrumento | Lee Do y suena | Suena más grave de lo que lee… | Atajo |
+|-------------|----------------|--------------------------------|-------|
+| Clarinete y trompeta en Si♭ | Si♭ | una segunda mayor (2 nombres, 2 semitonos) | — |
+| Saxo alto en Mi♭ | Mi♭ | una sexta mayor (6 nombres, 9 semitonos) | bajar una sexta mayor da la misma nota que subir una tercera menor (3 nombres, 3 semitonos), y al revés |
+| Corno en Fa | Fa | una quinta justa (5 nombres, 7 semitonos) | bajar una quinta justa da la misma nota que subir una cuarta justa (4 nombres, 5 semitonos), y al revés |
+
+Las preguntas hablan de dos cosas: lo que **se escribe** en la partitura del instrumento y lo que **suena de verdad**, que es lo que oirías en el piano.
+
+- **Para saber qué escribirle:** parte de lo que quieres que suene y **sube** el intervalo de su fila.
+- **Para saber qué suena:** parte de lo que lee y **baja** ese intervalo.
+
+En los dos casos cuenta primero los nombres de nota y ajusta después con ♯ o ♭ hasta tener los semitonos.
+
+### Cuatro ejemplos resueltos
+
+- **Quieres que suene Do en un clarinete en Si♭.** Sube una segunda mayor: Do, **Re**. Se escribe Re.
+- **Quieres que suene Mi en una trompeta en Si♭.** Sube una segunda mayor: Mi, Fa. De Mi a Fa hay solo 1 semitono y hacen falta 2: se escribe **Fa♯**.
+- **Un saxo alto en Mi♭ lee La.** Baja una sexta mayor: La, Sol, Fa, Mi, Re, Do. Son 9 semitonos: suena **Do**. Con el atajo: una tercera menor arriba de La es Do.
+- **Quieres que suene Si♭ en un corno en Fa.** Sube una quinta justa: Si, Do, Re, Mi, Fa. De Si♭ a Fa hay 7 semitonos: se escribe **Fa**.
+
+<Listen client:visible code='note("<[a4 b4 c#5 a4] [c4 d4 e4 c4]>").s("piano")' label="Lo que lee el saxo alto (La Si Do♯ La) y lo que suena de verdad (Do Re Mi Do)" />
+
+## Para ir más lejos
 
 <details>
-  <summary>¿Por qué existen los instrumentos transpositores?</summary>
+  <summary>¿Por qué existen estos instrumentos?</summary>
 
-Para que un músico pueda cambiar de instrumento de la misma familia sin aprender otra lectura: un mismo Do escrito se toca con la misma digitación en el saxo alto y en el tenor, aunque suenen distinto. El precio lo paga quien escribe los arreglos, que transporta cada parte.
+Para que un músico pueda cambiar de instrumento dentro de la misma familia sin aprender a leer de nuevo: un mismo Do escrito se toca con los mismos dedos en el saxo alto y en el tenor, aunque suenen distinto. El trabajo lo hace quien escribe la música, que transporta cada parte. El saxo tenor también está en Si♭, pero suena todavía una octava más grave.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Transportar entre tonalidades es conservar los grados (los números) y cambiar de escala. El capo sube todo un semitono por traste. Los instrumentos en Si♭, Mi♭ y Fa suenan más grave de lo que leen: para escribirles se sube, y para saber qué suena se baja.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Transportar una melodía de una tonalidad mayor a otra por grados, decir qué suena con capo (y qué forma tocar), y pasar notas entre concierto y la parte escrita de un instrumento en Si♭, Mi♭ o Fa.
+  Pasar una melodía de cuatro notas de una tonalidad mayor a otra con los mismos grados; decir qué acorde suena con el capo en un traste, o qué forma tocar para que suene un acorde; pasar una nota entre lo que se escribe y lo que suena de verdad en un instrumento en Si♭, Mi♭ o Fa; escribir una escala mayor y decir cuántos sostenidos o bemoles tiene su armadura.
 </Callout>

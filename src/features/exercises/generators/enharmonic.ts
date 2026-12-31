@@ -1,5 +1,5 @@
 import { Note } from 'tonal'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 
 interface Params {
@@ -38,10 +38,10 @@ export const enharmonic: Generator<Params> = {
       key: `enharmonic:${note}`,
       generator: 'enharmonic',
       skill: 'note-naming',
-      prompt: `Escribe un enarmónico de ${formatNote(note, 'latin')} (${formatNote(note, 'american')}).`,
+      prompt: `Escribe otro nombre para la tecla de ${noteTag(note)} (su enarmónico).`,
       input: { kind: 'text', placeholder: 'p. ej. Re♭' },
       answer: { kind: 'text', accepted: [other, ...accepted.filter((n) => n !== other)] },
-      explanation: `${formatNote(note, 'american')} y ${formatNote(other, 'american')} suenan igual pero se escriben distinto.`,
+      explanation: `${noteTag(note)} y ${noteTag(other)} son la misma tecla con dos nombres: suenan igual y se escriben distinto.`,
     }
   },
 }

@@ -6,31 +6,117 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Cada nota de la escala es un **grado** (I a VII) y tiene un nombre según su función. Los tres pilares son la **tónica** (I, reposo), la **subdominante** (IV) y la **dominante** (V, tensión que pide volver a la tónica).
-</Callout>
+Escucha esta subida. Se queda parada justo antes del final. ¿A que falta algo?
 
-## Los siete grados
+<Listen client:visible code='note("c4 d4 e4 f4 g4 a4 b4 ~").s("piano")' label="Una subida que se queda a medias" />
 
-| Grado | I | II | III | IV | V | VI | VII |
-|-------|---|----|-----|----|---|----|-----|
-| Nombre | tónica | supertónica | mediante | subdominante | dominante | superdominante | sensible |
-| En Sol mayor | Sol | La | Si | Do | Re | Mi | Fa♯ |
+Ahora con la nota que faltaba. Se siente como llegar a casa.
 
-La **sensible** está a un semitono de la tónica y por eso "pide" resolver hacia ella.
+<Listen client:visible code='note("c4 d4 e4 f4 g4 a4 b4 c5").s("piano")' label="La misma subida, ahora completa" />
 
-<Keyboard low="G3" high="G4" highlight={["G", "A", "B", "C", "D", "E", "F#"]} labels="degree" tonic="G" label="Sol mayor con los grados contados desde la tónica" />
+Las notas de una escala no son todas iguales: una es la casa, otra pide a gritos volver a casa, otras están de paso. En esta lección aprendes a llamar a cada una por su número y por su nombre.
 
-<Listen client:visible code='n("0 3 4 0").scale("G:major").s("piano")' label="Escuchar I, IV, V y de vuelta a I en Sol mayor" />
+## Cada nota tiene un número
 
-<Listen client:visible code='n("5 6 7").scale("G:major").s("piano")' label="Escuchar la sensible resolviendo a la tónica" />
+Piensa en la escala como una calle con siete casas. Cada casa tiene su número: la primera es la 1, la siguiente la 2, y así hasta la 7. Ese número se llama **grado**: es el número de la nota dentro de la escala.
+
+En Do mayor:
+
+| Grado | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|-------|---|---|---|---|---|---|---|
+| Nota | Do | Re | Mi | Fa | Sol | La | Si |
+
+<Keyboard low="C4" high="B4" highlight={["C", "D", "E", "F", "G", "A", "B"]} labels="degree" tonic="C" label="Do mayor con el número de cada grado" />
+
+Si cambias de escala, los números se mudan con ella. En Sol mayor la casa número 1 es Sol:
+
+| Grado | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|-------|---|---|---|---|---|---|---|
+| Nota | Sol | La | Si | Do | Re | Mi | Fa♯ |
+
+<Keyboard low="G3" high="G4" highlight={["G", "A", "B", "C", "D", "E", "F#"]} labels="degree" tonic="G" label="Sol mayor: ahora el 1 es Sol y el 7 es Fa♯" />
+
+Lo útil de los números es que **el mismo grado se siente igual en cualquier escala**. Escucha la subida a medias en Sol mayor: se queda colgada en el 7, igual que antes en Do mayor.
+
+<Listen client:visible code='note("<[g3 a3 b3 c4 d4 e4 f#4 ~] [g3 a3 b3 c4 d4 e4 f#4 g4]>").s("piano")' label="En Sol mayor: parar en el grado 7 y después llegar a casa" />
+
+## Las dos notas que mandan
+
+**El grado 1 es la tónica.** Es la casa: la nota que da nombre a la escala y donde la música descansa.
+
+**El grado 5 es la dominante.** Es la segunda nota más importante. Una frase que termina en ella queda abierta, como una pregunta. Escucha la misma frase con dos finales:
+
+<Listen client:visible code='note("e4 d4 c4 d4 e4 f4 g4 ~").s("piano")' label="Termina en el grado 5: queda abierta, como una pregunta" />
+
+<Listen client:visible code='note("e4 d4 c4 d4 e4 d4 c4 ~").s("piano")' label="Termina en el grado 1: cierra, como una respuesta" />
+
+## Los otros nombres salen de esos dos
+
+Los nombres parecen difíciles, pero casi todos dicen dónde está la nota respecto a la tónica o a la dominante. **Super** quiere decir "encima" y **sub**, "debajo".
+
+| Grado | Nombre | Por qué se llama así |
+|-------|--------|----------------------|
+| 1 | **tónica** | la casa; da el tono |
+| 2 | **supertónica** | la que está justo encima de la tónica |
+| 3 | **mediante** | la que queda en medio, entre la tónica y la dominante |
+| 4 | **subdominante** | la que está justo debajo de la dominante |
+| 5 | **dominante** | la que domina después de la tónica |
+| 6 | **superdominante** | la que está justo encima de la dominante |
+| 7 | **sensible** | la que está pegada a la tónica y pide llegar a ella |
+
+Un truco para memorizarlos: aprende primero 1, 5 y 7 (tónica, dominante, sensible). Luego los vecinos: el 2 está encima de la tónica (**super**tónica), el 4 debajo de la dominante (**sub**dominante) y el 6 encima de la dominante (**super**dominante). Solo queda el 3, la mediante, que está en medio.
+
+Escribe los nombres tal como están en la tabla. En algunos libros el grado 6 se llama de otra manera, pero aquí es **superdominante**.
+
+## La sensible: la que no puede quedarse quieta
+
+El grado 7 es la nota en la que se paraba la subida del principio. Se llama **sensible** y está a un solo semitono de la tónica: la tecla de al lado. Está tan cerca que el oído pide que dé ese último pasito.
+
+Compáralo con pararse en el grado 6, que está más lejos de casa. También queda abierto, pero no tira con tanta fuerza:
+
+<Listen client:visible code='note("<[c4 d4 e4 f4 g4 a4 ~ ~] [c4 d4 e4 f4 g4 a4 b4 ~]>").s("piano")' label="Parar en el grado 6 y después parar en el grado 7, la sensible" />
+
+## Cómo se hace
+
+Te pueden preguntar dos cosas.
+
+**"¿Cómo se llama el grado 4 de La mayor?"** El nombre no depende de la escala: el grado 4 es siempre la subdominante. Basta con saberse la tabla.
+
+**"¿Qué nota es el grado 5 de Re mayor?"** Aquí sí hay que construir la escala:
+
+1. **Escribe la escala mayor** de esa tónica con la receta T – T – S – T – T – T – S (T es un tono, dos teclas; S es un semitono, la tecla de al lado).
+2. **Numera las notas** del 1 al 7.
+3. **Lee la nota que tiene ese número**, con su ♯ o su ♭.
+
+Re mayor es Re, Mi, Fa♯, Sol, La, Si, Do♯. La quinta de la fila es **La**.
+
+## Tres ejemplos resueltos
+
+**El grado 7 de Sol mayor.** Sol mayor: Sol (1), La (2), Si (3), Do (4), Re (5), Mi (6), Fa♯ (7). La respuesta es **Fa♯**, no Fa: el ♯ forma parte de la nota.
+
+**El grado 4 de Mi♭ mayor.** Mi♭ mayor: Mi♭ (1), Fa (2), Sol (3), La♭ (4), Si♭ (5), Do (6), Re (7). La respuesta es **La♭**. No vale Sol♯, aunque sea la misma tecla: el cuarto nombre contando desde Mi es La.
+
+<Keyboard low="D4" high="E5" highlight={["Eb4", "F4", "G4", "Ab4", "Bb4", "C5", "D5"]} labels="degree" tonic="Eb" label="Mi♭ mayor: el grado 4 es La♭" />
+
+**Un caso difícil: el grado 7 de Fa♯ mayor.** Fa♯ mayor: Fa♯ (1), Sol♯ (2), La♯ (3), Si (4), Do♯ (5), Re♯ (6), Mi♯ (7). La respuesta es **Mi♯**. Es la tecla de Fa, pero el séptimo nombre contando desde Fa es Mi. Además cumple lo que tiene que cumplir una sensible: está un semitono por debajo de la tónica, Fa♯.
+
+<Listen client:visible code='note("<[g3 ~ f#4 g4] [eb4 ~ ab4 ~] [f#3 ~ f4 f#4]>").s("piano")' label="Sol y su sensible Fa♯; Mi♭ y su grado 4, La♭; Fa♯ y su sensible Mi♯" />
+
+Dos comprobaciones rápidas para no equivocarte:
+
+- La **sensible** (7) está siempre un semitono por debajo de la tónica.
+- La **dominante** (5) está siempre 7 semitonos por encima de la tónica.
 
 <details>
-  <summary>¿Por qué importa la función y no solo la nota?</summary>
+  <summary>Para ir más lejos: los números romanos</summary>
 
-En cualquier tonalidad mayor, la dominante está a una quinta justa de la tónica y la sensible a un semitono. Si piensas en funciones, una melodía que aprendiste en Do la puedes tocar en Mi♭ sin pensarla nota por nota: es lo que vas a hacer al transportar (M05).
+En muchos libros los grados se escriben con números romanos: I, II, III, IV, V, VI y VII. Es lo mismo: el V es el grado 5, la dominante.
 </details>
 
+<Callout tone="info" title="En resumen">
+  El grado es el número de cada nota dentro de la escala, del 1 al 7. El 1 es la tónica (la casa), el 5 la dominante y el 7 la sensible, que está a un semitono de la tónica y pide llegar a ella. Los demás nombres dicen dónde están: supertónica (2), mediante (3), subdominante (4) y superdominante (6).
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Decir qué nota es cierto grado en una tonalidad mayor y cómo se llama ese grado (tónica, dominante, sensible…).
+  Decir cómo se llama cada grado, del 1 al 7, y qué nota es un grado dado en cualquier escala mayor, con su ♯ o su ♭ correcto. También te pedirán escribir alguna escala mayor completa.
 </Callout>

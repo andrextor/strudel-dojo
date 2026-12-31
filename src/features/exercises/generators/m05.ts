@@ -5,7 +5,7 @@ import type { Rng } from '../../../lib/random.ts'
 import { diatonicTriads, type TriadQuality } from '../../theory/chords.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
 import { formatInterval } from '../../theory/intervals.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import { spellScale } from '../../theory/scales.ts'
 import { capoShape, transposeSequence, transposeToKey } from '../../theory/transpose.ts'
 import type { Generator, Question } from '../types.ts'
@@ -33,8 +33,7 @@ function stringList(raw: unknown, fallback: readonly string[], valid: (x: string
 }
 
 const cap = (s: string) => `${s.charAt(0).toUpperCase()}${s.slice(1)}`
-const latin = (notes: readonly string[]) => notes.map((n) => formatNote(n, 'latin')).join(' ')
-const american = (notes: readonly string[]) => notes.map((n) => formatNote(n, 'american')).join(' ')
+const tagged = (notes: readonly string[]) => notes.map((n) => noteTag(n)).join(' ')
 const melodyAudio = (notes: readonly string[]) =>
   `note("${notes.map((n) => strudelNote(`${n}4`)).join(' ')}").s("piano")`
 
@@ -93,11 +92,11 @@ export const transposeMelody: Generator<IntervalParams> = {
       key: `transpose-melody:${tonic}:${interval}:${degrees.join('')}`,
       generator: 'transpose-melody',
       skill: 'transpose-interval',
-      prompt: `Transporta esta melodía de ${keyName(tonic)} una ${name} ascendente: ${latin(notes)}. Escribe las cuatro notas en orden.`,
+      prompt: `Transporta esta melodía de ${keyName(tonic)} una ${name} ascendente: ${tagged(notes)}. Escribe las cuatro notas en orden.`,
       input: melodyInput(params.spellAll),
       audio: melodyAudio(notes),
       answer: { kind: 'pitch-classes', notes: answer, spelling: 'strict' },
-      explanation: `Una ${name} sobre ${formatNote(tonic, 'latin')} es ${formatNote(target, 'latin')}, así que la melodía pasa a ${keyName(target)}: ${american(notes)} → ${american(answer)}. Cada nota sube la misma ${name}, y cada letra avanza lo mismo.`,
+      explanation: `1) Mueve la primera nota: una ${name} sobre ${noteTag(tonic)} es ${noteTag(target)}, así que la melodía pasa a ${keyName(target)}. 2) Sube las demás notas el mismo número de nombres de nota. 3) Ponle a cada una el ♯ o ♭ que tenga en ${keyName(target)}. Resultado: ${tagged(notes)} → ${tagged(answer)}.`,
     }
   },
 }
@@ -134,11 +133,11 @@ export const transposeKey: Generator<KeyParams> = {
       key: `transpose-key:${from}:${to}:${degrees.join('')}`,
       generator: 'transpose-key',
       skill: 'transpose-key',
-      prompt: `Esta melodía está en ${keyName(from)}: ${latin(notes)}. Transpórtala a ${keyName(to)} con los mismos grados. Escribe las cuatro notas en orden.`,
+      prompt: `Esta melodía está en ${keyName(from)}: ${tagged(notes)}. Transpórtala a ${keyName(to)} con los mismos grados. Escribe las cuatro notas en orden.`,
       input: melodyInput(params.spellAll),
       audio: melodyAudio(notes),
       answer: { kind: 'pitch-classes', notes: answer, spelling: 'strict' },
-      explanation: `Son los grados ${degrees.map((d) => d + 1).join(' ')} de ${keyName(from)}. Los mismos grados en ${keyName(to)}: ${american(answer)}, con su armadura.`,
+      explanation: `1) Numera cada nota en la escala de ${keyName(from)}: son los grados ${degrees.map((d) => d + 1).join(' ')}. 2) Escribe la escala de ${keyName(to)}: ${tagged(spellScale(to, 'major') ?? [])}. 3) Lee en ella esos mismos grados: ${tagged(answer)}.`,
     }
   },
 }
@@ -185,7 +184,7 @@ export const capo: Generator<{ maxFret: number }> = {
       key: `capo:${askSound ? 'sound' : 'shape'}:${symbolOf(shape.root, quality)}:${fret}`,
       generator: 'capo',
       skill: 'transpose-key',
-      explanation: `El capo sube todo ${fret} ${fret === 1 ? 'semitono' : 'semitonos'}: la forma de ${label(shape.root)} con capo en el traste ${fret} suena como ${label(sounding)}. Para ir al revés, baja ${fret} ${fret === 1 ? 'semitono' : 'semitonos'} desde el acorde que quieres oír.`,
+      explanation: `Cada traste es un semitono, así que el capo sube todo ${fret} ${fret === 1 ? 'semitono' : 'semitonos'}: la forma de ${label(shape.root)} con capo en el traste ${fret} suena como ${label(sounding)}. Al revés, para saber qué forma tocar, baja ${fret} ${fret === 1 ? 'semitono' : 'semitonos'} desde el acorde que quieres oír. El tipo de acorde (mayor o menor) no cambia.`,
     }
     if (askSound) {
       return choiceQuestion(
@@ -252,7 +251,7 @@ export const transposingInstrument: Generator<Record<string, never>> = {
       return true
     })
     const name = formatInterval(inst.interval, 'long')
-    const g = formatNote(given, 'latin')
+    const g = noteTag(given)
     return choiceQuestion(
       rng,
       {
@@ -260,12 +259,12 @@ export const transposingInstrument: Generator<Record<string, never>> = {
         generator: 'transposing-instrument',
         skill: 'transpose-key',
         prompt: toWritten
-          ? `Para que suene ${g} (en concierto, como en el piano), ¿qué nota se escribe en la partitura de ${inst.name}?`
-          : `${cap(inst.name)} lee ${g} en su partitura. ¿Qué nota suena en concierto (como en el piano)?`,
-        explanation: `${cap(inst.name)} suena una ${name} más grave de lo que lee: su Do escrito suena ${formatNote(move('C', inst.interval, false), 'latin')}. ${toWritten ? `Se escribe una ${name} arriba: ${g} → ${formatNote(answer, 'latin')}.` : `Suena una ${name} abajo: ${g} → ${formatNote(answer, 'latin')}.`}`,
+          ? `Para que suene de verdad ${g} (como en el piano), ¿qué nota se escribe en la partitura de ${inst.name}?`
+          : `${cap(inst.name)} lee ${g} en su partitura. ¿Qué nota suena de verdad (como en el piano)?`,
+        explanation: `${cap(inst.name)} suena una ${name} más grave de lo que lee: cuando lee ${noteTag('C')}, suena ${noteTag(move('C', inst.interval, false))}. ${toWritten ? `Para escribirle se sube una ${name} desde lo que quieres que suene: ${g} → ${noteTag(answer)}.` : `Para saber qué suena se baja una ${name} desde lo que lee: ${g} → ${noteTag(answer)}.`} Cuenta primero los nombres de nota y ajusta con ♯ o ♭ hasta tener los semitonos.`,
       },
-      formatNote(answer, 'latin'),
-      distractors.map((n) => formatNote(n, 'latin')),
+      noteTag(answer),
+      distractors.map((n) => noteTag(n)),
     )
   },
 }
@@ -305,7 +304,7 @@ export const modulationPivot: Generator<{ tonics: string[] }> = {
           generator: 'modulation-pivot',
           skill: 'modulation',
           prompt: `${head} ¿Cuál de estos acordes pertenece a las dos tonalidades y sirve de pivote?`,
-          explanation: `${label(pivot)} es ${pivot.roman} en ${keyName(from)} y ${inB?.roman ?? ''} en ${keyName(to)}: está en las dos, por eso sirve de puente. Dos tonalidades vecinas comparten cuatro tríadas.`,
+          explanation: `${label(pivot)} es ${pivot.roman} en ${keyName(from)} y ${inB?.roman ?? ''} en ${keyName(to)}: está en las dos, por eso sirve de puerta. Las dos tonalidades solo se diferencian en una nota: ${to === Note.transpose(from, '5P') ? `hacia la quinta de arriba sirven el I, iii, V y vi de ${keyName(from)}` : `hacia la quinta de abajo sirven el I, ii, IV y vi de ${keyName(from)}`}. Los demás acordes llevan la nota que cambia.`,
         },
         label(pivot),
         rng.shuffle(only).map(label),
@@ -320,7 +319,7 @@ export const modulationPivot: Generator<{ tonics: string[] }> = {
         generator: 'modulation-pivot',
         skill: 'modulation',
         prompt: `${head} Después del acorde pivote, ¿qué acorde, la dominante (V) de la nueva tonalidad, la confirma?`,
-        explanation: `La dominante de ${keyName(to)} es ${label(v)}, una quinta arriba de ${formatNote(to, 'latin')}. Su tercera, ${formatNote(v.notes[1] ?? '', 'latin')}, es la sensible que lleva a la nueva tónica.`,
+        explanation: `La dominante de una tonalidad es el acorde mayor que empieza una quinta arriba de su casa (cinco nombres de nota, 7 semitonos). Una quinta arriba de ${noteTag(to)} está ${noteTag(v.root)}: la dominante de ${keyName(to)} es ${label(v)}. Su nota del medio, ${noteTag(v.notes[1] ?? '')}, está medio tono debajo de ${noteTag(to)} y tira hacia ella.`,
       },
       label(v),
       rng.shuffle([i, iv, vi, ...a.slice(4, 5)].filter((t) => !same(t, v))).map(label),
@@ -364,7 +363,7 @@ export const circleOfFifths: Generator<{ tonics: string[] }> = {
             ask === 'up'
               ? `En el círculo de quintas, ¿qué tonalidad mayor está a la derecha de ${keyName(tonic)}, una quinta arriba?`
               : `En el círculo de quintas, ¿qué tonalidad mayor está a la izquierda de ${keyName(tonic)}, una quinta abajo?`,
-          explanation: `A la derecha se sube una quinta (y se gana un ♯ o se pierde un ♭); a la izquierda se baja una quinta. ${k(step)} está ${ask === 'up' ? 'a la derecha' : 'a la izquierda'} de ${keyName(tonic)}.`,
+          explanation: `En el círculo, cada hora a la derecha sube una quinta (un ♯ más o un ♭ menos) y cada hora a la izquierda baja una quinta (un ♭ más o un ♯ menos). Una quinta son cinco nombres de nota y 7 semitonos. ${k(step)} está ${ask === 'up' ? 'a la derecha' : 'a la izquierda'} de ${keyName(tonic)}.`,
         },
         k(step),
         [k(-step), k(2 * step), k(6), k(3 * step)],
@@ -377,7 +376,7 @@ export const circleOfFifths: Generator<{ tonics: string[] }> = {
         {
           ...base,
           prompt: `¿Cuáles son las dos tonalidades mayores vecinas de ${keyName(tonic)} en el círculo de quintas?`,
-          explanation: `Las vecinas están una quinta arriba (${k(1)}) y una quinta abajo (${k(-1)}). Comparten casi todas las notas con ${keyName(tonic)}: por eso son las modulaciones más suaves.`,
+          explanation: `Las vecinas están a una hora en el círculo: una quinta arriba (${k(1)}) y una quinta abajo (${k(-1)}). Cada una se diferencia de ${keyName(tonic)} en una sola nota: por eso son las modulaciones más suaves.`,
         },
         pair(1, -1),
         rng.shuffle([pair(2, -2), pair(1, 2), pair(-1, -2), pair(3, -3)]),
@@ -392,7 +391,7 @@ export const circleOfFifths: Generator<{ tonics: string[] }> = {
       {
         ...base,
         prompt: `¿Qué ii–V lleva a ${keyName(tonic)}?`,
-        explanation: `En ${keyName(tonic)}, el ii es menor y el V es mayor: ${iiV(0)}, y de ahí a ${prettySymbol(tonic)}. Cada acorde está una quinta arriba del siguiente: el ii–V recorre el círculo hacia la izquierda.`,
+        explanation: `En el círculo, el V está una hora a la derecha de la meta y el ii dos horas a la derecha. El V es mayor y el ii es menor (lleva la m): ${iiV(0)}, y de ahí a ${prettySymbol(tonic)}. Cada acorde empieza una quinta arriba del siguiente.`,
       },
       iiV(0),
       rng.shuffle([iiV(1), iiV(-1), iiV(2), iiV(-2)]),

@@ -4,7 +4,7 @@ import { Chord, Key, Note } from 'tonal'
 import { diatonicChords } from '../../theory/chords.ts'
 import { CHORD_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { choiceQuestion, chordAudio, keyName, MAJOR_TONICS, prettySymbol } from './_shared.ts'
 import { erase, type Registered } from './erase.ts'
@@ -15,21 +15,21 @@ const isSeventhType = (v: unknown): v is SeventhType =>
   typeof v === 'string' && (SEVENTH_TYPES as readonly string[]).includes(v)
 
 const BUILD: Record<SeventhType, string> = {
-  maj7: 'tríada mayor + 7.ª mayor (3M, 5J, 7M)',
-  '7': 'tríada mayor + 7.ª menor (3M, 5J, 7m)',
-  m7: 'tríada menor + 7.ª menor (3m, 5J, 7m)',
-  m7b5: 'tríada disminuida + 7.ª menor (3m, 5d, 7m)',
-  dim7: 'tríada disminuida + 7.ª disminuida (3m, 5d, 7d)',
-  mMaj7: 'tríada menor + 7.ª mayor (3m, 5J, 7M)',
+  maj7: 'una tríada mayor más la séptima mayor, que queda un semitono debajo de la fundamental',
+  '7': 'una tríada mayor más la séptima menor, que queda dos semitonos debajo de la fundamental',
+  m7: 'una tríada menor más la séptima menor, que queda dos semitonos debajo de la fundamental',
+  m7b5: 'una tríada disminuida más la séptima menor, que queda dos semitonos debajo de la fundamental',
+  dim7: 'una tríada disminuida más la séptima disminuida, que queda tres semitonos debajo de la fundamental y conserva su nombre de séptima',
+  mMaj7: 'una tríada menor más la séptima mayor, que queda un semitono debajo de la fundamental',
 }
 
 const notesOf = (symbol: string) => Chord.get(symbol).notes
-const american = (notes: readonly string[]) => notes.map((n) => formatNote(n, 'american')).join(' ')
+const american = (notes: readonly string[]) => notes.map((n) => noteTag(n)).join(' ')
 
 // "Re menor séptima (Dm7)": the chord as the app names it.
 function seventhLabel(symbol: string): string {
   const c = Chord.get(symbol)
-  return `${formatNote(c.tonic ?? '', 'latin')} ${CHORD_TYPE_ES[c.type] ?? c.type} (${prettySymbol(symbol)})`
+  return `${noteTag(c.tonic ?? '')} ${CHORD_TYPE_ES[c.type] ?? c.type} (${prettySymbol(symbol)})`
 }
 
 // One double accidental (C°7 → B𝄫) is part of the lesson; more (G♭°7) is noise.
@@ -76,7 +76,7 @@ export const seventhSpelling: Generator<ChordParams> = {
         spellAll: needsRareSpelling(params.symbols.flatMap(notesOf)),
       },
       answer: { kind: 'pitch-classes', notes, spelling: 'strict' },
-      explanation: `${seventhLabel(symbol)}: ${american(notes)}. Es ${BUILD[type]}.`,
+      explanation: `${seventhLabel(symbol)}: ${american(notes)}. Es ${BUILD[type]}. Los nombres van saltando uno: fundamental, 3.ª, 5.ª y 7.ª.`,
     }
   },
 }
@@ -116,7 +116,7 @@ export const diatonicSeventh: Generator<KeyParams> = {
       key: `diatonic-seventh:${tonic}:${degree}:${askChord ? 'chord' : 'degree'}`,
       generator: 'diatonic-seventh',
       skill: 'diatonic-sevenths',
-      explanation: `En ${keyName(tonic)}, el grado ${roman} es ${seventhLabel(target.symbol)}: ${american(target.notes)}. Las calidades van siempre maj7, m7, m7, maj7, 7, m7, ø7.`,
+      explanation: `${noteTag(root)} es la nota ${degree + 1} de la escala de ${keyName(tonic)}, así que el acorde es el grado ${roman}: ${seventhLabel(target.symbol)}, con las notas ${american(target.notes)}. Los tipos van siempre en el mismo orden: I y IV son maj7; ii, iii y vi son m7; el V es 7 y el vii es ø7.`,
     }
     if (askChord) {
       // Same root with another quality is the tempting mistake; one other degree completes it.
@@ -164,7 +164,7 @@ export function tensionsOf(tonic: string, degree: number) {
 }
 
 type Tension = ReturnType<typeof tensionsOf>[number]
-const tensionName = (t: Tension) => `${t.label} (${formatNote(t.note, 'latin')})`
+const tensionName = (t: Tension) => `${t.label} (${noteTag(t.note)})`
 const listEs = (items: string[]) =>
   items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} y ${items.at(-1)}`
 const SUBSETS = [['9'], ['11'], ['13'], ['9', '11'], ['9', '13'], ['11', '13'], ['9', '11', '13']]
@@ -184,9 +184,9 @@ export const tensionAvailable: Generator<KeyParams> = {
       .filter((t) => t.avoid)
       .map(
         (t) =>
-          `${tensionName(t)} queda medio tono encima de ${formatNote(t.under ?? '', 'latin')}, nota del acorde: evitada`,
+          `${tensionName(t)} queda un semitono encima de ${noteTag(t.under ?? '')}, nota del acorde: choca (evitada)`,
       )
-    const explanation = `Sobre ${seventhLabel(chord.symbol)}, ${ROMAN7[degree]} de ${keyName(tonic)}: ${ts.map(tensionName).join(', ')}. ${why.length > 0 ? `${why.join('; ')}. ` : 'Ninguna queda medio tono encima de una nota del acorde. '}Disponibles: ${available.length > 0 ? listEs(available.map((t) => t.label)) : 'ninguna'}.`
+    const explanation = `${seventhLabel(chord.symbol)}, ${ROMAN7[degree]} de ${keyName(tonic)}, tiene las notas ${american(chord.notes)}. Las notas de la escala que se saltó son ${listEs(ts.map(tensionName))}. ${why.length > 0 ? `${why.join('; ')}. ` : 'Ninguna queda un semitono encima de una nota del acorde. '}Disponibles (dan color): ${available.length > 0 ? listEs(available.map((t) => t.label)) : 'ninguna'}.`
     const on = `${seventhLabel(chord.symbol)}, el ${ROMAN7[degree]} de ${keyName(tonic)}`
     const askOne = rng.next() < 0.5
     if (askOne) {
@@ -197,7 +197,7 @@ export const tensionAvailable: Generator<KeyParams> = {
           key: `tension-available:${tonic}:${degree}:${t.label}`,
           generator: 'tension-available',
           skill: 'tensions',
-          prompt: `Sobre ${on}, la tensión ${tensionName(t)} ¿es disponible o evitada (avoid note)?`,
+          prompt: `Sobre ${on}, la nota de color ${tensionName(t)} ¿está disponible (da color) o es evitada (choca)?`,
           audio: `note("${chordAudio([...chord.notes, t.note])}").s("piano")`,
           explanation,
         },
@@ -214,7 +214,7 @@ export const tensionAvailable: Generator<KeyParams> = {
         key: `tension-available:${tonic}:${degree}:set`,
         generator: 'tension-available',
         skill: 'tensions',
-        prompt: `Sobre ${on}, ¿cuáles son las tensiones disponibles?`,
+        prompt: `Sobre ${on}, ¿qué notas de color están disponibles?`,
         explanation,
       },
       subsetLabel(correct),
@@ -236,7 +236,7 @@ export const guideTones: Generator<ChordParams> = {
       key: `guide-tones:${symbol}`,
       generator: 'guide-tones',
       skill: 'voice-leading',
-      prompt: `Escribe las notas guía (guide tones) de ${seventhLabel(symbol)}: su 3.ª y su 7.ª.`,
+      prompt: `Escribe las notas guía de ${seventhLabel(symbol)}: su 3.ª y su 7.ª.`,
       input: {
         kind: 'note-set',
         via: ['text', 'keyboard'],
@@ -245,7 +245,7 @@ export const guideTones: Generator<ChordParams> = {
         spellAll: needsRareSpelling(params.symbols.flatMap(notesOf)),
       },
       answer: { kind: 'pitch-classes', notes, spelling: 'strict' },
-      explanation: `${seventhLabel(symbol)} = ${american(all)}. La 3.ª es ${formatNote(notes[0] ?? '', 'american')} y la 7.ª es ${formatNote(notes[1] ?? '', 'american')}: definen la calidad del acorde.`,
+      explanation: `${seventhLabel(symbol)} = ${american(all)}. Las notas guía son la segunda y la cuarta: la 3.ª es ${noteTag(notes[0] ?? '')} y la 7.ª es ${noteTag(notes[1] ?? '')}. Son las que dicen de qué tipo es el acorde.`,
     }
   },
 }
@@ -275,19 +275,19 @@ export const guideToneResolution: Generator<KeyParams> = {
     const guide = [to.notes[1] ?? '', to.notes[3] ?? '']
     const target = distance(guide[0] ?? '') <= distance(guide[1] ?? '') ? guide[0] : guide[1]
     const label = (n: string, i: number) =>
-      `${formatNote(n, 'latin')} (${ROLE[i]} de ${prettySymbol(to.symbol)})`
+      `${noteTag(n)} (${ROLE[i]} de ${prettySymbol(to.symbol)})`
     const options = to.notes.map(label)
     const correct = label(target ?? '', to.notes.indexOf(target ?? ''))
-    const moves = distance(target ?? '') === 0 ? 'se queda en la misma nota' : 'baja medio tono'
+    const moves = distance(target ?? '') === 0 ? 'se queda en la misma nota' : 'baja un semitono'
     return choiceQuestion(
       rng,
       {
         key: `guide-tone-resolution:${tonic}:${fromDegree}:${voice}`,
         generator: 'guide-tone-resolution',
         skill: 'voice-leading',
-        prompt: `En ${keyName(tonic)}, ${prettySymbol(from.symbol)} → ${prettySymbol(to.symbol)}. Con la menor distancia posible, ¿adónde va ${formatNote(note, 'latin')}, la ${ROLE[voice]} de ${prettySymbol(from.symbol)}?`,
+        prompt: `En ${keyName(tonic)}, ${prettySymbol(from.symbol)} → ${prettySymbol(to.symbol)}. Con la menor distancia posible, ¿adónde va ${noteTag(note)}, la ${ROLE[voice]} de ${prettySymbol(from.symbol)}?`,
         audio: `note("${chordAudio(from.notes)} ${chordAudio(to.notes)}").s("piano").slow(2)`,
-        explanation: `${formatNote(note, 'latin')} ${moves} y llega a ${correct}. En un ii–V–I la 3.ª de un acorde pasa a ser la 7.ª del siguiente, y la 7.ª baja medio tono a la 3.ª.`,
+        explanation: `${prettySymbol(from.symbol)} es ${american(from.notes)} y ${prettySymbol(to.symbol)} es ${american(to.notes)}. ${noteTag(note)} ${moves} y llega a ${correct}. En ii → V y en V → I, la 3.ª se queda y pasa a ser la 7.ª del acorde siguiente, y la 7.ª baja un semitono a su 3.ª.`,
       },
       correct,
       options,

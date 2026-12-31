@@ -6,46 +6,123 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Fretboard from '../../components/lesson/LessonFretboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Unas pocas **progresiones** (*chord progressions*) sostienen miles de canciones: **I–V–vi–IV** y **I–vi–IV–V** en el pop, **ii–V–I** en el jazz y el **blues de 12 compases** (*12-bar blues*). En cifrado romano son iguales en todas las tonalidades: apréndelas una vez y tócalas en cualquiera.
-</Callout>
+Escucha estos cuatro acordes. Seguro que te suenan, aunque no sepas de dónde.
 
-## Las progresiones del pop
+<Listen client:visible code='note("<[c3,e3,g3] [b2,d3,g3] [c3,e3,a3] [c3,f3,a3]>").s("piano")' label="Cuatro acordes que has oído mil veces" />
 
-**I–V–vi–IV** es quizá la más usada del pop actual. **I–vi–IV–V** es la de las baladas de los años 50. Tienen los mismos cuatro acordes en otro orden, y suenan distintas.
+Con esos cuatro acordes, en ese orden, empieza la estrofa de "Let It Be", de los Beatles, y cientos de canciones más. Ahora escucha los mismos cuatro en otro orden. Así va "Stand by Me".
 
-<Listen client:visible code='chord("<C G Am F>").voicing().s("piano")' label="Escuchar I–V–vi–IV en Do mayor" />
+<Listen client:visible code='note("<[c3,e3,g3] [c3,e3,a3] [c3,f3,a3] [b2,d3,g3]>").s("piano")' label="Los mismos cuatro acordes en otro orden" />
 
-<Listen client:visible code='chord("<C Am F G>").voicing().s("piano")' label="Escuchar I–vi–IV–V en Do mayor" />
+Una fila de acordes que se repite se llama **progresión**. Hay unas pocas que sostienen miles de canciones. Los músicos no las apuntan con los nombres de los acordes sino con números, como una receta que sirve en cualquier tonalidad.
 
-Fíjate en las funciones: las dos salen de la tónica, pasan por la subdominante (IV) y la dominante (V) y vuelven a empezar.
+## Recetas en números
 
-## ii–V–I
+Recuerda la familia de acordes de una tonalidad mayor. Cada acorde lleva el número de la nota de la escala sobre la que nace, escrito en romanos: en mayúsculas si el acorde es mayor y en minúsculas si es menor.
 
-**ii–V–I** es subdominante → dominante → tónica, el viaje completo en tres acordes. Es el corazón del jazz. En Do mayor: Dm → G → C.
+| Número | I | ii | iii | IV | V | vi | vii° |
+|--------|---|----|-----|----|---|----|------|
+| En Do mayor | C | Dm | Em | F | G | Am | B° |
+| En Sol mayor | G | Am | Bm | C | D | Em | F♯° |
 
-<Listen client:visible code='chord("<Dm G C C>").voicing().s("piano")' label="Escuchar ii–V–I en Do mayor" />
+(C se lee "Do mayor", Dm "Re menor" y B° "Si disminuido". En estos nombres cortos, C = Do, D = Re, E = Mi, F = Fa, G = Sol, A = La y B = Si.)
+
+Los cuatro acordes del principio eran C, G, Am, F. En números: **I–V–vi–IV**, que se lee "uno, cinco, seis, cuatro". Si usas esa receta en Sol mayor salen G, D, Em, C. Suena más agudo, pero es la misma canción.
+
+<Listen client:visible code='note("<[c3,e3,g3] [b2,d3,g3] [c3,e3,a3] [c3,f3,a3]>").s("piano")' label="I–V–vi–IV en Do mayor: C, G, Am, F" />
+
+<Listen client:visible code='note("<[d3,g3,b3] [d3,f#3,a3] [e3,g3,b3] [e3,g3,c4]>").s("piano")' label="I–V–vi–IV en Sol mayor: G, D, Em, C" />
+
+## Las que más vas a oír
+
+| Receta | En Do mayor | Dónde suena |
+|--------|-------------|-------------|
+| **I–V–vi–IV** | C, G, Am, F | La estrofa de "Let It Be" y muchísimo pop |
+| **I–vi–IV–V** | C, Am, F, G | "Stand by Me" y las baladas de los años 50 |
+| **vi–IV–I–V** | Am, F, C, G | "Despacito" |
+| **ii–V–I** | Dm, G, C | Muchísimo jazz |
+
+Las tres primeras tienen los mismos cuatro acordes. Lo que cambia es el orden, y con él cambia el viaje. Recuerda los tres papeles: **tónica** es estar en casa (I, y su suplente el vi), **subdominante** es salir (IV, y su suplente el ii) y **dominante** es querer volver (V).
+
+- **I–vi–IV–V** hace el viaje en orden: casa (I), el suplente de casa (vi), salir (IV), querer volver (V). Y al repetirse, el V cae en el I.
+- **I–V–vi–IV** lo desordena: de casa (I) salta directo a querer volver (V), pero en lugar de casa llega el suplente (vi), como en una cadencia rota. Después sale (IV) y del IV vuelve suave al I, sin pasar por el V.
+- **vi–IV–I–V** es la misma rueda que la anterior, empezando por el vi. Como arranca en un acorde menor, suena más melancólica.
+- **ii–V–I** es el viaje más corto: salir (ii), querer volver (V), casa (I).
+
+<Listen client:visible code='note("<[c3,e3,g3] [c3,e3,a3] [c3,f3,a3] [b2,d3,g3]>").s("piano")' label="I–vi–IV–V en Do mayor: C, Am, F, G" />
+
+<Listen client:visible code='note("<[c3,e3,a3] [c3,f3,a3] [c3,e3,g3] [b2,d3,g3]>").s("piano")' label="vi–IV–I–V en Do mayor: Am, F, C, G" />
+
+<Listen client:visible code='note("<[d3,f3,a3] [b2,d3,g3] [c3,e3,g3] [c3,e3,g3]>").s("piano")' label="ii–V–I en Do mayor: Dm, G, C" />
+
+La práctica y la prueba usan esas cuatro y cinco más, todas hechas con los mismos acordes: I–IV–V–I, I–IV–I–V, IV–V–I, I–ii–V–I y I–vi–ii–V.
+
+## De los acordes a los números
+
+La pregunta es de este estilo: "En Sol mayor suena Sol mayor (G), Re mayor (D), Mi menor (Em), Do mayor (C). ¿Qué progresión es, en números romanos?".
+
+1. **Escribe la escala mayor** de la tonalidad y numera sus notas del 1 al 7.
+2. **Busca el número de cada acorde**: es el número que tiene su fundamental, la nota que le da el nombre.
+3. **Escríbelo en romanos**, en mayúsculas si el acorde es mayor y en minúsculas si es menor.
+
+Para ir al revés, de los números a los acordes, usas la misma escala: el número te da la fundamental, y el tipo sale del patrón de la familia (1, 4 y 5 mayores; 2, 3 y 6 menores).
+
+## Tres ejemplos resueltos
+
+**En Sol mayor: G, D, Em, C.** Escala: Sol, La, Si, Do, Re, Mi, Fa♯. Sol es la 1, Re la 5, Mi la 6 y Do la 4. Respuesta: **I–V–vi–IV**.
+
+**En Fa mayor: Gm, C, F.** Escala: Fa, Sol, La, Si♭, Do, Re, Mi. Sol es la 2, Do la 5 y Fa la 1. Gm es menor, así que el 2 va en minúsculas. Respuesta: **ii–V–I**.
+
+**En Re mayor: D, Bm, Em, A.** Escala: Re, Mi, Fa♯, Sol, La, Si, Do♯. Re es la 1, Si la 6, Mi la 2 y La la 5. Respuesta: **I–vi–ii–V**. Cuidado aquí: se parece mucho a I–vi–IV–V, pero el tercer acorde es Mi menor (el ii) y no Sol mayor (el IV). Hay que mirar cada acorde.
+
+<Listen client:visible code='note("<[d3,f#3,a3] [d3,f#3,b3] [e3,g3,b3] [e3,a3,c#4]>").s("piano")' label="I–vi–ii–V en Re mayor: D, Bm, Em, A" />
+
+**Al revés: ii–V–I en Si♭ mayor.** Escala: Si♭, Do, Re, Mi♭, Fa, Sol, La. La 2 es Do, y el ii es menor: Do menor (Cm). La 5 es Fa: Fa mayor (F). La 1 es Si♭: Si♭ mayor (B♭). Respuesta: **Cm, F, B♭**.
 
 ## El blues de 12 compases
 
-El blues usa solo I, IV y V, uno por compás, en una forma fija de 12 compases:
+Un **compás** es un grupo de cuatro pulsos: cuentas 1, 2, 3, 4 y vuelves a empezar. El blues es una progresión larga, de doce compases, que solo usa tres acordes: I, IV y V, uno por compás. Piénsalo como tres renglones de cuatro compases.
 
-| Compases 1–4 | Compases 5–8 | Compases 9–12 |
-|--------------|--------------|---------------|
-| I · I · I · I | IV · IV · I · I | V · IV · I · V |
+| | 1.º | 2.º | 3.º | 4.º |
+|--|----|-----|-----|-----|
+| **Renglón 1** (compases 1 a 4) | I | I | I | I |
+| **Renglón 2** (compases 5 a 8) | IV | IV | I | I |
+| **Renglón 3** (compases 9 a 12) | V | IV | I | V |
 
-El último V (la **vuelta**, *turnaround*) empuja de regreso al compás 1. En blues los tres acordes suelen llevar séptima: C7, F7 y G7 en Do.
+- El renglón 1 se queda en casa.
+- El renglón 2 sale dos compases y vuelve dos.
+- El renglón 3 baja por pasos, V, IV, I, y termina en V. Ese último V se llama **la vuelta**: empuja de regreso al compás 1 y todo empieza otra vez.
 
-<Listen client:visible code='chord("<C7!4 F7!2 C7!2 G7 F7 C7 G7>").voicing().s("piano")' label="Escuchar el blues de 12 compases en Do" />
+<Listen client:visible code='note("<[c3,e3,g3]!4 [c3,f3,a3]!2 [c3,e3,g3]!2 [b2,d3,g3] [c3,f3,a3] [c3,e3,g3] [b2,d3,g3]>").s("piano").fast(2)' label="El blues de 12 compases en Do mayor: C C C C, F F C C, G F C G" />
 
-<Fretboard highlight={["A", "D", "E"]} frets={5} label="La, Re y Mi: las fundamentales de I, IV y V del blues en La, en las primeras posiciones" />
+Para responder "¿qué acorde suena en el compás tal?":
+
+1. **Busca el renglón y la casilla.** Del 1 al 4 es el renglón 1; del 5 al 8, el 2; del 9 al 12, el 3.
+2. **Lee el número** en la tabla.
+3. **Tradúcelo a la tonalidad.** El I, el IV y el V son los acordes mayores sobre las notas 1, 4 y 5 de la escala.
+
+Tres ejemplos:
+
+- **En Do mayor, compás 5.** Renglón 2, primera casilla: IV. La nota 4 de Do mayor es Fa. Respuesta: **IV: Fa mayor (F)**.
+- **En Sol mayor, compás 9.** Renglón 3, primera casilla: V. La nota 5 de Sol mayor es Re. Respuesta: **V: Re mayor (D)**.
+- **En La mayor, compás 10.** Renglón 3, segunda casilla: IV. La nota 4 de La mayor es Re. Respuesta: **IV: Re mayor (D)**.
+
+## En la guitarra
+
+El blues en La es el favorito de los guitarristas, porque las fundamentales de sus tres acordes son las tres cuerdas más graves tocadas al aire.
+
+<Fretboard positions={[{ string: 6, fret: 0 }, { string: 5, fret: 0 }, { string: 4, fret: 0 }]} frets={3} label="Las tres cuerdas graves al aire: Mi (el V), La (el I) y Re (el IV) del blues en La" />
 
 <details>
-  <summary>Variantes del blues</summary>
+  <summary>Para ir más lejos: variantes del blues</summary>
 
-Una variante muy común es el **cambio rápido** (*quick change*): el compás 2 va al IV y vuelve al I (I IV I I · IV IV I I · V IV I V). Y en el compás 12 a veces suena el I en lugar del V, cuando la pieza termina.
+En el blues es muy común que los tres acordes lleven una cuarta nota que los vuelve más ásperos: C7, F7 y G7 ("Do séptima", "Fa séptima", "Sol séptima"). Otra variante es ir al IV ya en el compás 2 y volver al I en el 3. Y cuando la pieza termina, el compás 12 se queda en el I en lugar del V. La prueba usa siempre la forma de la tabla.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Una progresión es una fila de acordes que se repite, y se apunta con números romanos para poder tocarla en cualquier tonalidad. Las más comunes son I–V–vi–IV, I–vi–IV–V, vi–IV–I–V y ii–V–I. El blues de 12 compases son tres renglones: I I I I, IV IV I I y V IV I V.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Nombrar en cifrado romano una progresión escrita en cualquier tonalidad mayor y decir qué acorde va en cada compás del blues de 12 compases. Repasarás también el campo armónico y las tonalidades relativas.
+  Pasar a números romanos una progresión escrita con sus acordes en cualquier tonalidad mayor; decir qué acorde suena en cada compás del blues de 12 compases; decir qué acorde hay en un grado y qué grado es un acorde; y encontrar la relativa mayor o menor de una tonalidad.
 </Callout>

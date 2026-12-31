@@ -8,45 +8,129 @@ import Fretboard from '../../components/lesson/LessonFretboard.tsx'
 import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Un **acorde de séptima** (*seventh chord*) es una tríada con una tercera más encima: **fundamental, 3.ª, 5.ª y 7.ª**. Hay seis tipos frecuentes: **maj7, 7, m7, m7♭5 (ø7), dim7 (°7) y mMaj7**. Cada uno sale de combinar una tríada con una séptima mayor, menor o disminuida.
-</Callout>
+Escucha un acorde de tres notas y después el mismo acorde con una nota más encima.
 
-## Una tercera más
+<Listen client:visible code='note("<[c3,e3,g3] [c3,e3,g3,b3]>").s("piano")' label="Tres notas (Do, Mi, Sol) y luego cuatro (Do, Mi, Sol, Si)" />
 
-Sobre Do mayor (Do, Mi, Sol), salta otra letra: **Si**. Do–Si es una séptima mayor (11 semitonos): **Cmaj7**. Si bajas el Si a Si♭ (séptima menor, 10 semitonos), el acorde es **C7**.
+El segundo suena más lleno, como de película o de bossa nova. Es el mismo edificio de tres pisos al que le pusiste **un cuarto piso**. Esta lección te enseña a construir ese cuarto piso sobre cualquier nota.
 
-<Keyboard low="C4" high="B4" highlight={["C4", "E4", "G4", "B4"]} labels="name" label="Cmaj7: Do, Mi, Sol, Si" />
+## El cuarto piso: una nota más, saltando otra
 
-<Staff client:visible abc={'X:1\nL:1/2\nK:C\n[CEGB] [CEG_B] [C_EG_B] [C_E_G_B] [C_E_G__B] [C_EGB] |]'} label="Cmaj7, C7, Cm7, Cø7, C°7 y CmMaj7" />
+Recuerda cómo se arma una **tríada** (el acorde de tres notas): tomas una nota, te saltas la siguiente, tomas otra, te saltas otra y tomas la tercera. Desde Do: **Do**, (Re), **Mi**, (Fa), **Sol**.
 
-| Tipo | Tríada | 7.ª | Sobre Do | Cifrado |
-|------|--------|-----|----------|---------|
-| Mayor séptima | Mayor | Mayor (11) | Do Mi Sol Si | Cmaj7 |
-| Séptima de dominante | Mayor | Menor (10) | Do Mi Sol Si♭ | C7 |
-| Menor séptima | Menor | Menor (10) | Do Mi♭ Sol Si♭ | Cm7 |
-| Semidisminuido | Disminuida | Menor (10) | Do Mi♭ Sol♭ Si♭ | Cø7 (Cm7♭5) |
-| Séptima disminuida | Disminuida | Disminuida (9) | Do Mi♭ Sol♭ Si𝄫 | C°7 (Cdim7) |
-| Menor con 7.ª mayor | Menor | Mayor (11) | Do Mi♭ Sol Si | CmMaj7 |
+Para el cuarto piso haces lo mismo una vez más: te saltas La y tomas **Si**.
 
-<Listen client:visible code='note("<[c3,e3,g3,b3] [c3,e3,g3,bb3] [c3,eb3,g3,bb3] [c3,eb3,gb3,bb3] [c3,eb3,gb3,a3] [c3,eb3,g3,b3]>").s("piano")' label="Escuchar los seis tipos sobre Do" />
+<Keyboard low="C4" high="B4" highlight={["C4", "E4", "G4", "B4"]} labels="order" label="Una sí, una no: Do (1), Mi (2), Sol (3) y Si (4)" />
 
-<Callout tone="hint" title="Para el oído">
-  maj7 suena suave y luminoso; 7 tiene un roce que pide resolver; m7 es cálido; ø7 es oscuro e inestable; °7 es simétrico y muy tenso; mMaj7 suena a misterio de película.
-</Callout>
+De Do a Si pisas siete notas (Do, Re, Mi, Fa, Sol, La, Si), así que Si es la **séptima** de Do. Por eso estos acordes se llaman **acordes de séptima**. La nota de abajo, la que da nombre al acorde, es la **fundamental**; las otras son su 3.ª, su 5.ª y su 7.ª.
 
-<details>
-  <summary>¿Por qué Si𝄫 y no La?</summary>
+## El cuarto piso tiene dos alturas
 
-La séptima de Do se escribe siempre con la letra Si. La séptima disminuida está un semitono por debajo de la séptima menor (Si♭), así que es **Si𝄫**: suena igual que La, pero el deletreo mantiene las letras alternas Do–Mi–Sol–Si.
-</details>
+Escucha Do–Mi–Sol con Si encima y después con Si♭ encima. Solo cambia una nota, y el acorde cambia de carácter.
+
+<Listen client:visible code='note("<[c3,e3,g3,b3] [c3,e3,g3,bb3]>").s("piano")' label="Con Si (suave) y con Si♭ (pide moverse)" />
+
+Como pasa con las terceras, la séptima tiene una versión grande y una pequeña:
+
+- **Séptima mayor** (la grande): 11 semitonos sobre la fundamental. Desde Do es **Si**.
+- **Séptima menor** (la pequeña): 10 semitonos. Desde Do es **Si♭**.
+
+Un semitono es la tecla de al lado, blanca o negra. Contar 10 u 11 teclas es incómodo, así que usa este atajo: mira la fundamental y **baja** desde ella.
+
+- La séptima mayor está **un semitono debajo** de la fundamental.
+- La séptima menor está **dos semitonos debajo** de la fundamental.
+
+<Keyboard low="C4" high="C5" highlight={["C4", "C5"]} compare={["B4", "Bb4"]} labels="name" label="Debajo del Do de arriba: Si (séptima mayor) y Si♭ (séptima menor)" />
+
+## Los tres tipos que más vas a usar
+
+Con dos tríadas (mayor y menor) y dos séptimas salen los tres acordes de séptima más comunes. El nombre corto de cada uno se escribe con el nombre inglés de la nota (C = Do, D = Re, E = Mi, F = Fa, G = Sol, A = La, B = Si) y unas señas detrás.
+
+| Se escribe | Se lee | Tríada | Séptima | Sobre Do |
+|------------|--------|--------|---------|----------|
+| Cmaj7 | Do mayor séptima | mayor | mayor | Do Mi Sol Si |
+| C7 | Do séptima (su nombre completo es "séptima de dominante") | mayor | menor | Do Mi Sol Si♭ |
+| Cm7 | Do menor séptima | menor | menor | Do Mi♭ Sol Si♭ |
+
+Fíjate en la trampa del nombre: **C7, sin nada más, lleva la séptima menor**. Para la séptima mayor hay que escribir "maj" (de *major*, mayor en inglés).
+
+<Listen client:visible code='note("<[c3,e3,g3,b3] [c3,e3,g3,bb3] [c3,eb3,g3,bb3]>").s("piano")' label="Cmaj7, C7 y Cm7: de uno a otro solo baja una nota" />
+
+<Staff client:visible abc={'X:1\nL:1/2\nK:C\n[CEGB] [CEG_B] [C_EG_B] |]'} label="Cmaj7, C7 y Cm7 en el pentagrama" />
+
+## Cómo se hace
+
+1. **Escribe la tríada.** Mayor: 4 semitonos y luego 3. Menor: 3 y luego 4. Los nombres van siempre saltando uno: Sol–Si–Re, Re–Fa–La.
+2. **Añade el nombre que sigue saltando otro.** Esa es la séptima, todavía sin ajustar.
+3. **Ajusta su altura** con ♯ o ♭, sin cambiarle el nombre: un semitono debajo de la fundamental si es séptima mayor, dos si es menor.
+
+## Tres ejemplos resueltos
+
+**G7 (Sol séptima).** Tríada mayor de Sol: Sol, Si, Re. El nombre que sigue saltando uno: Fa. El 7 solo pide séptima menor, dos semitonos debajo de Sol: Fa natural ya está ahí. **Sol, Si, Re, Fa.**
+
+<Keyboard low="G3" high="G4" highlight={["G3", "B3", "D4", "F4"]} labels="name" label="G7: Sol, Si, Re y Fa. Fa queda dos semitonos debajo del Sol de arriba" />
+
+**Dmaj7 (Re mayor séptima).** Tríada mayor de Re: Re, Fa♯, La. El nombre que sigue: Do. Pide séptima mayor, un semitono debajo de Re: Do natural queda a dos, así que sube a Do♯. **Re, Fa♯, La, Do♯.**
+
+<Keyboard low="D4" high="D5" highlight={["D4", "F#4", "A4", "C#5"]} labels="name" label="Dmaj7: Re, Fa♯, La y Do♯. Do♯ queda pegado al Re de arriba" />
+
+**B♭m7 (Si♭ menor séptima).** Tríada menor de Si♭: Si♭, Re♭, Fa. El nombre que sigue: La. Pide séptima menor, dos semitonos debajo de Si♭: eso es La♭. **Si♭, Re♭, Fa, La♭.**
+
+<Listen client:visible code='note("<[g2,b2,d3,f3] [d3,f#3,a3,c#4] [bb2,db3,f3,ab3]>").s("piano")' label="Los tres ejemplos: G7, Dmaj7 y B♭m7" />
+
+## Los tres tipos más raros
+
+Aparecen menos, pero la prueba los pide. Dos de ellos salen de la **tríada disminuida**, la que tiene los dos pisos pequeños: 3 semitonos y 3 semitonos (Do, Mi♭, Sol♭).
+
+| Se escribe | Se lee | Tríada | Séptima | Sobre Do |
+|------------|--------|--------|---------|----------|
+| Cø7 o Cm7♭5 | Do semidisminuido | disminuida | menor | Do Mi♭ Sol♭ Si♭ |
+| C°7 o Cdim7 | Do séptima disminuida | disminuida | disminuida | Do Mi♭ Sol♭ Si𝄫 |
+| CmMaj7 | Do menor con séptima mayor | menor | mayor | Do Mi♭ Sol Si |
+
+La **séptima disminuida** es la séptima menor encogida un semitono más: queda a 9 semitonos de la fundamental, o sea, **tres semitonos debajo** de ella. En el °7 todos los pisos miden lo mismo: 3, 3 y 3 semitonos.
+
+<Listen client:visible code='note("<[c3,eb3,gb3,bb3] [c3,eb3,gb3,a3] [c3,eb3,g3,b3]>").s("piano")' label="Cø7, C°7 y CmMaj7" />
+
+**Bø7 (Si semidisminuido).** Tríada disminuida de Si: Si, Re, Fa (3 y 3 semitonos, todo teclas blancas). El nombre que sigue: La. Séptima menor, dos semitonos debajo de Si: La natural. **Si, Re, Fa, La.**
+
+<Keyboard low="B3" high="B4" highlight={["B3", "D4", "F4", "A4"]} labels="name" label="Bø7: Si, Re, Fa y La, solo teclas blancas" />
+
+**C°7 (Do séptima disminuida).** Tríada disminuida de Do: Do, Mi♭, Sol♭. El nombre que sigue: Si. Séptima disminuida, tres semitonos debajo de Do: esa tecla es la que normalmente llamas La. Pero el nombre tiene que ser Si, así que se escribe **Si𝄫** (Si doble bemol: Si bajado dos veces). **Do, Mi♭, Sol♭, Si𝄫.**
+
+<Keyboard low="C4" high="B4" highlight={["C4", "Eb4", "Gb4", "Bbb4"]} labels="name" label="C°7: Do, Mi♭, Sol♭ y Si𝄫. Si𝄫 es la tecla de La con otro nombre" />
+
+¿Por qué no escribir La y ya? Porque el acorde se arma saltando nombres: Do, Mi, Sol, **Si**. Si escribes La, en el papel quedan dos notas vecinas (Sol y La) y ya no se ve un acorde de séptima. Suena igual, pero está mal escrito, como "baca" por "vaca". Pasa lo mismo en **D°7**: Re, Fa, La♭ y **Do♭** (la tecla de Si, con nombre de Do).
+
+**AmMaj7 (La menor con séptima mayor).** Tríada menor de La: La, Do, Mi. El nombre que sigue: Sol. Séptima mayor, un semitono debajo de La: **Sol♯**. **La, Do, Mi, Sol♯.**
+
+<Listen client:visible code='note("<[b2,d3,f3,a3] [c3,eb3,gb3,a3] [a2,c3,e3,g#3]>").s("piano")' label="Bø7, C°7 y AmMaj7" />
+
+## Los seis tipos de un vistazo
+
+Los números son los semitonos de cada nota contados desde la fundamental.
+
+| Tipo | Semitonos | Cómo suena |
+|------|-----------|------------|
+| maj7 | 0 · 4 · 7 · 11 | suave y luminoso |
+| 7 | 0 · 4 · 7 · 10 | con un roce que pide moverse |
+| m7 | 0 · 3 · 7 · 10 | cálido |
+| ø7 | 0 · 3 · 6 · 10 | oscuro e inestable |
+| °7 | 0 · 3 · 6 · 9 | muy tenso, de película de miedo |
+| mMaj7 | 0 · 3 · 7 · 11 | misterioso, de película de espías |
 
 ## En la guitarra
 
-En la cuerda de La, la forma de C7 con cejilla en el traste 3 junta Do, Mi, Sol y Si♭:
+Para pasar de Sol mayor a G7 solo cambias una nota: el Sol agudo de la 1.ª cuerda (traste 3) baja dos trastes hasta Fa (traste 1). Dos trastes son dos semitonos: la séptima menor, justo debajo de la fundamental.
 
-<Fretboard highlight={["C", "E", "G", "Bb"]} frets={5} label="Do, Mi, Sol y Si♭: las notas de C7 en las primeras posiciones" />
+<Fretboard positions={[{ string: 6, fret: 3 }, { string: 5, fret: 2 }, { string: 4, fret: 0 }, { string: 3, fret: 0 }, { string: 2, fret: 0 }, { string: 1, fret: 3 }]} frets={4} label="Sol mayor: Sol, Si, Re, Sol, Si y Sol" />
+
+<Fretboard positions={[{ string: 6, fret: 3 }, { string: 5, fret: 2 }, { string: 4, fret: 0 }, { string: 3, fret: 0 }, { string: 2, fret: 0 }, { string: 1, fret: 1 }]} frets={4} label="G7: lo mismo, pero la 1.ª cuerda toca Fa en el traste 1" />
+
+<Callout tone="info" title="En resumen">
+  Un acorde de séptima es una tríada con un cuarto piso: la nota que sigue saltando otra. La séptima mayor queda un semitono debajo de la fundamental, la menor dos y la disminuida tres. Tríada mayor + séptima mayor = maj7; tríada mayor + séptima menor = 7; tríada menor + séptima menor = m7. Los raros: ø7 (disminuida + menor), °7 (disminuida + disminuida) y mMaj7 (menor + mayor). La séptima siempre conserva su nombre, aunque haga falta un 𝄫.
+</Callout>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Escribir las cuatro notas de cualquier acorde maj7, 7, m7, m7♭5, dim7 o mMaj7 con el deletreo correcto (con 𝄫 si hace falta), y repasar tríadas e intervalos de módulos anteriores.
+  Escribir las cuatro notas de cualquier acorde maj7, 7, m7, ø7 (m7♭5), °7 (dim7) o mMaj7 desde cualquier fundamental, con el nombre exacto de cada nota (Si𝄫 y no La). También repasas dos cosas que ya sabes: escribir tríadas mayores, menores, disminuidas y aumentadas, y nombrar intervalos subiendo y bajando.
 </Callout>

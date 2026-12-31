@@ -4,43 +4,112 @@ title: Modulación básica
 ---
 import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
+import CircleOfFifths from '../../components/lesson/CircleOfFifths.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  **Modular** (*modulate*) es cambiar de tonalidad dentro de la misma pieza. La forma más suave: ir a una **tonalidad vecina** (una quinta arriba o abajo), pasar por un **acorde pivote** que está en las dos, y confirmar la nueva tonalidad con **su dominante** (V).
-</Callout>
+Escucha estos cuatro acordes. Salen de casa, dan una vuelta y vuelven al mismo sitio.
 
-## Tonalidades vecinas
+<Listen client:visible code='chord("<C F G C>").voicing().s("piano")' label="Una vuelta que sale de casa y vuelve a la misma casa" />
 
-Do mayor y Sol mayor solo se diferencian en una nota: Fa en Do, Fa♯ en Sol. Por eso comparten cuatro de sus siete tríadas:
+Ahora escucha esta otra vuelta. Empieza igual, pero el acorde del final, donde la música descansa, ya no es el del principio.
 
-| Acorde | C | Dm | Em | F | G | Am | B° | D | Bm | F♯° |
-|--------|---|----|----|---|---|----|----|---|----|-----|
-| En Do mayor | I | ii | iii | IV | V | vi | vii° | — | — | — |
-| En Sol mayor | IV | — | vi | — | I | ii | — | V | iii | vii° |
+<Listen client:visible code='chord("<C F Am D G G>").voicing().s("piano")' label="Una vuelta que empieza en una casa y termina en otra" />
 
-**C, Em, G y Am** están en las dos. Cualquiera de ellos sirve de pivote.
+La canción se mudó de casa. Eso se llama **modular**: cambiar de tonalidad a mitad de la música. Una **tonalidad** es una escala con su nota casa; la primera vuelta vive en Do mayor y la segunda termina viviendo en Sol mayor.
 
-<Keyboard low="C4" high="B4" highlight={["C", "D", "E", "F#", "G", "A", "B"]} labels="name" label="Sol mayor: las notas de Do mayor con Fa♯ en lugar de Fa" />
+En esta lección los acordes van con su nombre corto: **C** es Do mayor, **G** es Sol mayor, y la **m** quiere decir menor (**Am** es La menor, **Dm** es Re menor). El **°** quiere decir disminuido, un acorde encogido que suena inestable (**B°** es Si disminuido).
 
-## Los tres pasos
+## Las vecinas: casas que casi son la misma
 
-1. **Afirma la tonalidad de partida**: I–IV en Do (C F).
-2. **Pivote**: un acorde común. Am es vi en Do y ii en Sol: el oído todavía no sabe que cambiaste.
-3. **Dominante de la nueva tonalidad**: D, el V de Sol. Su tercera, Fa♯, es la nota que Do no tiene, y es la sensible que lleva a Sol. Después, G: llegaste.
+Mudarse suena suave cuando la casa nueva se parece a la vieja. Do mayor y Sol mayor tienen las mismas notas menos una: donde Do mayor tiene Fa, Sol mayor tiene Fa♯.
 
-<Listen client:visible code='chord("<C F Am D G G>").voicing().s("piano")' label="Escuchar C F | Am (pivote) | D (V de Sol) | G: de Do mayor a Sol mayor" />
+<Keyboard low="C4" high="B4" highlight={["C", "D", "E", "G", "A", "B"]} compare={["F#"]} labels="name" label="Sol mayor: las notas de Do mayor, con una sola distinta, Fa♯ en lugar de Fa" />
 
-Para ir a la vecina de abajo (de Do a Fa), el camino es el mismo: pivote Dm (ii en Do, vi en Fa) y dominante C, que en la práctica suena con séptima (C7, con el Si♭ de Fa) para que se note el cambio.
+Dos tonalidades que se diferencian en una sola nota se llaman **vecinas**. Cada tonalidad mayor tiene dos: la que empieza una quinta arriba (cinco nombres de nota: Do, Re, Mi, Fa, **Sol**) y la que empieza una quinta abajo (Do, Si, La, Sol, **Fa**). En el círculo de quintas, que es un reloj de tonalidades, las vecinas están una hora a cada lado.
 
-<Listen client:visible code='note("<[c3,e3,g3] [d3,f3,a3] [c3,e3,g3,bb3] [f3,a3,c4]>").s("piano")' label="Escuchar C | Dm (pivote) | C7 (V de Fa) | F: de Do mayor a Fa mayor" />
+<CircleOfFifths highlight={["F", "C", "G"]} minors={false} label="Las vecinas de Do mayor están a una hora: Sol mayor a la derecha y Fa mayor a la izquierda" />
+
+## La puerta: un acorde que está en las dos casas
+
+Con las siete notas de una escala se forman siete acordes, uno sobre cada nota: es la familia de acordes de la tonalidad. Se numeran con números romanos. En mayúscula el acorde es mayor (I, IV, V); en minúscula es menor (ii, iii, vi); con ° es disminuido (vii°). En cualquier tonalidad mayor el orden es el mismo: mayor, menor, menor, mayor, mayor, menor, disminuido.
+
+| Grado | I | ii | iii | IV | V | vi | vii° |
+|-------|---|----|-----|----|---|----|------|
+| Do mayor | **C** | Dm | **Em** | F | **G** | **Am** | B° |
+| Sol mayor | **G** | **Am** | Bm | **C** | D | **Em** | F♯° |
+
+Al cambiar Fa por Fa♯ se caen los tres acordes que tenían un Fa: Dm, F y B°. Los otros cuatro siguen ahí: **C, Em, G y Am** están en las dos familias.
+
+Un acorde que está en las dos tonalidades se llama **acorde pivote**. Es la puerta que comparten las dos casas: cuando suena, el oído todavía no sabe que te estás mudando. Am, por ejemplo, es el vi de Do mayor y el ii de Sol mayor.
+
+## La llave: el acorde que confirma la casa nueva
+
+Pasar por la puerta no basta. Escucha la vuelta sin el acorde D: el G del final no suena a casa, suena a "falta volver a Do".
+
+<Listen client:visible code='chord("<C F Am G>").voicing().s("piano")' label="Sin el acorde D: Sol mayor no suena a casa, pide volver a Do" />
+
+<Listen client:visible code='chord("<C F Am D G G>").voicing().s("piano")' label="Con el acorde D antes: ahora Sol mayor sí suena a casa" />
+
+D (Re mayor) es la **dominante** de Sol mayor: el acorde del 5.º grado, el V, el que más pide volver a casa. Funciona porque dentro lleva el Fa♯, la nota que Do mayor no tiene. Ese Fa♯ está pegado a Sol, medio tono abajo, y tira hacia él (por eso se llama *sensible*). En cuanto suena, el oído entiende que la casa es Sol.
+
+La dominante de una tonalidad es siempre el **acorde mayor que empieza una quinta arriba de la casa**: cinco nombres de nota, 7 semitonos.
+
+## Cómo se hace
+
+1. **Deja clara la casa de salida** con un par de sus acordes (C, F).
+2. **Pasa por un acorde pivote**, uno que esté en las dos tonalidades (Am).
+3. **Toca la dominante de la tonalidad nueva** (D) y llega a su casa (G).
+
+No hace falta escribir las dos familias cada vez. Hay una regla que vale desde cualquier tonalidad:
+
+| Te mudas a la vecina… | Nota que cambia | Acordes pivote, numerados en la tonalidad de salida | Dominante de la nueva |
+|------------------------|-----------------|------------------------------------------------------|------------------------|
+| de arriba (una quinta arriba) | el 4.º grado sube un semitono | I, iii, V y vi | el acorde mayor una quinta arriba de la casa nueva |
+| de abajo (una quinta abajo) | el 7.º grado baja un semitono | I, ii, IV y vi | tu casa vieja: el I de salida |
+
+El I y el vi sirven siempre. Hacia arriba se caen los acordes que llevan el 4.º grado (ii, IV y vii°); hacia abajo, los que llevan el 7.º (iii, V y vii°).
+
+## Tres ejemplos resueltos
+
+**De Do mayor a Sol mayor** (la vecina de arriba). Pivotes: el I, iii, V y vi de Do, que son C, Em, G y Am. Dominante de Sol: una quinta arriba de Sol está Re, así que es **D** (Re, Fa♯, La).
+
+**De Sol mayor a Re mayor** (la vecina de arriba). La familia de Sol mayor es G, Am, Bm, C, D, Em, F♯°. Pivotes: el I, iii, V y vi, que son **G, Bm, D y Em**. La nota que cambia es el 4.º grado, Do, que sube a Do♯. Dominante de Re: una quinta arriba de Re está La, así que es **A** (La, Do♯, Mi), que lleva justo ese Do♯.
+
+<Listen client:visible code='chord("<G C Em A D D>").voicing().s("piano")' label="De Sol mayor a Re mayor: G, C, Em (pivote), A (dominante de Re), D" />
+
+**De Fa mayor a Si♭ mayor** (la vecina de abajo). La familia de Fa mayor es F, Gm, Am, B♭, C, Dm, E°. Pivotes: el I, ii, IV y vi, que son **F, Gm, B♭ y Dm**. La nota que cambia es el 7.º grado, Mi, que baja a Mi♭. Dominante de Si♭: una quinta arriba de Si♭ está Fa, así que es **F**, la casa vieja.
+
+Hacia abajo hay un detalle. La dominante nueva es un acorde que ya conocías, así que por sí sola no anuncia la mudanza. Se le suele añadir la nota nueva (el Mi♭) encima, y entonces se escribe F7.
+
+<Listen client:visible code='note("<[f3,a3,c4] [g3,bb3,d4] [f3,a3,c4,eb4] [bb2,d3,f3] [bb2,d3,f3]>").s("piano")' label="De Fa mayor a Si♭ mayor: F, Gm (pivote), F con Mi♭ añadido (dominante de Si♭), B♭" />
+
+Lo mismo desde Do hacia Fa: pivotes C, Dm, F y Am; dominante de Fa, **C**.
+
+<Listen client:visible code='note("<[c3,e3,g3] [d3,f3,a3] [c3,e3,g3,bb3] [f3,a3,c4] [f3,a3,c4]>").s("piano")' label="De Do mayor a Fa mayor: C, Dm (pivote), C con Si♭ añadido (dominante de Fa), F" />
+
+## Repaso: la familia de acordes y los grados
+
+La prueba también pregunta por la familia de una tonalidad, en los dos sentidos. Escribe la escala y ponle encima el patrón mayor, menor, menor, mayor, mayor, menor, disminuido.
+
+Re mayor es Re, Mi, Fa♯, Sol, La, Si, Do♯. Su familia es D, Em, F♯m, G, A, Bm, C♯°.
+
+- **¿Qué acorde se forma sobre el grado IV de Re mayor?** La cuarta nota es Sol y el IV es mayor: Sol mayor (G).
+- **En Re mayor, ¿qué grado es Si menor (Bm)?** Si es la sexta nota: el vi.
+
+Y para pasar una melodía de una tonalidad a otra con los mismos grados: numera cada nota en la escala de salida y lee esos números en la escala de llegada. Do Mi Sol en Do mayor es 1, 3, 5; en Re mayor es Re Fa♯ La.
+
+## Para ir más lejos
 
 <details>
-  <summary>Más allá de las vecinas</summary>
+  <summary>Mudanzas sin puerta</summary>
 
-También se puede modular a la relativa menor (Do mayor → La menor: comparten todas las notas, basta con insistir en Am y su dominante E), o sin pivote, de golpe, subiendo un semitono o un tono en el último estribillo: el famoso "cambio de camión" (*truck driver's modulation*) del pop.
+También se puede modular a la tonalidad menor que comparte todas las notas (de Do mayor a La menor): basta con insistir en Am y en su dominante, E. Y se puede cambiar de golpe, sin pivote, subiendo todo un semitono o un tono en el último estribillo. Es un truco muy usado en las baladas y en inglés tiene apodo: "cambio de marcha de camionero" (*truck driver's gear change*), porque suena como meter una marcha más.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Modular es cambiar de tonalidad. Las vecinas (una quinta arriba o abajo) se diferencian en una sola nota y comparten cuatro acordes. Se pasa por uno de ellos, el pivote, y se confirma la casa nueva con su dominante, el acorde mayor una quinta arriba de ella.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Encontrar un acorde común entre una tonalidad mayor y su vecina (una quinta arriba o abajo), nombrar la dominante de la nueva tonalidad, y repasar los acordes de cada grado.
+  Elegir, entre varios acordes, el que está en una tonalidad mayor y también en su vecina (el pivote); decir cuál es la dominante de la tonalidad nueva; decir qué acorde corresponde a un grado de una tonalidad mayor y al revés; y pasar una melodía de una tonalidad mayor a otra con los mismos grados.
 </Callout>

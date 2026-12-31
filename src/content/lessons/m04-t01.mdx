@@ -6,48 +6,125 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Los acordes de una tonalidad cumplen tres papeles. La **tónica** (*tonic*: I, vi) es reposo, la casa. La **subdominante** (*subdominant*: IV, ii) se aleja de casa. La **dominante** (*dominant*: V, vii°) crea tensión y pide volver a la tónica. Casi toda la música tonal es un viaje T → S → D → T.
+Escucha esta frase de cuatro acordes. Es como un paseo corto: estás en casa, sales, llegas a la puerta de casa y entras.
+
+<Listen client:visible code='note("<[c3,e3,g3] [c3,f3,a3] [b2,d3,g3] [c3,e3,g3]>").s("piano")' label="Un paseo de cuatro acordes: casa, salir, la puerta, casa" />
+
+Ahora escucha la frase detenerse en tres lugares distintos. ¿Cuál se siente terminada? ¿Cuál se queda tranquila pero lejos? ¿Cuál pide seguir?
+
+<Listen client:visible code='note("<[c3,e3,g3] [c3,f3,a3] [b2,d3,g3] [c3,e3,g3]>").s("piano")' label="Final 1" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [b2,d3,g3] [c3,e3,g3] [c3,f3,a3]>").s("piano")' label="Final 2" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [c3,f3,a3] [c3,e3,g3] [b2,d3,g3]>").s("piano")' label="Final 3" />
+
+El final 1 está terminado. El final 2 quedó fuera de casa, sin prisa por volver. El final 3 se quedó en la puerta: pide a gritos un acorde más. Cada acorde tiene un **papel** en la frase, y esta lección te enseña cuál es el de cada uno.
+
+## Los tres papeles
+
+Los ejemplos están en Do mayor. Recuerda que una tonalidad mayor tiene una familia de siete acordes, numerados con romanos: I, ii, iii, IV, V, vi, vii°. En Do mayor son C, Dm, Em, F, G, Am y B° (C se lee "Do mayor", Dm "Re menor" y B° "Si disminuido").
+
+Los tres acordes mayores de la familia son los jefes, y cada uno manda en un papel:
+
+| Papel | Se llama | Jefe | En Do mayor | Cómo se siente |
+|-------|----------|------|-------------|----------------|
+| Casa | **Tónica** | I | C | Reposo: la frase puede terminar |
+| Salir | **Subdominante** | IV | F | Se aleja de casa, sin urgencia |
+| Querer volver | **Dominante** | V | G | Tensión: pide volver a casa |
+
+El paseo del principio fue tónica → subdominante → dominante → tónica. Muchísima música es ese viaje, repetido y adornado.
+
+Los libros llaman **función** a este papel: "la función del V es dominante".
+
+<Callout tone="warning" title="Tónica quiere decir tres cosas">
+  La palabra "tónica" se usa para la nota casa (Do), para el acorde casa (Do mayor, el I) y para el papel de casa. En esta lección es el papel. Lo mismo pasa con "dominante": es el nombre del grado 5 y también el del papel de querer volver.
 </Callout>
 
-## Tensión y reposo
+## ¿Por qué el V quiere volver?
 
-Escucha I–IV–V–I en Do mayor. El primer Do suena a casa, el Fa abre el camino, el Sol deja algo en el aire y el último Do lo resuelve.
+Toca la escala de Do y detente en Si, la séptima nota. Cuesta quedarse ahí.
 
-<Listen client:visible code='chord("<C F G C>").voicing().s("piano")' label="Escuchar I–IV–V–I en Do mayor" />
+<Listen client:visible code='note("c4 d4 e4 f4 g4 a4 b4 ~").s("piano")' label="La escala de Do se detiene en Si: falta algo" />
 
-Prueba a cortarlo en el Sol: la frase queda pidiendo un final. Esa necesidad de volver es la **función dominante**.
+<Listen client:visible code='note("c4 d4 e4 f4 g4 a4 b4 c5").s("piano")' label="La misma escala llega a Do: ahora sí" />
 
-## Los tres grupos
+Si está pegada a Do, a un solo semitono (la tecla de al lado). Por eso tira hacia Do. Esa nota se llama **sensible**: la que está medio tono debajo de la nota casa y pide llegar.
 
-| Función | Grados | En Do mayor | Qué hace |
-|---------|--------|-------------|----------|
-| Tónica (T) | I, vi | C, Am | Reposo |
-| Subdominante (S) | IV, ii | F, Dm | Se aleja de casa |
-| Dominante (D) | V, vii° | G, B° | Tensión que pide volver |
+El acorde V de Do mayor es Sol, Si, Re. Lleva la sensible dentro, y por eso todo el acorde pide volver al I. El IV (Fa, La, Do) no la tiene: se aleja de casa, pero no empuja.
 
-Los acordes del mismo grupo comparten notas, y por eso se pueden sustituir. El **ii** (Re–Fa–La) comparte Fa y La con el IV (Fa–La–Do). El **vi** (La–Do–Mi) comparte Do y Mi con el I (Do–Mi–Sol), pero suena más débil: es un reposo a medias.
+## Cada jefe tiene un suplente
 
-<Listen client:visible code='chord("<C Dm G Am>").voicing().s("piano")' label="Escuchar T–S–D–T con sustitutos: C Dm G Am" />
+Quedan acordes de la familia sin papel. Tres de ellos son suplentes: cada uno **comparte dos notas** con un jefe y puede hacer su trabajo.
+
+| Papel | Jefe | Suplente | Notas que comparten |
+|-------|------|----------|---------------------|
+| Tónica | I · C (Do, Mi, Sol) | vi · Am (La, Do, Mi) | Do y Mi |
+| Subdominante | IV · F (Fa, La, Do) | ii · Dm (Re, Fa, La) | Fa y La |
+| Dominante | V · G (Sol, Si, Re) | vii° · B° (Si, Re, Fa) | Si y Re |
+
+<Keyboard low="C4" high="C5" highlight={["F4", "A4"]} compare={["D4", "C5"]} labels="name" label="Fa y La están en F y también en Dm. Re solo está en Dm y Do solo en F" />
+
+Escucha el paseo con el jefe y con el suplente. El viaje se reconoce igual:
+
+<Listen client:visible code='note("<[c3,e3,g3] [c3,f3,a3] [b2,d3,g3] [c3,e3,g3]>").s("piano")' label="Con los tres jefes: C, F, G, C" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [d3,f3,a3] [b2,d3,g3] [c3,e3,g3]>").s("piano")' label="El ii en lugar del IV: C, Dm, G, C" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [c3,f3,a3] [b2,d3,f3] [c3,e3,g3]>").s("piano")' label="El vii° en lugar del V: C, F, B°, C" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [c3,f3,a3] [b2,d3,g3] [c3,e3,a3]>").s("piano")' label="El vi en lugar del I al final: C, F, G, Am" />
+
+El suplente nunca es idéntico al jefe. El vi es un reposo a medias: llegas a casa, pero por la puerta de atrás. El vii° también lleva la sensible (Si), así que empuja hacia casa igual que el V.
+
+Para recordarlo:
+
+- **1 y 6: tónica.**
+- **4 y 2: subdominante.**
+- **5 y 7: dominante.**
+
+## Cómo se hace
+
+La pregunta es de este estilo: "En Sol mayor, ¿qué papel cumple Mi menor (Em), el grado vi?".
+
+1. **Mira el número del grado.** Casi siempre te lo dan. Si no, escribe la escala de la tonalidad y busca qué número tiene la fundamental del acorde (la nota que le da el nombre).
+2. **Busca el número en la lista:** 1 o 6 es tónica; 4 o 2 es subdominante; 5 o 7 es dominante.
+
+La tonalidad no cambia nada. El vi es tónica en Do mayor, en Sol mayor y en todas las demás.
+
+## Tres ejemplos resueltos
+
+**En Sol mayor, Mi menor (Em), el grado vi.** El 6 es el suplente del 1. Respuesta: **tónica**. Compruébalo con las notas: Em es Mi, Sol, Si, y el I, Sol mayor, es Sol, Si, Re. Comparten Sol y Si.
+
+**En Fa mayor, Sol menor (Gm), el grado ii.** El 2 es el suplente del 4. Respuesta: **subdominante**. Gm es Sol, Si♭, Re, y el IV, Si♭ mayor, es Si♭, Re, Fa. Comparten Si♭ y Re.
+
+**En Fa♯ mayor, Mi♯ disminuido (E♯°), el grado vii°.** El nombre asusta, pero el número manda: el 7 es el suplente del 5. Respuesta: **dominante**. Mi♯ es la sensible de Fa♯ mayor, la nota pegada a Fa♯ por debajo.
+
+<Listen client:visible code='note("<[d3,g3,b3] [e3,g3,c4] [d3,f#3,a3] [d3,g3,b3]>").s("piano")' label="El paseo en Sol mayor con los jefes: G, C, D, G" />
+
+<Listen client:visible code='note("<[d3,g3,b3] [e3,a3,c4] [d3,f#3,a3] [e3,g3,b3]>").s("piano")' label="El paseo en Sol mayor con suplentes: G, Am, D, Em" />
+
+## Para ir más lejos
 
 <details>
   <summary>¿Y el iii?</summary>
 
-El iii (Mi–Sol–Si en Do) comparte Mi y Sol con el I y Sol y Si con el V. Por eso a veces se cuenta como tónica y a veces como dominante. Es un acorde ambiguo: en la prueba no te preguntaremos por su función.
+El iii (en Do mayor, Mi menor: Mi, Sol, Si) comparte Mi y Sol con el I, y Sol y Si con el V. Por eso unas veces hace de tónica y otras de dominante. Como no tiene un papel fijo, la prueba no te pregunta por él.
 </details>
 
-## El tritono del V
+<details>
+  <summary>El V con una nota más empuja todavía más</summary>
 
-¿Por qué el V empuja tanto hacia el I? Agrégale su séptima: **G7** = Sol, Si, Re, Fa. Entre Si y Fa hay un **tritono** (*tritone*, 6 semitonos), el intervalo más inestable de la escala. Se resuelve por semitonos: Si sube a Do y Fa baja a Mi, justo dos notas de Do mayor.
+Si al acorde de Sol mayor (Sol, Si, Re) le añades Fa, se llama G7, "Sol séptima". Ahora tiene dos notas que quieren moverse: Si sube a Do y Fa baja a Mi. Entre Si y Fa hay 6 semitonos, una distancia inquieta que los músicos llaman **tritono**.
 
-<Keyboard low="G3" high="G4" highlight={["G3", "B3", "D4", "F4"]} labels="name" label="G7: Sol, Si, Re y Fa. Si–Fa es el tritono" />
+<Listen client:visible code='note("<[b3,f4] [c4,e4]>").s("piano")' label="Si y Fa juntas, y después Do y Mi: la inquietud se calma" />
 
-<Listen client:visible code='note("<[b3,f4] [c4,e4]>").s("piano")' label="Escuchar el tritono Si–Fa resolviendo a Do–Mi" />
+<Listen client:visible code='note("<[b2,d3,g3] [b2,d3,f3,g3] [c3,e3,g3]>").s("piano")' label="G, luego G7 y por fin C" />
+</details>
 
-<Listen client:visible code='chord("<G G7 C C>").voicing().s("piano")' label="Escuchar G, G7 y la resolución a C" />
-
-El vii° (Si–Re–Fa) tiene el mismo tritono, y por eso también es dominante. Los acordes de séptima los verás a fondo en M07.
+<Callout tone="info" title="En resumen">
+  Cada acorde de la familia tiene un papel en la frase. Tónica es estar en casa (I y su suplente, el vi). Subdominante es salir (IV y su suplente, el ii). Dominante es querer volver (V y su suplente, el vii°). El V quiere volver porque lleva la sensible, la nota pegada a la nota casa.
+</Callout>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Decir la función (tónica, subdominante o dominante) de los grados I, ii, IV, V, vi y vii° en cualquier tonalidad mayor, y repasar el campo armónico y el deletreo de tríadas.
+  Decir el papel (tónica, subdominante o dominante) de los grados I, ii, IV, V, vi y vii° en cualquier tonalidad mayor; decir qué acorde hay en un grado y qué grado es un acorde; y escribir las notas de una tríada mayor, menor o disminuida.
 </Callout>
