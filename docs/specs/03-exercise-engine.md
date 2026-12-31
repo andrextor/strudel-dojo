@@ -104,6 +104,26 @@ Los generadores de los módulos posteriores se añaden en su fase de contenido. 
 
 La pregunta trae `audio`: código Strudel (p. ej. `note("c4 e4").s("piano")`) que reproduce el motor de `04-strudel-engine.md`. La tónica y el registro se sortean para que no se adivine por altura absoluta. Botones: "Repetir", "Más lento" (`.slow(2)`) y "Solo la primera nota". Se puede repetir sin penalización.
 
+### Juego "Atrapa la nota"
+
+Es la vista inicial de `/oido`; los ejercicios de siempre están en "Práctica libre". Las reglas son puras y tienen tests: `features/ear/game.ts` (puntaje, niveles) y `features/ear/songs.ts` (canciones, partitura en el tiempo, juez). `scene.ts` dibuja la escena en un canvas y `GameStage.tsx` es lo común a los dos modos. Entrada: pantalla, teclado del computador (con una octava; cada tecla muestra su letra) y MIDI si está activo en el perfil. El récord se guarda en `earBest`, uno por combinación de opciones o por canción.
+
+**Oído infinito**
+
+- Suena Do de referencia, luego suena una nota y cae. Hay que tocar su tecla antes de que llegue al piano. Hay una sola nota a la vez, para que el oído no mezcle dos.
+- **De oído** la nota cae como "?" y no muestra su columna hasta resolverse. **Con guía** cae sobre su tecla; como se lee en pantalla, no cuenta para `note-ear` ni para `practiceDays`.
+- 1, 2 o 3 octavas. Con una, cualquier Do vale como Do; con más, la octava cuenta.
+- Empieza con Do, Mi y Sol (con ♯, con las siete naturales y un sostenido). Cada 8 aciertos sube el nivel: entra una nota, cae más rápido, se recupera una vida y vuelve a sonar Do.
+- 5 vidas. Una tecla equivocada o una nota que llega al piano cuesta una; suenan la tocada y la correcta. Acertar da de 50 a 100 puntos según lo que faltaba por caer, por un multiplicador de racha (×2 a las 5, hasta ×4).
+
+**Canciones**
+
+- Melodías de dominio público dentro de C4–C5, con batería y 4 tiempos de entrada. El reloj es el del `AudioContext`.
+- **Con guía** las notas caen seguidas sobre sus teclas. **De oído** cada frase suena primero y luego cae oculta, para repetirla de memoria.
+- Se acierta a ±280 ms; a ±100 ms es "Perfecto". Tocar lejos de una nota solo suena, sin castigo. No hay vidas: 50, 80 y 95 % de aciertos dan 1, 2 y 3 estrellas.
+- No cuentan para `skillStats` ni `practiceDays`: un error puede ser de ritmo y no de oído.
+- Al volver de una pausa el reloj retrocede 1.5 s.
+
 ## Repaso espaciado
 
 Cada respuesta en prueba o práctica actualiza `skillStats[skill]` (cuenta de aciertos y errores, última vez vista, caja Leitner 1–5). La sesión de "Repaso" toma 10 preguntas de las habilidades **ya desbloqueadas**, ponderando caja baja y tiempo desde la última vista. Las fórmulas viven en `features/review/schedule.ts` con tests.

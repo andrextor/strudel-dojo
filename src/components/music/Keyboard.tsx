@@ -1,6 +1,11 @@
 import { Check, X } from 'lucide-preact'
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { degreeLabel, keyboardRange, spellingsFor } from '../../features/theory/instruments.ts'
+import {
+  degreeLabel,
+  type KeyInfo,
+  keyboardRange,
+  spellingsFor,
+} from '../../features/theory/instruments.ts'
 import { formatNote, spokenNote } from '../../features/theory/notes.ts'
 import {
   type InstrumentProps,
@@ -17,6 +22,7 @@ interface Props extends InstrumentProps {
   high?: number
   labels?: 'name' | 'degree' | 'none'
   tonic?: string
+  shortcuts?: ReadonlyMap<string, string> | undefined // computer key that plays each place
 }
 
 const W = 28 // white key width (SVG units)
@@ -38,6 +44,23 @@ function useDefaultRange(): [number, number] {
   return isWide ? [36, 84] : [48, 71]
 }
 
+function layoutKeys(keys: readonly KeyInfo[]) {
+  let whiteIndex = 0
+  const placed = keys.map((key) => {
+    if (key.isBlack) return { key, x: whiteIndex * W - BW / 2 }
+    return { key, x: whiteIndex++ * W }
+  })
+  return { placed, width: whiteIndex * W }
+}
+
+// In percent, so what is drawn above the keyboard can line up with a key.
+export function keyColumn(low: number, high: number, midi: number) {
+  const { placed, width } = layoutKeys(keyboardRange(low, high))
+  const found = placed.find((p) => p.key.midi === midi)
+  if (!found) return { left: 0, width: 100 }
+  return { left: (found.x / width) * 100, width: ((found.key.isBlack ? BW : W) / width) * 100 }
+}
+
 export default function Keyboard(props: Props) {
   const { mode, notation, states, labels = 'none', tonic = 'C', label } = props
   const [defaultLow, defaultHigh] = useDefaultRange()
@@ -47,12 +70,7 @@ export default function Keyboard(props: Props) {
   const [focus, setFocus] = useState<number | null>(null)
   const interactive = mode !== 'display'
 
-  let whiteIndex = 0
-  const placed = keys.map((key) => {
-    if (key.isBlack) return { key, x: whiteIndex * W - BW / 2 }
-    return { key, x: whiteIndex++ * W }
-  })
-  const width = whiteIndex * W
+  const { placed, width } = layoutKeys(keys)
   const focused = focus ?? placed.find((p) => !p.key.isBlack)?.key.midi ?? null
 
   const focusKey = (midi: number) => {
@@ -102,6 +120,7 @@ export default function Keyboard(props: Props) {
         : labels === 'degree'
           ? degreeLabel(key.midi, tonic)
           : '')
+    const shortcut = props.shortcuts?.get(at)
     const textFill = state ? 'fill-dojo-ink' : key.isBlack ? 'fill-key-white' : 'fill-belt-on'
     const Icon = state === 'correct' ? Check : state === 'wrong' ? X : null
     const xPercent = ((x + w / 2) / width) * 100
@@ -139,6 +158,16 @@ export default function Keyboard(props: Props) {
             class="text-dojo-ink"
             aria-hidden="true"
           />
+        )}
+        {shortcut && !Icon && (
+          <text
+            x={x + w / 2}
+            y={h - 22}
+            text-anchor="middle"
+            class={`${textFill} pointer-events-none font-mono text-[9px] font-bold opacity-70`}
+          >
+            {shortcut}
+          </text>
         )}
         {text && (
           <text

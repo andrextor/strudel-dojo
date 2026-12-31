@@ -92,4 +92,5 @@ export interface ProgressState {
   prefs: Prefs
   backedUpAt: string | null // last backup download, for the 14-day reminder
   guitar?: GuitarState // fretboard gym (spec 08); absent until first used
+  earBest?: Record<string, number> // ear game: best score per board, e.g. "1:naturals:ear"
 }

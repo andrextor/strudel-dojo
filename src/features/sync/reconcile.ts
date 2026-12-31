@@ -76,6 +76,7 @@ const shared = (p: ProgressState) =>
       scrolls: byId(p.scrolls),
       deletedScrolls: p.deletedScrolls ?? {},
       guitarBest: p.guitar?.best ?? {},
+      earBest: p.earBest ?? {},
     }),
   )
 

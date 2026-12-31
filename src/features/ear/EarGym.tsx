@@ -1,10 +1,12 @@
-import { Ear, Flame, Lock } from 'lucide-preact'
+import { Dumbbell, Ear, Flame, Gamepad2, Lock } from 'lucide-preact'
 import { useMemo, useRef, useState } from 'preact/hooks'
+import Tabs from '../../components/ui/Tabs.tsx'
 import { freshRng, randomId } from '../../lib/random.ts'
 import type { MixEntry, Module } from '../curriculum/schema.ts'
 import QuestionCard from '../exercises/QuestionCard.tsx'
 import { pickQuestion } from '../exercises/registry.ts'
 import NeedProfile from '../profiles/NeedProfile.tsx'
+import { beltFor } from '../progress/points.ts'
 import {
   isModulePassed,
   isModuleUnlocked,
@@ -14,6 +16,7 @@ import {
 import { localDate } from '../progress/streak.ts'
 import type { Prefs, ProgressState } from '../progress/types.ts'
 import { useProgress } from '../progress/use-progress.ts'
+import EarGame from './EarGame.tsx'
 
 type Direction = 'up' | 'down' | 'harmonic'
 type Kind = 'notes' | 'intervals' | 'chords' | 'modes' | 'dictation'
@@ -168,8 +171,15 @@ const DIRECTIONS: { id: Direction; label: string }[] = [
   { id: 'harmonic', label: 'Armónicos' },
 ]
 
+const VIEWS = [
+  { id: 'game', label: 'Juego', icon: <Gamepad2 size={18} aria-hidden="true" /> },
+  { id: 'practice', label: 'Práctica libre', icon: <Dumbbell size={18} aria-hidden="true" /> },
+] as const
+type View = (typeof VIEWS)[number]['id']
+
 export default function EarGym({ curriculum }: { curriculum: Module[] }) {
   const { active, progress, updateProgress } = useProgress()
+  const [view, setView] = useState<View>('game')
   const [exerciseId, setExerciseId] = useState('basic')
   const [direction, setDirection] = useState<Direction>('up')
   const [session, setSession] = useState(() => randomId(freshRng()))
@@ -210,96 +220,113 @@ export default function EarGym({ curriculum }: { curriculum: Module[] }) {
           Oído
         </h1>
         <p class="text-dojo-muted">
-          Escucha, repite las veces que quieras y responde. No hay nota: solo racha.
+          Entrena el oído jugando, o practica con calma notas, intervalos y acordes.
         </p>
       </header>
 
-      <div class="grid gap-4 md:grid-cols-2">
-        {KINDS.map((kind) => {
-          const all = EXERCISES.filter((e) => e.kind === kind.id)
-          const open = all.filter((e) => e.open(progress, curriculum))
-          // Unlocked ones plus the first locked one, to try ("probar lo siguiente").
-          const next = all.find((e) => !open.includes(e))
-          const offered = open.length === 0 ? [] : all.filter((e) => open.includes(e) || e === next)
-          return (
-            <fieldset key={kind.id} class="space-y-2">
-              <legend class="font-semibold">{kind.label}</legend>
-              {offered.length === 0 && (
-                <p class="flex items-center gap-2 text-sm text-dojo-muted">
-                  <Lock size={14} aria-hidden="true" />
-                  Llega con el cinturón {kind.belt}.
-                </p>
-              )}
-              {offered.map((e) => (
-                <label
-                  key={e.id}
-                  class={`flex min-h-11 cursor-pointer items-center gap-3 rounded-control border-2 px-4 py-2 ${exerciseId === e.id ? 'border-dojo-neon' : 'border-dojo-hairline'}`}
-                >
-                  <input
-                    type="radio"
-                    name="ear-exercise"
-                    class="sr-only"
-                    checked={exerciseId === e.id}
-                    onChange={() => choose(e.id)}
-                  />
-                  <span class="flex-1">{e.label}</span>
-                  {!open.includes(e) && (
-                    <span class="text-sm text-dojo-gold">Probar lo siguiente</span>
-                  )}
-                </label>
-              ))}
-            </fieldset>
-          )
-        })}
-      </div>
+      <Tabs tabs={VIEWS} value={view} onChange={setView} label="Modo de oído">
+        {view === 'game' ? (
+          <EarGame
+            prefs={progress.prefs}
+            best={progress.earBest ?? {}}
+            belt={beltFor(progress, curriculum).belt ?? 'white'}
+            updateProgress={updateProgress}
+          />
+        ) : (
+          <div class="space-y-6">
+            <div class="grid gap-4 md:grid-cols-2">
+              {KINDS.map((kind) => {
+                const all = EXERCISES.filter((e) => e.kind === kind.id)
+                const open = all.filter((e) => e.open(progress, curriculum))
+                // Unlocked ones plus the first locked one, to try ("probar lo siguiente").
+                const next = all.find((e) => !open.includes(e))
+                const offered =
+                  open.length === 0 ? [] : all.filter((e) => open.includes(e) || e === next)
+                return (
+                  <fieldset key={kind.id} class="space-y-2">
+                    <legend class="font-semibold">{kind.label}</legend>
+                    {offered.length === 0 && (
+                      <p class="flex items-center gap-2 text-sm text-dojo-muted">
+                        <Lock size={14} aria-hidden="true" />
+                        Llega con el cinturón {kind.belt}.
+                      </p>
+                    )}
+                    {offered.map((e) => (
+                      <label
+                        key={e.id}
+                        class={`flex min-h-11 cursor-pointer items-center gap-3 rounded-control border-2 px-4 py-2 ${exerciseId === e.id ? 'border-dojo-neon' : 'border-dojo-hairline'}`}
+                      >
+                        <input
+                          type="radio"
+                          name="ear-exercise"
+                          class="sr-only"
+                          checked={exerciseId === e.id}
+                          onChange={() => choose(e.id)}
+                        />
+                        <span class="flex-1">{e.label}</span>
+                        {!open.includes(e) && (
+                          <span class="text-sm text-dojo-gold">Probar lo siguiente</span>
+                        )}
+                      </label>
+                    ))}
+                  </fieldset>
+                )
+              })}
+            </div>
 
-      {chosen?.kind === 'intervals' && (
-        <fieldset class="space-y-2">
-          <legend class="font-semibold">Dirección</legend>
-          <div class="flex flex-wrap gap-2">
-            {DIRECTIONS.map((d) => (
-              <label
-                key={d.id}
-                class={`flex min-h-11 cursor-pointer items-center rounded-full border-2 px-4 ${direction === d.id ? 'border-dojo-neon text-dojo-neon' : 'border-dojo-hairline'}`}
-              >
-                <input
-                  type="radio"
-                  name="ear-direction"
-                  class="sr-only"
-                  checked={direction === d.id}
-                  onChange={() => {
-                    setDirection(d.id)
-                    restart()
-                  }}
-                />
-                {d.label}
-              </label>
-            ))}
+            {chosen?.kind === 'intervals' && (
+              <fieldset class="space-y-2">
+                <legend class="font-semibold">Dirección</legend>
+                <div class="flex flex-wrap gap-2">
+                  {DIRECTIONS.map((d) => (
+                    <label
+                      key={d.id}
+                      class={`flex min-h-11 cursor-pointer items-center rounded-full border-2 px-4 ${direction === d.id ? 'border-dojo-neon text-dojo-neon' : 'border-dojo-hairline'}`}
+                    >
+                      <input
+                        type="radio"
+                        name="ear-direction"
+                        class="sr-only"
+                        checked={direction === d.id}
+                        onChange={() => {
+                          setDirection(d.id)
+                          restart()
+                        }}
+                      />
+                      {d.label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
+            <p class="flex items-center gap-2 font-semibold text-dojo-gold" aria-live="polite">
+              <Flame size={18} aria-hidden="true" />
+              Racha: {streak.now} · mejor de la sesión: {streak.best} · respondidas:{' '}
+              {streak.answered}
+            </p>
+
+            <QuestionCard
+              key={question.id}
+              question={question}
+              mode="practice"
+              prefs={progress.prefs}
+              onPrefs={patchPrefs}
+              onAnswer={(_, g) => {
+                const now = new Date()
+                setStreak((st) => {
+                  const run = g.correct ? st.now + 1 : 0
+                  return { now: run, best: Math.max(st.best, run), answered: st.answered + 1 }
+                })
+                updateProgress((p) =>
+                  recordPractice(p, localDate(now), question.skill, g.correct, now),
+                )
+              }}
+              onNext={() => setN((x) => x + 1)}
+            />
           </div>
-        </fieldset>
-      )}
-
-      <p class="flex items-center gap-2 font-semibold text-dojo-gold" aria-live="polite">
-        <Flame size={18} aria-hidden="true" />
-        Racha: {streak.now} · mejor de la sesión: {streak.best} · respondidas: {streak.answered}
-      </p>
-
-      <QuestionCard
-        key={question.id}
-        question={question}
-        mode="practice"
-        prefs={progress.prefs}
-        onPrefs={patchPrefs}
-        onAnswer={(_, g) => {
-          const now = new Date()
-          setStreak((st) => {
-            const run = g.correct ? st.now + 1 : 0
-            return { now: run, best: Math.max(st.best, run), answered: st.answered + 1 }
-          })
-          updateProgress((p) => recordPractice(p, localDate(now), question.skill, g.correct, now))
-        }}
-        onNext={() => setN((x) => x + 1)}
-      />
+        )}
+      </Tabs>
     </div>
   )
 }
