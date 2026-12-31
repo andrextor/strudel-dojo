@@ -1,7 +1,7 @@
 import { Interval } from 'tonal'
 import { needsRareSpelling } from '../../theory/instruments.ts'
 import { formatInterval, intervalSteps, transposeNote } from '../../theory/intervals.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { INTERVAL_CATALOG, notePool } from './_shared.ts'
 
@@ -41,7 +41,7 @@ export const intervalBuild: Generator<Params> = {
       key: `interval-build:${root}+${interval}`,
       generator: 'interval-build',
       skill: 'interval-quality',
-      prompt: `¿Qué nota está una ${formatInterval(interval, 'long')} por encima de ${formatNote(root, 'american')}?`,
+      prompt: `¿Qué nota está una ${formatInterval(interval, 'long')} por encima de ${noteTag(root)}?`,
       input: {
         kind: 'note',
         via: ['text', 'keyboard', 'fretboard'],
@@ -50,7 +50,7 @@ export const intervalBuild: Generator<Params> = {
         ),
       },
       answer: { kind: 'pitch-classes', notes: [resultPc], spelling: 'strict' },
-      explanation: `Una ${formatInterval(interval, 'long')} sobre ${formatNote(root, 'american')} es ${formatNote(resultPc, 'american')}. ${intervalSteps(root, interval)}`,
+      explanation: `Una ${formatInterval(interval, 'long')} sobre ${noteTag(root)} es ${noteTag(resultPc)}. ${intervalSteps(root, interval)}`,
     }
   },
 }

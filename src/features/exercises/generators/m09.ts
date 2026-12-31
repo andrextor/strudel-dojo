@@ -87,7 +87,7 @@ export const chordScale: Generator<ChordScaleParams> = {
     }
 
     const special = rng.pick([...SPECIALS])
-    const american = (n: string) => formatNote(n, 'american')
+    const american = (n: string) => formatNote(n, 'american') // chord symbols stay in letters
     let root = tonic
     let prompt: string
     let why: string

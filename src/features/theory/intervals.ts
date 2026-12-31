@@ -1,6 +1,6 @@
 import { Interval, Note } from 'tonal'
 import { INTERVAL_NUMBER_ES, QUALITY_LONG_ES, QUALITY_SHORT_ES } from './es.ts'
-import { formatNote } from './notes.ts'
+import { noteTag } from './notes.ts'
 
 // Reverse maps for parsing Spanish input.
 const NUMBER_ES_TO_NUM = new Map(
@@ -80,7 +80,7 @@ export function formatInterval(name: string, length: 'short' | 'long'): string {
 }
 
 // The two-step reasoning behind an ascending interval from `root`, for explanations:
-// count letters for the number, then semitones for the quality.
+// count note names for the number, then semitones for the quality.
 export function intervalSteps(root: string, name: string): string {
   const interval = Interval.get(name)
   const top = Note.get(Note.transpose(root, name))
@@ -89,12 +89,12 @@ export function intervalSteps(root: string, name: string): string {
   if (interval.empty || top.empty || start < 0 || noun === undefined) return ''
   const naturals = Note.names()
   const letters = Array.from({ length: interval.num }, (_, i) => naturals[(start + i) % 7])
-  const steps = `Letras: ${letters.join(', ')} = ${interval.num} → ${noun}. Semitonos: ${interval.semitones} → ${formatInterval(name, 'long')}.`
+  const steps = `Notas: ${letters.map((letter) => noteTag(letter ?? '')).join(', ')} = ${interval.num} → ${noun}. Semitonos: ${interval.semitones} → ${formatInterval(name, 'long')}.`
   const hints = [Note.get(root).pc, top.pc]
     .filter((pc) => Note.get(Note.simplify(pc)).letter !== Note.get(pc).letter)
     .map((pc) => {
-      const written = formatNote(pc, 'american')
-      return ` ${written} suena igual que ${formatNote(Note.simplify(pc), 'american')}, pero se escribe con ${Note.get(pc).letter}: para el número cuenta como ${Note.get(pc).letter}.`
+      const natural = noteTag(Note.get(pc).letter)
+      return ` ${noteTag(pc)} suena igual que ${noteTag(Note.simplify(pc))}, pero se escribe como ${natural}: al contar notas vale como ${natural}.`
     })
   return steps + hints.join('')
 }

@@ -1,5 +1,5 @@
 import { diatonicTriads } from '../../theory/chords.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { formatNote, noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { chordLabel, MAJOR_TONICS, MINOR_TONICS } from './_shared.ts'
 
@@ -44,7 +44,7 @@ function diatonic(mode: 'major' | 'minor'): Generator<Params> {
           : `En ${keyName}, ¿qué grado es el acorde de ${label(target)}?`,
         input: { kind: 'choice', options },
         answer: { kind: 'choice', index: options.indexOf(correct) },
-        explanation: `En ${keyName}, el grado ${target.roman} es ${label(target)}: ${target.notes.map((n) => formatNote(n, 'american')).join(' ')}.`,
+        explanation: `En ${keyName}, el grado ${target.roman} es ${label(target)}: ${target.notes.map((n) => noteTag(n)).join(' ')}.`,
       }
     },
   }

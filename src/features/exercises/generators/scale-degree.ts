@@ -1,6 +1,6 @@
 import { DEGREE_NAME_ES, SCALE_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { formatNote, noteTag } from '../../theory/notes.ts'
 import { spellScale } from '../../theory/scales.ts'
 import { normalizeText } from '../grade.ts'
 import type { Generator } from '../types.ts'
@@ -64,7 +64,7 @@ export const scaleDegree: Generator<Params> = {
         ),
       },
       answer: { kind: 'pitch-classes', notes: [note], spelling: 'strict' },
-      explanation: `El grado ${degree} de ${formatNote(tonic, 'latin')} ${typeEs} es ${formatNote(note, 'american')}.`,
+      explanation: `El grado ${degree} de ${formatNote(tonic, 'latin')} ${typeEs} es ${noteTag(note)}.`,
     }
   },
 }

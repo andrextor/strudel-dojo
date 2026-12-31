@@ -5,7 +5,7 @@ import type { Rng } from '../../../lib/random.ts'
 import { diatonicTriads, type TriadQuality } from '../../theory/chords.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
 import { formatInterval } from '../../theory/intervals.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { formatNote, noteTag } from '../../theory/notes.ts'
 import { spellScale } from '../../theory/scales.ts'
 import { capoShape, transposeSequence, transposeToKey } from '../../theory/transpose.ts'
 import type { Generator, Question } from '../types.ts'
@@ -34,7 +34,7 @@ function stringList(raw: unknown, fallback: readonly string[], valid: (x: string
 
 const cap = (s: string) => `${s.charAt(0).toUpperCase()}${s.slice(1)}`
 const latin = (notes: readonly string[]) => notes.map((n) => formatNote(n, 'latin')).join(' ')
-const american = (notes: readonly string[]) => notes.map((n) => formatNote(n, 'american')).join(' ')
+const american = (notes: readonly string[]) => notes.map((n) => noteTag(n)).join(' ')
 const melodyAudio = (notes: readonly string[]) =>
   `note("${notes.map((n) => strudelNote(`${n}4`)).join(' ')}").s("piano")`
 

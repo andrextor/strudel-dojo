@@ -1,7 +1,7 @@
 // M08 · Armonía avanzada: secondary dominants, modal interchange, tritone subs, passing dim7.
 import { Chord, Note } from 'tonal'
 import { diatonicTriads } from '../../theory/chords.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { formatNote, noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import {
   choiceQuestion,
@@ -37,7 +37,7 @@ const latin = (pc: string) => formatNote(pc, 'latin')
 const notesOf = (symbol: string) => Chord.get(symbol).notes
 const spelled = (symbol: string) =>
   notesOf(symbol)
-    .map((n) => formatNote(n, 'american'))
+    .map((n) => noteTag(n))
     .join(' ')
 
 // V/ii … V/vi: degrees 2–6 of the major key (index into its triads).

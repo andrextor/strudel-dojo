@@ -30,6 +30,7 @@ import SenseiHint from '../sensei/SenseiHint.tsx'
 import { playOnce } from '../strudel/engine.ts'
 import { fretToNote, STANDARD_TUNING, spellingsFor } from '../theory/instruments.ts'
 import { parseNoteList, sameSound, sameSpelling } from '../theory/notes.ts'
+import { localizeQuestion } from './format.ts'
 import { grade } from './grade.ts'
 import type { Answer, Grade, InputVia, Question, Response } from './types.ts'
 
@@ -124,7 +125,7 @@ function AudioControls({ code }: { code: string }) {
 }
 
 export default function QuestionCard({
-  question,
+  question: rawQuestion,
   mode,
   prefs,
   onPrefs,
@@ -132,8 +133,9 @@ export default function QuestionCard({
   onNext,
   hintUsed = false,
 }: Props) {
-  const { input, answer } = question
   const { notation } = prefs
+  const question = localizeQuestion(rawQuestion, notation)
+  const { input, answer } = question
   const isNotes = input.kind === 'note' || input.kind === 'note-set'
   const vias = isNotes
     ? input.via.filter((v) => v !== 'midi' || (prefs.midi && midiSupport().supported))

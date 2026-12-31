@@ -1,6 +1,6 @@
 // M04 · Función armónica y progresiones: function, cadences, progressions, harmonizing a note.
 import { type DiatonicTriad, diatonicTriads } from '../../theory/chords.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { formatNote, noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { choiceQuestion, chordAudio, chordLabel, keyName, MAJOR_TONICS } from './_shared.ts'
 import { erase, type Registered } from './erase.ts'
@@ -235,7 +235,7 @@ export const harmonizeNote: Generator<KeyParams> = {
         generator: 'harmonize-note',
         skill: 'harmonization',
         prompt: `En ${keyName(tonic)}, la melodía se queda en ${formatNote(scaleNote, 'latin')} todo el compás. ¿Cuál de los acordes principales (I, IV, V) la contiene?`,
-        explanation: `${formatNote(scaleNote, 'latin')} está en ${show(fit)}, formado por ${fit.notes.map((n) => formatNote(n, 'american')).join(' ')}, y no en los otros dos.`,
+        explanation: `${formatNote(scaleNote, 'latin')} está en ${show(fit)}, formado por ${fit.notes.map((n) => noteTag(n)).join(' ')}, y no en los otros dos.`,
       },
       show(fit),
       primary.filter((t) => t !== fit).map(show),

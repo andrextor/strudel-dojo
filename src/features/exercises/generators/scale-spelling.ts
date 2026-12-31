@@ -1,6 +1,6 @@
 import { SCALE_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { formatNote, noteTag } from '../../theory/notes.ts'
 import { spellScale } from '../../theory/scales.ts'
 import type { Generator } from '../types.ts'
 import { MAJOR_TONICS, MINOR_TONICS } from './_shared.ts'
@@ -66,7 +66,7 @@ export function scaleSpellingFor(
           spellAll,
         },
         answer: { kind: 'pitch-classes', notes, spelling: 'strict' },
-        explanation: `${formatNote(tonic, 'latin')} ${typeEs}: ${notes.map((n) => formatNote(n, 'american')).join(' ')}.`,
+        explanation: `${formatNote(tonic, 'latin')} ${typeEs}: ${notes.map((n) => noteTag(n)).join(' ')}.`,
       }
     },
   }

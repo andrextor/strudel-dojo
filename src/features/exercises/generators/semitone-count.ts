@@ -1,5 +1,5 @@
 import { Interval, Note } from 'tonal'
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { notePool, randomPitch } from './_shared.ts'
 
@@ -25,10 +25,10 @@ export const semitoneCount: Generator<Params> = {
       key: `semitone-count:${a}>${b}`,
       generator: 'semitone-count',
       skill: 'semitones',
-      prompt: `¿Cuántos semitonos hay de ${formatNote(a, 'american')} a ${formatNote(b, 'american')}?`,
+      prompt: `¿Cuántos semitonos hay de ${noteTag(a)} a ${noteTag(b)}?`,
       input: { kind: 'text', placeholder: 'un número' },
       answer: { kind: 'text', accepted: [String(semis)] },
-      explanation: `De ${formatNote(a, 'american')} a ${formatNote(b, 'american')} hay ${semis} semitono${semis === 1 ? '' : 's'}.`,
+      explanation: `De ${noteTag(a)} a ${noteTag(b)} hay ${semis} semitono${semis === 1 ? '' : 's'}.`,
     }
   },
 }

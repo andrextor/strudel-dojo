@@ -4,7 +4,7 @@ import { Chord, Key, Note } from 'tonal'
 import { diatonicChords } from '../../theory/chords.ts'
 import { CHORD_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { formatNote, noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { choiceQuestion, chordAudio, keyName, MAJOR_TONICS, prettySymbol } from './_shared.ts'
 import { erase, type Registered } from './erase.ts'
@@ -24,7 +24,7 @@ const BUILD: Record<SeventhType, string> = {
 }
 
 const notesOf = (symbol: string) => Chord.get(symbol).notes
-const american = (notes: readonly string[]) => notes.map((n) => formatNote(n, 'american')).join(' ')
+const american = (notes: readonly string[]) => notes.map((n) => noteTag(n)).join(' ')
 
 // "Re menor séptima (Dm7)": the chord as the app names it.
 function seventhLabel(symbol: string): string {
@@ -245,7 +245,7 @@ export const guideTones: Generator<ChordParams> = {
         spellAll: needsRareSpelling(params.symbols.flatMap(notesOf)),
       },
       answer: { kind: 'pitch-classes', notes, spelling: 'strict' },
-      explanation: `${seventhLabel(symbol)} = ${american(all)}. La 3.ª es ${formatNote(notes[0] ?? '', 'american')} y la 7.ª es ${formatNote(notes[1] ?? '', 'american')}: definen la calidad del acorde.`,
+      explanation: `${seventhLabel(symbol)} = ${american(all)}. La 3.ª es ${noteTag(notes[0] ?? '')} y la 7.ª es ${noteTag(notes[1] ?? '')}: definen la calidad del acorde.`,
     }
   },
 }

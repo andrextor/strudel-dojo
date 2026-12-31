@@ -1,4 +1,4 @@
-import { formatNote } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator, InputVia } from '../types.ts'
 import { type Accidentals, isAccidentals, notePool, randomPitch } from './_shared.ts'
 
@@ -32,7 +32,7 @@ export const noteName: Generator<Params> = {
       input: { kind: 'note', via: params.via },
       marked: [pitch],
       answer: { kind: 'pitch-classes', notes: [pc], spelling: 'enharmonic' },
-      explanation: `La nota marcada es ${formatNote(pc, 'latin')} (${formatNote(pc, 'american')}).`,
+      explanation: `La nota marcada es ${noteTag(pc)}.`,
     }
   },
 }

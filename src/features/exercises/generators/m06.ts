@@ -4,7 +4,7 @@ import type { Rng } from '../../../lib/random.ts'
 import type { TriadQuality } from '../../theory/chords.ts'
 import { SCALE_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { formatNote, noteTag } from '../../theory/notes.ts'
 import { characteristicNote, spellScale } from '../../theory/scales.ts'
 import type { Generator } from '../types.ts'
 import {
@@ -35,7 +35,7 @@ const modeEs = (m: string) => SCALE_TYPE_ES[m] ?? m
 const LOWERED = [4, 7, 3, 6, 2, 5] as const
 
 const ordinal = (d: number) => `${d}.ª`
-const pc = (n: string) => formatNote(n, 'american')
+const pc = (n: string) => noteTag(n)
 const latin = (n: string) => formatNote(n, 'latin')
 const spelled = (notes: readonly string[]) => notes.map(pc).join(' ')
 

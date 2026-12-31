@@ -1,7 +1,7 @@
 import { spellTriad, type TriadQuality } from '../../theory/chords.ts'
 import { CHORD_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
-import { formatNote } from '../../theory/notes.ts'
+import { formatNote, noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { chordLabel, MAJOR_TONICS, parseQualities } from './_shared.ts'
 
@@ -43,7 +43,7 @@ export const chordSpelling: Generator<Params> = {
       prompt: `Escribe las notas del acorde de ${chordLabel(root, quality)}.`,
       input: { kind: 'note-set', via: ['text', 'keyboard'], ordered: false, count: 3, spellAll },
       answer: { kind: 'pitch-classes', notes, spelling: 'strict' },
-      explanation: `${formatNote(root, 'latin')} ${CHORD_TYPE_ES[quality]}: ${notes.map((n) => formatNote(n, 'american')).join(' ')}. Fundamental, ${BUILD[quality]}.`,
+      explanation: `${formatNote(root, 'latin')} ${CHORD_TYPE_ES[quality]}: ${notes.map((n) => noteTag(n)).join(' ')}. Fundamental, ${BUILD[quality]}.`,
     }
   },
 }
