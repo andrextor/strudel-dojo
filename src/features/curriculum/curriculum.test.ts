@@ -333,14 +333,6 @@ test('theory questions show no code', () => {
 // Spec 11 (lesson pedagogy). Lessons still waiting for their rewrite are listed here; P19
 // removes each one as it is rewritten, and the list ends empty.
 const NOT_YET_CLEAR = new Set<string>([
-  'm03-t01.mdx',
-  'm03-t02.mdx',
-  'm03-t03.mdx',
-  'm03-t04.mdx',
-  'm04-t01.mdx',
-  'm04-t02.mdx',
-  'm04-t03.mdx',
-  'm04-t04.mdx',
   'm05-t01.mdx',
   'm05-t02.mdx',
   'm05-t03.mdx',

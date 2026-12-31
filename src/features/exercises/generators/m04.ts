@@ -1,6 +1,6 @@
 // M04 · Función armónica y progresiones: function, cadences, progressions, harmonizing a note.
 import { type DiatonicTriad, diatonicTriads } from '../../theory/chords.ts'
-import { formatNote, noteTag } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import { choiceQuestion, chordAudio, chordLabel, keyName, MAJOR_TONICS } from './_shared.ts'
 import { erase, type Registered } from './erase.ts'
@@ -59,9 +59,9 @@ export const harmonicFunction: Generator<KeyParams> = {
         key: `harmonic-function:${tonic}:${degree}`,
         generator: 'harmonic-function',
         skill: 'harmonic-function',
-        prompt: `En ${keyName(tonic)}, ¿qué función cumple ${label(t)}, el grado ${t.roman}?`,
+        prompt: `En ${keyName(tonic)}, ¿qué papel cumple ${label(t)}, el grado ${t.roman}?`,
         audio: `note("<${chordAudio(t.notes)} ${chordAudio(triads[0]?.notes ?? [])}>").s("piano")`,
-        explanation: `${t.roman} es de función ${FUNCTION_NAME[fn]}: tónica = I y vi; subdominante = ii y IV; dominante = V y vii°.`,
+        explanation: `El grado ${t.roman} hace de ${FUNCTION_NAME[fn]}. La regla: I y vi son tónica (casa); IV y ii, subdominante (salir); V y vii°, dominante (querer volver).`,
       },
       FUNCTION_ES[fn],
       Object.values(FUNCTION_ES),
@@ -119,7 +119,7 @@ export const cadenceId: Generator<KeyParams & { ear: boolean }> = {
     const last = withTop(to.notes, c.top)
     const audio = `note("${chordAudio(from.notes)}@2 ${chordAudio(last)}@2").s("piano")`
     const names = `${label(from)} → ${label(to)}`
-    const top = formatNote(last[last.length - 1] ?? '', 'latin')
+    const top = noteTag(last[last.length - 1] ?? '')
     return choiceQuestion(
       rng,
       {
@@ -130,7 +130,7 @@ export const cadenceId: Generator<KeyParams & { ear: boolean }> = {
           ? `Escucha el final de una frase en ${keyName(tonic)}. ¿Qué cadencia es?`
           : `En ${keyName(tonic)}, una frase termina con ${names}, los dos en estado fundamental y con ${top} en la voz más aguda. ¿Qué cadencia es?`,
         audio,
-        explanation: `${names} (${from.roman} → ${to.roman}), con ${top} arriba: ${WHY[c.id]}. Es una cadencia ${c.es.toLowerCase()}.`,
+        explanation: `${names} (${from.roman} → ${to.roman}), con ${top} arriba: ${WHY[c.id]}. Es una ${c.es === 'Semicadencia' ? 'semicadencia' : `cadencia ${c.es.toLowerCase()}`}.`,
       },
       c.es,
       rng.shuffle(['Auténtica perfecta', 'Auténtica imperfecta', 'Plagal', 'Rota', 'Semicadencia']),
@@ -170,9 +170,9 @@ export const progressionRoman: Generator<KeyParams> = {
         key: `progression-roman:${tonic}:${p.join('')}`,
         generator: 'progression-roman',
         skill: 'common-progressions',
-        prompt: `En ${keyName(tonic)} suena ${chords.map(label).join(', ')}. ¿Qué progresión es, en cifrado romano?`,
+        prompt: `En ${keyName(tonic)} suena ${chords.map(label).join(', ')}. ¿Qué progresión es, en números romanos?`,
         audio: `note("<${chords.map((t) => chordAudio(t.notes)).join(' ')}>").s("piano")`,
-        explanation: `Son los grados ${romanOf(p)} de ${keyName(tonic)}.`,
+        explanation: `La escala de ${keyName(tonic)} es ${triads.map((t) => noteTag(t.root)).join(' ')}. Las fundamentales de los acordes son sus notas ${p.join(', ')}: la progresión es ${romanOf(p)}.`,
       },
       romanOf(p),
       others.map(romanOf),
@@ -195,7 +195,8 @@ export const bluesBar: Generator<KeyParams> = {
     const primary = [triads[0], triads[3], triads[4]].filter((t) => t !== undefined)
     const fit = triads[degree - 1]
     if (!fit) throw new Error('missing triad')
-    const romanLine = BLUES.map((d) => triads[d - 1]?.roman ?? '').join(' ')
+    const romans = BLUES.map((d) => triads[d - 1]?.roman ?? '')
+    const romanLine = [0, 4, 8].map((i) => romans.slice(i, i + 4).join(' ')).join(' · ')
     const show = (t: DiatonicTriad) => `${t.roman}: ${label(t)}`
     return choiceQuestion(
       rng,
@@ -204,7 +205,7 @@ export const bluesBar: Generator<KeyParams> = {
         generator: 'blues-bar',
         skill: 'common-progressions',
         prompt: `En un blues de 12 compases en ${keyName(tonic)}, ¿qué acorde suena en el compás ${bar}?`,
-        explanation: `La forma es ${romanLine}: el compás ${bar} es ${show(fit)}.`,
+        explanation: `El blues son tres renglones de cuatro compases: ${romanLine}. El compás ${bar} es el ${((bar - 1) % 4) + 1}.º del renglón ${Math.ceil(bar / 4)}: ${show(fit)}.`,
       },
       show(fit),
       primary.filter((t) => t !== fit).map(show),
@@ -234,8 +235,8 @@ export const harmonizeNote: Generator<KeyParams> = {
         key: `harmonize-note:${tonic}:${degree}`,
         generator: 'harmonize-note',
         skill: 'harmonization',
-        prompt: `En ${keyName(tonic)}, la melodía se queda en ${formatNote(scaleNote, 'latin')} todo el compás. ¿Cuál de los acordes principales (I, IV, V) la contiene?`,
-        explanation: `${formatNote(scaleNote, 'latin')} está en ${show(fit)}, formado por ${fit.notes.map((n) => noteTag(n)).join(' ')}, y no en los otros dos.`,
+        prompt: `En ${keyName(tonic)}, la melodía se queda en ${noteTag(scaleNote)} todo el compás. ¿Cuál de los acordes principales (I, IV, V) la contiene?`,
+        explanation: `${noteTag(scaleNote)} es la nota ${degree} de la escala de ${keyName(tonic)}. El I tiene las notas 1, 3 y 5; el IV, las notas 4, 6 y 1; el V, las notas 5, 7 y 2. Solo la contiene ${show(fit)}, formado por ${fit.notes.map((n) => noteTag(n)).join(' ')}.`,
       },
       show(fit),
       primary.filter((t) => t !== fit).map(show),

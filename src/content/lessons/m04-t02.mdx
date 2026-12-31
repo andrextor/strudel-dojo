@@ -6,48 +6,119 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Una **cadencia** (*cadence*) es la forma de terminar una frase, como la puntuación de una oración. **V → I** cierra con punto final (auténtica). **IV → I** cierra suave (plagal). **V → vi** engaña (rota). Terminar en **V** deja la frase abierta, como una pregunta (semicadencia).
-</Callout>
+Canta el final de "Cumpleaños feliz" y cállate justo antes de la última nota. Cuesta, ¿verdad? Todo el mundo se queda esperando.
 
-## Auténtica: perfecta e imperfecta
+<Listen client:visible code='note("[f4 f4] e4 c4 d4 ~ ~").s("piano")' label="El final de Cumpleaños feliz, sin la última nota" />
 
-La **cadencia auténtica** (*authentic cadence*) va de la dominante a la tónica: V → I. Es **perfecta** (*perfect authentic*) cuando los dos acordes están en estado fundamental y la voz más aguda termina en la tónica. Si arriba queda la tercera o la quinta, o algún acorde está invertido, es **imperfecta** (*imperfect authentic*): también cierra, pero con menos peso.
+<Listen client:visible code='note("[f4 f4] e4 c4 d4 c4 ~").s("piano")' label="El mismo final, completo" />
 
-<Staff client:visible abc={'X:1\nL:1/2\nK:C\n[G,B,D]2 [CEGc]2 | [G,B,D]2 [CGe]2 |]'} label="V–I en Do: perfecta (Do arriba) e imperfecta (Mi arriba)" />
+Las frases de la música terminan de maneras distintas, igual que las frases al hablar: con un punto, con una pregunta, con una sorpresa. Cada manera de terminar se llama **cadencia**, y la deciden los **dos últimos acordes** de la frase.
 
-<Listen client:visible code='note("<[[c3,e3,g3,c4] [f3,a3,c4]] [[g2,b2,d3,g3] [c3,e3,g3,c4]]>").s("piano")' label="Escuchar una auténtica perfecta: termina con Do arriba" />
+## Primera pregunta: ¿cierra o queda abierta?
 
-<Listen client:visible code='note("<[[c3,e3,g3,c4] [f3,a3,c4]] [[g2,b2,d3,g3] [c3,g3,e4]]>").s("piano")' label="Escuchar una auténtica imperfecta: termina con Mi arriba" />
+Aquí va la misma frase con dos finales. Los ejemplos están en Do mayor. Sus acordes principales son C (Do mayor, el I, la casa), F (Fa mayor, el IV) y G (Sol mayor, el V, el que quiere volver a casa).
 
-## Plagal, rota y semicadencia
+<Listen client:visible code='note("<[c3,e3,g3] [a2,c3,e3] [g3,b3,d4] [c3,e3,g3,c4]>").s("piano")' label="La frase termina con G → C: cierra" />
 
-- **Plagal** (*plagal cadence*): IV → I. Es el "amén" del final de los himnos. Reposa sin pasar por la dominante.
-- **Rota** (*deceptive cadence*): V → vi. El V promete la tónica y aparece el vi, que comparte dos notas con el I: sorprende sin romper la tonalidad.
-- **Semicadencia** (*half cadence*): cualquier acorde → V. La frase se detiene en la tensión y pide una respuesta.
+<Listen client:visible code='note("<[c3,e3,g3] [a2,c3,e3] [f3,a3,c4] [g3,b3,d4,g4]>").s("piano")' label="La misma frase termina con F → G: queda abierta" />
 
-<Listen client:visible code='chord("<[C G] [F C]>").voicing().s("piano")' label="Escuchar una cadencia plagal: F → C" />
+La segunda se quedó en el V, el acorde que pide volver. Es como terminar una frase con signo de pregunta. La primera llegó al I, a casa. Es un punto.
 
-<Listen client:visible code='chord("<[C F] [G Am]>").voicing().s("piano")' label="Escuchar una cadencia rota: G → Am" />
+Esa es siempre la primera pregunta que te haces: **¿cierra o queda abierta?**
 
-<Listen client:visible code='chord("<[C Am] [F G]>").voicing().s("piano")' label="Escuchar una semicadencia: termina en G" />
+## Cuatro maneras de terminar
 
-| Cadencia | Grados | En Do mayor | Sensación |
-|----------|--------|-------------|-----------|
-| Auténtica perfecta | V → I, tónica arriba | G → C | Punto final |
-| Auténtica imperfecta | V → I, otra nota arriba | G → C | Cierre más suave |
-| Plagal | IV → I | F → C | "Amén" |
-| Rota | V → vi | G → Am | Sorpresa |
-| Semicadencia | … → V | F → G | Pregunta abierta |
+| Cadencia | Los dos últimos acordes | En Do mayor | Es como… |
+|----------|-------------------------|-------------|----------|
+| **Auténtica** | V → I | G → C | Un punto. Cierra con fuerza |
+| **Plagal** | IV → I | F → C | Un "amén". Cierra suave |
+| **Rota** | V → vi | G → Am | Un "pero…". Prometía cerrar y sorprende |
+| **Semicadencia** | cualquiera → V | F → G, C → G o Dm → G | Una pregunta. Queda abierta |
+
+(Am es La menor, el vi. Dm es Re menor, el ii.)
+
+Escucha la misma frase con cada final. Solo cambian los dos últimos acordes.
+
+<Listen client:visible code='note("<[c3,e3,g3] [a2,c3,e3] [g3,b3,d4] [c3,e3,g3,c4]>").s("piano")' label="Auténtica: termina con G → C" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [a2,c3,e3] [f3,a3,c4] [c3,e3,g3,c4]>").s("piano")' label="Plagal: termina con F → C" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [a2,c3,e3] [g3,b3,d4] [a3,c4,e4,a4]>").s("piano")' label="Rota: termina con G → Am" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [a2,c3,e3] [f3,a3,c4] [g3,b3,d4,g4]>").s("piano")' label="Semicadencia: termina con F → G" />
+
+Por qué suena así cada una:
+
+- **Auténtica.** El V lleva la sensible (Si, la nota pegada a Do por debajo), que empuja hacia casa. Al llegar el I, todo se resuelve.
+- **Plagal.** El IV no tiene esa nota que empuja. Llegas a casa igual, pero sin tirón. Es el "amén" con que terminan muchos himnos de iglesia.
+- **Rota.** El V promete el I y llega el vi, que se parece al I (comparten dos notas) pero es menor. La promesa se rompe: por eso se llama rota.
+- **Semicadencia.** La frase se detiene en el V. Es media cadencia: falta la otra mitad.
+
+## La auténtica tiene dos tamaños
+
+Hay puntos y puntos. La cadencia auténtica (V → I) puede cerrar del todo o casi del todo, y la diferencia está en **la nota más aguda del último acorde**.
+
+A cada nota de un acorde se le llama **voz**, como si la cantara una persona. La voz más aguda es la que más se oye, la que el oído sigue como melodía.
+
+- Si la voz más aguda del último acorde es la **nota tónica** (la nota casa: Do en Do mayor), la cadencia es **auténtica perfecta**. Es el punto final.
+- Si arriba queda otra nota del acorde (Mi o Sol en Do mayor), es **auténtica imperfecta**. Cierra, pero con menos peso, como un punto y seguido.
+
+<Staff client:visible abc={'X:1\nL:1/2\nK:C\n[G,B,D]2 [CEGc]2 | [G,B,D]2 [CGe]2 |]'} label="V → I en Do mayor dos veces: con Do arriba (perfecta) y con Mi arriba (imperfecta)" />
+
+<Listen client:visible code='note("<[g3,b3,d4] [c3,e3,g3,c4] ~ [g3,b3,d4] [c3,g3,e4] ~>").s("piano")' label="G → C con Do arriba (perfecta) y después con Mi arriba (imperfecta)" />
+
+En las dos, los acordes están en **estado fundamental**: la nota más grave es la fundamental, la que le da el nombre al acorde. En la práctica y en la prueba siempre es así.
+
+Esta distinción solo existe para la auténtica. Una plagal con la tónica arriba sigue siendo plagal.
+
+## Cómo se hace
+
+La pregunta es de este estilo: "En Sol mayor, una frase termina con Re mayor (D) → Sol mayor (G), los dos en estado fundamental y con Si en la voz más aguda. ¿Qué cadencia es?".
+
+1. **Pasa los dos acordes a números.** Escribe la escala de la tonalidad, numérala del 1 al 7 y mira qué número tiene la fundamental de cada acorde.
+2. **Mira el último acorde.** Si es el V, es una **semicadencia** y ya terminaste. Si es el vi, es una cadencia **rota**. Si es el I, sigue.
+3. **Mira el penúltimo.** Si es el IV, es **plagal**. Si es el V, es **auténtica**.
+4. **Solo si es auténtica, mira la voz más aguda.** Si es la nota tónica, es **perfecta**. Si es otra, es **imperfecta**.
+
+## Tres ejemplos resueltos
+
+**En Sol mayor: D → G, con Si arriba.** Escala: Sol, La, Si, Do, Re, Mi, Fa♯. Re es la nota 5 y Sol es la 1: V → I, auténtica. La voz más aguda es Si, que no es la nota tónica (Sol). Respuesta: **auténtica imperfecta**.
+
+**En Fa mayor: C → Dm, con Re arriba.** Escala: Fa, Sol, La, Si♭, Do, Re, Mi. Do es la nota 5 y Re es la 6: V → vi. Respuesta: **rota**. Aquí la voz de arriba no importa.
+
+**En Mi♭ mayor: Fm → B♭, con Re arriba.** Escala: Mi♭, Fa, Sol, La♭, Si♭, Do, Re. Fa es la nota 2 y Si♭ es la 5: ii → V. El último acorde es el V. Respuesta: **semicadencia**. No hace falta mirar nada más.
+
+<Listen client:visible code='note("<[d3,f#3,a3] [g3,d4,b4] ~ [c3,e3,g3] [d3,f3,a3,d4] ~ [f3,ab3,c4] [bb3,f4,d5] ~>").s("piano")' label="Los tres ejemplos: auténtica imperfecta en Sol, rota en Fa y semicadencia en Mi♭" />
+
+Y una trampa: en Re mayor, G → D con Re arriba. Sol es la nota 4 y Re es la 1: IV → I. Es **plagal**, aunque arriba esté la nota tónica.
+
+## De oído
+
+En la práctica y en la prueba también oyes solo los dos acordes finales y tienes que decir la cadencia. Hazte las preguntas en este orden:
+
+1. **¿Cierra o queda en el aire?** Si queda en el aire, pidiendo más, es una **semicadencia**.
+2. **Si llegó a algún sitio, ¿el último acorde es oscuro y te sorprendió?** Entonces es **rota**: esperabas un acorde mayor y llegó uno menor.
+3. **Si cerró en un acorde claro, ¿hubo tirón o fue suave?** Con tirón es **auténtica**. Suave, como un "amén", es **plagal**.
+4. **Si es auténtica, compara la nota más aguda del último acorde con la más grave.** La más grave es siempre la nota tónica. Si la de arriba es la misma nota, más aguda, es **perfecta**. Si es otra, es **imperfecta**. Cantar las dos ayuda.
+
+Aquí las tienes en Sol mayor, solo con los dos acordes, tal como suenan en la prueba:
+
+<Listen client:visible code='note("<[d3,f#3,a3] [g3,b3,d4,g4] ~ [d3,f#3,a3] [g3,d4,b4] ~>").s("piano")' label="En Sol mayor: auténtica perfecta (D → G con Sol arriba) y auténtica imperfecta (con Si arriba)" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [g3,b3,d4,g4] ~ [d3,f#3,a3] [e3,g3,b3,e4] ~ [c3,e3,g3] [d3,f#3,a3,d4] ~>").s("piano")' label="En Sol mayor: plagal (C → G), rota (D → Em) y semicadencia (C → D)" />
 
 <details>
-  <summary>Pregunta y respuesta</summary>
+  <summary>Para ir más lejos: pregunta y respuesta</summary>
 
-Muchas melodías se arman en pares de frases: la primera termina en semicadencia (queda abierta) y la segunda en auténtica (cierra). Se llama **antecedente** y **consecuente** (*antecedent* y *consequent*).
+Muchas melodías van en parejas de frases. La primera termina en semicadencia y queda abierta, como una pregunta. La segunda empieza igual y termina en cadencia auténtica, como la respuesta.
 
-<Listen client:visible code='chord("<[C F] <[Dm G] [G C]>>").voicing().s("piano")' label="Escuchar una pregunta (termina en G) y su respuesta (termina en C)" />
+<Listen client:visible code='note("<[c3,e3,g3] [c3,f3,a3] [d3,f3,a3] [b2,d3,g3] [c3,e3,g3] [c3,f3,a3] [b2,d3,g3] [c3,e3,g3,c4]>").s("piano")' label="Una pregunta que termina en G y su respuesta, que termina en C" />
 </details>
 
+<Callout tone="info" title="En resumen">
+  Una cadencia es la manera de terminar una frase, y la deciden los dos últimos acordes. V → I es la auténtica: perfecta si arriba queda la nota tónica, imperfecta si queda otra. IV → I es la plagal, el "amén". V → vi es la rota, la sorpresa. Terminar en V es la semicadencia, la pregunta.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Reconocer las cinco cadencias por sus grados y su voz más aguda, y también de oído, en cualquier tonalidad mayor. Repasarás también los acordes de cada grado y la calidad de una tríada de oído.
+  Decir cuál de las cinco cadencias (auténtica perfecta, auténtica imperfecta, plagal, rota o semicadencia) forman dos acordes en cualquier tonalidad mayor, leyendo sus nombres y la voz más aguda, y también de oído. Además, decir qué acorde hay en un grado y reconocer de oído si una tríada es mayor, menor o disminuida.
 </Callout>
