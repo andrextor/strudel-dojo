@@ -341,14 +341,6 @@ const NOT_YET_CLEAR = new Set<string>([
   'm06-t02.mdx',
   'm06-t03.mdx',
   'm06-t04.mdx',
-  'm09-t01.mdx',
-  'm09-t02.mdx',
-  'm09-t03.mdx',
-  'm09-t04.mdx',
-  'm10-t01.mdx',
-  'm10-t02.mdx',
-  'm10-t03.mdx',
-  'm10-t04.mdx',
 ])
 const BANNED_WORDS =
   /\bletras?\b|\bdeletre\w*|avoid note|cuatriada|enharm|reharm|`tonal`|\bStrudel\b|En 30 segundos/i

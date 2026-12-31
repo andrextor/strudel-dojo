@@ -10,7 +10,7 @@
     {
       "id": "M10-T01",
       "title": "Forma y motivo",
-      "goal": "Reconocer motivo, frase y período, transformar un motivo (transposición, inversión, retrogradación, aumentación, disminución) y organizar secciones en formas como AABA.",
+      "goal": "Reconocer motivo, frase y período, distinguir las cinco transformaciones de un motivo (transporte, inversión, retrogradación, aumentación y disminución) y conocer formas como AABA.",
       "skills": ["form"],
       "lesson": "m10-t01",
       "practice": {
@@ -50,7 +50,7 @@
     {
       "id": "M10-T02",
       "title": "Arreglo en capas",
-      "goal": "Repartir un arreglo en ritmo, bajo, armonía y melodía, cada capa en su registro y su densidad, y mezclarlas con volumen, panorama y órbitas.",
+      "goal": "Reconocer los cuatro papeles de un arreglo (ritmo, bajo, armonía y melodía), notar cuál falta y encontrar la capa más densa contando sus golpes por compás.",
       "skills": ["arrangement"],
       "lesson": "m10-t02",
       "practice": {
@@ -126,7 +126,7 @@
     {
       "id": "M10-T04",
       "title": "Tensión y liberación",
-      "goal": "Hacer crecer y soltar una pieza con densidad, registro, pedales y cortes.",
+      "goal": "Reconocer cómo una pieza crece y se suelta: build-up, pedal, corte, clímax, respiro y resolución.",
       "skills": ["tension-release"],
       "lesson": "m10-t04",
       "practice": {

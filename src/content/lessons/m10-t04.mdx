@@ -5,31 +5,160 @@ title: Tensión y liberación
 import Listen from '../../features/strudel/Listen.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Una pieza se mueve entre **tensión y liberación** (*tension and release*). La tensión crece cuando **sube algo**: densidad, registro, brillo o volumen. Se libera cuando vuelve a bajar o cuando llega el acorde de tónica.
+Estira una liga con los dedos. Cuanto más la estiras, más ganas tiene de volver. Si la sueltas, descansa. La música hace lo mismo con tu oído. Escucha esta pieza corta y fíjate en dónde sientes que algo se estira y dónde sientes que se suelta.
+
+<Listen client:visible code={`arrange(
+  [2, chord("<F G>").voicing().s("piano")],
+  [2, stack(
+    chord("<Am F>").voicing().s("piano"),
+    note("g2*4").s("sawtooth").lpf(600),
+    s("bd*4, hh*<8 16>")
+  )],
+  [1, s("~")],
+  [1, stack(
+    chord("G").voicing().s("piano"),
+    note("g2*4").s("sawtooth").lpf(900),
+    s("bd*4, ~ sd ~ sd, hh*8"),
+    note("g5 a5 b5 d6").s("piano")
+  )],
+  [1, stack(chord("G").voicing().s("piano"), note("d5 ~ b4 ~").s("piano"))],
+  [1, stack(chord("C").voicing().s("piano"), note("c2").s("sawtooth").lpf(600), note("c5").s("piano"))]
+)`} label="Una pieza de ocho compases que se estira y se suelta" />
+
+Eso que sentiste tiene nombre: **tensión** es cuando la música se estira y pide que pase algo; **liberación** es cuando lo suelta. La pieza recorre seis momentos, cada uno con su nombre. Vamos a oírlos por separado.
+
+| Compases | 1–2 | 3–4 | 5 | 6 | 7 | 8 |
+|----------|-----|-----|---|---|---|---|
+| Momento | entrada | build-up | corte | clímax | respiro | resolución |
+
+## 1. La entrada: empezar con poco
+
+La pieza empieza con una sola capa, un piano tranquilo. Empezar con poco es lo que deja sitio para crecer.
+
+<Listen client:visible code='chord("<F G>").voicing().s("piano")' label="La entrada: solo unos acordes de piano" />
+
+## 2. El build-up: crecer poco a poco
+
+Ahora entran el bombo y un platillo, y el platillo da cada vez más golpes. Ese **crecimiento gradual que prepara un punto alto** se llama **build-up** (se dice "bildap"; en español, subida).
+
+<Listen client:visible code={`stack(
+  chord("<Am F>").voicing().s("piano"),
+  note("g2*4").s("sawtooth").lpf(600),
+  s("bd*4, hh*<8 16>")
+)`} label="El build-up: entran capas y el platillo se vuelve más denso" />
+
+La tensión sube cuando **sube algo**: la densidad (más golpes por compás), el registro (notas más agudas), el brillo o el volumen. Escucha solo la densidad subiendo:
+
+<Listen client:visible code='s("hh*<2 4 8 16>")' label="Un platillo cada vez más denso: 2, 4, 8 y 16 golpes por compás" />
+
+### Una nota fija en el bajo
+
+En el build-up el bajo no cambia: repite Sol mientras los acordes de encima se mueven. Una **nota grave fija mientras la armonía (los acordes) cambia encima** se llama **pedal**. Estira la liga porque el bajo se niega a acompañar a los acordes, y el oído espera el momento en que por fin se mueva.
+
+<Listen client:visible code={`stack(
+  chord("<C F G C>").voicing().s("piano"),
+  note("<c2 f2 g2 c2>").s("sawtooth").lpf(600)
+)`} label="Sin pedal: el bajo sigue a cada acorde" />
+
+<Listen client:visible code={`stack(
+  chord("<C F G C>").voicing().s("piano"),
+  note("g2").s("sawtooth").lpf(600)
+)`} label="Con pedal: los mismos acordes, pero el bajo se queda fijo en Sol" />
+
+## 3. El corte: un silencio de golpe
+
+Justo cuando esperas que todo estalle, todo se calla. Ese **silencio súbito antes de que todo vuelva a entrar** es el **corte**. Es el momento de máxima tensión: la liga estirada del todo.
+
+<Listen client:visible code={`arrange(
+  [1, stack(chord("F").voicing().s("piano"), note("g2*4").s("sawtooth").lpf(600), s("bd*4, hh*16"))],
+  [1, s("~")],
+  [1, stack(chord("G").voicing().s("piano"), note("g2*4").s("sawtooth").lpf(900), s("bd*4, ~ sd ~ sd, hh*8"))]
+)`} label="El corte: el final del build-up, un compás de silencio y la entrada de todo" />
+
+Escucha el mismo paso sin el silencio. La entrada llega igual, pero golpea menos, porque no hubo espera.
+
+<Listen client:visible code={`arrange(
+  [1, stack(chord("F").voicing().s("piano"), note("g2*4").s("sawtooth").lpf(600), s("bd*4, hh*16"))],
+  [1, stack(chord("G").voicing().s("piano"), note("g2*4").s("sawtooth").lpf(900), s("bd*4, ~ sd ~ sd, hh*8"))]
+)`} label="Lo mismo sin corte: la entrada sorprende menos" />
+
+<Callout tone="warning" title="El corte no es el drop">
+  El corte es el silencio. En la música electrónica se llama *drop* a lo que viene después: el momento en que todo entra de golpe.
 </Callout>
 
-## Recursos
+## 4. El clímax: el punto más alto
 
-- **Build-up**: crecimiento gradual que prepara un punto alto, por ejemplo con capas que entran una a una.
-- **Clímax**: el momento de mayor intensidad de la pieza.
-- **Corte** (*drop*): un silencio súbito antes de que todo vuelva a entrar.
-- **Pedal**: una nota grave fija mientras la armonía cambia encima.
-- **Resolución**: la llegada al acorde de tónica, que suelta la tensión.
-- **Respiro**: una bajada de densidad justo después de un punto alto.
+Después del corte entra todo a la vez: batería completa, bajo, acordes y la melodía en su nota más aguda. Ese **momento de mayor intensidad de la pieza** es el **clímax**. Una pieza suele tener uno solo.
 
-<Listen client:visible code='s("bd*4, hh*<4 8 16 16>").mask("<1 1 1 0>")' label="Escuchar un hi-hat cada vez más denso y un corte" />
+<Listen client:visible code={`stack(
+  chord("G").voicing().s("piano"),
+  note("g2*4").s("sawtooth").lpf(900),
+  s("bd*4, ~ sd ~ sd, hh*8"),
+  note("g5 a5 b5 d6").s("piano")
+)`} label="El clímax: todas las capas y la melodía en lo más agudo" />
 
-<Listen client:visible code='stack(note("g2").s("piano"), chord("<C F G C>").voicing().s("piano"))' label="Escuchar un pedal de Sol bajo acordes que cambian" />
+## 5. El respiro: bajar después del punto alto
 
-## La curva de una pieza
+Tras el clímax la batería y el bajo se callan y quedan pocas notas. Esa **bajada de densidad justo después de un punto alto** es el **respiro**. Baja la densidad, pero la música todavía no ha llegado a casa.
 
-Una pieza larga suele seguir una curva: entrada mínima, crecimiento capa a capa, un punto alto, un respiro y un final. La tónica sirve de llegada: si aparece demasiado pronto, la tensión se pierde.
+<Listen client:visible code='stack(chord("G").voicing().s("piano"), note("d5 ~ b4 ~").s("piano"))' label="El respiro: pocas notas después del clímax" />
+
+## 6. La resolución: llegar a casa
+
+La pieza está en Do mayor, y su acorde de casa, el **acorde de tónica**, es C (Do mayor). En toda la pieza no había sonado ni una vez. Cuando por fin llega, la liga se suelta. La **llegada al acorde de tónica, que suelta la tensión**, se llama **resolución**.
+
+<Listen client:visible code='chord("<G C>").voicing().s("piano")' label="Con resolución: G y luego C, el acorde de casa" />
+
+<Listen client:visible code='chord("<G Am>").voicing().s("piano")' label="Sin resolución: G y luego Am. No termina de llegar" />
+
+Por eso la tónica se guarda: si aparece demasiado pronto, no queda nada que esperar.
+
+## Respiro y resolución no son lo mismo
+
+Los dos bajan la tensión, pero de forma distinta:
+
+- El **respiro** baja la **densidad**: suenan menos cosas. Los acordes pueden seguir lejos de casa.
+- La **resolución** es **armónica**: llega el acorde de tónica, suenen muchas capas o pocas.
+
+Lo mismo pasa con el build-up y el clímax: el build-up es el **camino** que crece, y el clímax es el **punto** más alto al que llega.
+
+## Cómo reconocer cada recurso
+
+1. **¿Habla de un silencio?** → corte.
+2. **¿Habla de una nota grave que no se mueve?** → pedal.
+3. **¿Habla del acorde de tónica o de llegar?** → resolución.
+4. **¿Habla de crecer poco a poco?** → build-up.
+5. **¿Habla del momento más intenso?** → clímax.
+6. **¿Habla de bajar justo después de un punto alto?** → respiro.
+
+## Tres ejemplos resueltos
+
+**"¿Cómo se llama esto? Una bajada de densidad justo después de un punto alto."** Habla de bajar, así que es respiro o resolución. Dice "densidad" y no menciona la tónica → **respiro**.
+
+**"¿Cómo se llama esto? Crecimiento gradual que prepara un punto alto."** Habla de crecer, así que es build-up o clímax. "Gradual" y "prepara" describen el camino, no el punto → **build-up**.
+
+**Al revés: "¿Qué describe «Corte»?"** Busca la respuesta que habla de un silencio → "un silencio súbito antes de que todo vuelva a entrar". No elijas la del momento de mayor intensidad: ese es el clímax, que llega después del corte.
+
+<Listen client:visible code={`arrange(
+  [2, stack(chord("<Am F>").voicing().s("piano"), note("g2*4").s("sawtooth").lpf(600), s("bd*4, hh*<8 16>"))],
+  [1, s("~")],
+  [1, stack(chord("G").voicing().s("piano"), note("g2*4").s("sawtooth").lpf(900), s("bd*4, ~ sd ~ sd, hh*8"), note("g5 a5 b5 d6").s("piano"))]
+)`} label="Build-up (el camino), corte (el silencio) y clímax (el punto más alto), seguidos" />
 
 <Callout tone="hint" title="Una cosa a la vez">
-  Si todo sube al mismo tiempo, nada se destaca. Sube una variable, deja las otras quietas y guarda algo para el punto alto.
+  Si todo sube al mismo tiempo, nada destaca. Sube una sola cosa, deja las otras quietas y guarda algo para el clímax.
+</Callout>
+
+## Repaso que también entra en la prueba
+
+- **Timbre**: las etapas de la envolvente (ataque, decaimiento, sostenimiento, relajación), los filtros (el pasa bajos deja lo grave; el pasa altos deja lo agudo), los efectos (reverberación = sala, eco = repetición, distorsión = suciedad) y las ondas (senoidal = pura, de sierra = brillante).
+- **Relativas** (mismas notas, otra casa): la relativa menor de una tonalidad mayor está tres semitonos más abajo, saltando un nombre de nota. Do mayor → La menor. La relativa mayor de una menor está tres semitonos más arriba. La menor → Do mayor.
+- **La familia de acordes de una tonalidad menor**: i menor, ii° disminuido, III mayor, iv menor, v menor, VI mayor, VII mayor. En La menor: Am, B°, C, Dm, Em, F, G.
+
+<Callout tone="info" title="En resumen">
+  La música estira y suelta, como una liga. La tensión sube cuando sube la densidad, el registro, el brillo o el volumen. Una pieza suele empezar con poco, crecer en un build-up, a veces sobre un pedal (una nota fija en el bajo), cortar con un silencio, estallar en el clímax, tomar un respiro y resolver en el acorde de tónica.
 </Callout>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Reconocer cada recurso por su descripción y decir qué hace subir o bajar la tensión. También repasas timbre, relativas y el campo armónico menor.
+  Unir cada nombre con su descripción, en los dos sentidos, para los seis recursos: build-up, clímax, corte, pedal, resolución y respiro. También repasas los conceptos de timbre, las relativas mayor y menor de cualquier tonalidad y los acordes de una tonalidad menor con sus números romanos.
 </Callout>

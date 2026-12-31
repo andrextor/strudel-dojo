@@ -3,49 +3,132 @@ topic: M10-T03
 title: Timbre y envolvente
 ---
 import Listen from '../../features/strudel/Listen.tsx'
+import Envelope from '../../components/lesson/Envelope.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  El **timbre** es lo que distingue dos sonidos con la misma nota y el mismo volumen. Depende de la **fuente** (la forma de la onda o la grabación), de la **envolvente** (*envelope*: cómo nace y se apaga), de los **filtros** (qué frecuencias pasan) y de los **efectos**.
-</Callout>
+Reconoces la voz de tu mamá aunque diga la misma palabra que otra persona, al mismo volumen. Con los instrumentos pasa igual. Escucha la misma nota, un Do, tocada por dos instrumentos.
 
-## La fuente
+<Listen client:visible code='note("c4 ~ c4 ~").s("<piano sawtooth>")' label="El mismo Do en un piano y luego en un sintetizador" />
 
-Una onda senoidal es un tono puro. Las otras suman **armónicos**, y por eso suenan más llenas: la de sierra es brillante, la cuadrada es hueca y la triangular es suave. Un instrumento grabado tiene además su propia huella.
+La nota es la misma y el volumen también, pero nadie los confunde. Eso que los distingue se llama **timbre**: es el "color" o la "voz" de un sonido. Esta lección te enseña de qué cuatro cosas depende: la forma de la onda, la vida de la nota, los filtros y los efectos.
 
-<Listen client:visible code='note("<c3 e3 g3 c4>").s("<sawtooth square triangle sine>")' label="Escuchar cuatro ondas: sierra, cuadrada, triangular y senoidal" />
+## La onda: de qué está hecho el sonido
 
-## La envolvente: ADSR
+Un sonido es aire que vibra, y esa vibración tiene una forma, la **onda**. Un sintetizador (un instrumento electrónico) fabrica el sonido a partir de ondas sencillas. Escucha cuatro, todas sobre el mismo Do.
 
-| Etapa | Qué controla |
-|-------|--------------|
-| **A**taque (*attack*) | Cuánto tarda en llegar al volumen máximo |
-| **D**ecaimiento (*decay*) | Cuánto tarda en bajar al nivel de sostenimiento |
-| **S**ostenimiento (*sustain*) | El nivel mientras la nota sigue |
-| **R**elajación (*release*) | Cuánto tarda en apagarse al terminar |
+<Listen client:visible code='note("c3").s("<sine triangle square sawtooth>")' label="Cuatro ondas con el mismo Do: senoidal, triangular, cuadrada y de sierra" />
 
-Un ataque largo hace un **pad** que entra despacio; uno corto, un sonido percusivo. Por eso un piano y un violín se distinguen aunque toquen la misma nota.
+La primera es apagada y la última es brillante y áspera. La diferencia está en los **armónicos**: sonidos más agudos y más débiles que van escondidos dentro de la nota y le dan cuerpo. Cuantos más armónicos, más brillante suena.
 
-<Listen client:visible code='note("<[a3,c4,e4] [f3,a3,c4]>").s("sawtooth").attack("<0.01 0.8>").release(1).gain(0.6)' label="Escuchar un ataque corto y luego uno largo" />
+| Onda | Cómo suena | Armónicos |
+|------|------------|-----------|
+| **Senoidal** | un tono puro, como un silbido suave | casi ninguno |
+| Triangular | suave, como una flauta | pocos |
+| Cuadrada | hueca, como un videojuego antiguo | bastantes |
+| **De sierra** | brillante y áspera | muchísimos |
 
-## Filtros
+<Listen client:visible code='note("c3").s("<sine sawtooth>")' label="Los dos extremos: la onda senoidal (pura) y la de sierra (brillante)" />
 
-Un filtro decide qué frecuencias pasan. El **pasa bajos** deja lo grave y oscurece el sonido; el **pasa altos** quita los graves y lo adelgaza.
+## La envolvente: la vida de una nota
 
-<Listen client:visible code='note("c2 c2 eb2 g1").s("sawtooth").lpf("<4000 1500 600 300>")' label="Escuchar un bajo cada vez más oscuro" />
+Un golpe de tambor y una nota larga de violín no se distinguen solo por la onda. Se distinguen por cómo nacen y cómo mueren. El dibujo del volumen de una nota desde que empieza hasta que se apaga se llama **envolvente**, y tiene cuatro etapas. Con sus iniciales se forma la sigla **ADSR**.
 
-## Efectos
+<Envelope label="La vida de una nota: sube (ataque), baja un poco (decaimiento), se mantiene (sostenimiento) y se apaga (relajación)" />
 
-La **reverberación** pone el sonido en una sala, el **eco** lo repite un instante después y la **distorsión** lo satura.
+| Etapa | Qué es | Piensa en… |
+|-------|--------|------------|
+| **Ataque** | cuánto tarda el sonido en llegar a su volumen máximo | un golpe (rápido) o una ola que crece (lento) |
+| **Decaimiento** | cuánto tarda en bajar del pico al nivel en que se sostiene | el "clac" inicial de una tecla que se calma |
+| **Sostenimiento** | el nivel que mantiene mientras la nota sigue | lo fuerte que suena mientras no sueltas la tecla |
+| **Relajación** | cuánto tarda en apagarse cuando la nota termina | la cola que queda al soltar |
 
-<Listen client:visible code='note("c2 ~ c2 eb2").s("sawtooth").lpf(900).shape("<0 0.7>")' label="Escuchar un bajo limpio y luego distorsionado" />
+Tres de las etapas son tiempos (cuánto tarda). El sostenimiento es la única que es un nivel (qué tan fuerte).
+
+### Ataque
+
+<Listen client:visible code='note("c3 ~").s("sawtooth").attack("<0.01 0.7>").release(0.2)' label="Ataque corto (la nota golpea) y ataque largo (la nota crece poco a poco)" />
+
+### Decaimiento y sostenimiento
+
+Después del pico, el sonido baja hasta su nivel de sostenimiento. Si ese nivel es alto, la nota se queda fuerte; si es bajo, queda solo un rastro.
+
+<Listen client:visible code='note("c3").s("sawtooth").decay(0.2).sustain("<1 0.15>").release(0.1)' label="Sostenimiento alto (la nota se queda fuerte) y sostenimiento bajo (cae y queda un rastro)" />
+
+<Listen client:visible code='note("c3").s("sawtooth").decay("<0.05 0.9>").sustain(0.15).release(0.1)' label="Decaimiento corto (cae de golpe al nivel bajo) y decaimiento largo (cae despacio)" />
+
+### Relajación
+
+<Listen client:visible code='note("c3 ~ ~ ~").s("sawtooth").release("<0.05 1.5>")' label="Relajación corta (se corta en seco) y relajación larga (deja una cola)" />
+
+### Dos envolventes muy distintas
+
+<Envelope attack={0.02} decay={0.25} sustain={0} release={0.1} label="Un golpe de tambor: ataque inmediato, cae enseguida y no se sostiene" />
+
+<Envelope attack={0.4} decay={0.1} sustain={0.8} release={0.35} label="Un colchón de cuerdas: entra despacio, se sostiene alto y se apaga despacio" />
+
+<Listen client:visible code='note("<c3 [c3,e3,g3]>").s("sawtooth").attack("<0.005 0.8>").decay("<0.15 0.1>").sustain("<0 0.8>").release("<0.05 1>")' label="Las dos envolventes de arriba: el golpe y el colchón" />
+
+## Los filtros: quitar parte del sonido
+
+Un **filtro** es un colador: deja pasar una parte del sonido y quita otra.
+
+- El **filtro pasa bajos** deja pasar lo grave y apaga lo agudo. El sonido se oscurece, como música que suena detrás de una puerta cerrada.
+- El **filtro pasa altos** quita los graves y deja lo agudo. El sonido adelgaza, como música en el altavoz de un teléfono.
+
+El nombre dice lo que **pasa**, no lo que quita.
+
+<Listen client:visible code='note("c2 c3 g2 c3").s("sawtooth").lpf("<8000 500>")' label="Sin filtro y luego con filtro pasa bajos: más oscuro" />
+
+<Listen client:visible code='note("c2 c3 g2 c3").s("sawtooth").hpf("<20 1500>")' label="Sin filtro y luego con filtro pasa altos: más delgado" />
+
+## Los efectos: lo que se añade al final
+
+- La **reverberación** hace que el sonido parezca estar en una sala: queda una cola borrosa, como al cantar en una iglesia o en el baño.
+- El **eco** repite el sonido un instante después, como al gritar frente a una montaña.
+- La **distorsión** ensucia y endurece el sonido al saturarlo, como una guitarra eléctrica de rock o un altavoz con el volumen demasiado alto.
+
+La reverberación y el eco se confunden. En la reverberación no distingues repeticiones: es una nube. En el eco oyes la nota otra vez, separada.
+
+<Listen client:visible code='note("c4 ~ ~ ~ e4 ~ ~ ~").s("piano").room("<0 0.9>")' label="Sin efecto y luego con reverberación: el sonido está en una sala" />
+
+<Listen client:visible code='note("c4 ~ ~ ~ e4 ~ ~ ~").s("piano").delay("<0 0.6>")' label="Sin efecto y luego con eco: cada nota se repite" />
+
+<Listen client:visible code='note("c2 ~ c2 eb2").s("sawtooth").lpf(900).shape("<0 0.7>")' label="Un bajo limpio y luego con distorsión" />
+
+## Cómo reconocer cada cosa
+
+La prueba te da una descripción y eliges el nombre, o te da el nombre y eliges la descripción. Hazte estas preguntas:
+
+1. **¿Habla de cómo empieza, se mantiene o se apaga una nota?** Es una etapa de la envolvente. "Llegar al máximo" es ataque; "bajar del pico" es decaimiento; "el nivel que mantiene" es sostenimiento; "apagarse cuando termina" es relajación.
+2. **¿Habla de dejar pasar o quitar graves o agudos?** Es un filtro. Lo que pasa le da el nombre.
+3. **¿Habla de una sala, de repetir o de ensuciar?** Es un efecto: reverberación, eco o distorsión.
+4. **¿Habla de armónicos?** Es una onda: casi sin armónicos, la senoidal; llena de armónicos, la de sierra.
+
+## Tres ejemplos resueltos
+
+**"Cuánto tarda en apagarse cuando la nota termina."** Habla del final de la nota: es una etapa de la envolvente. La que ocurre después de que la nota termina es la **relajación**. No es el decaimiento, que pasa al principio, justo después del pico.
+
+**"Quita los graves y deja lo agudo."** Es un filtro. Lo que pasa es lo agudo → **filtro pasa altos**.
+
+**Al revés: ¿qué describe "Sostenimiento"?** De las cuatro etapas es la única que no es un tiempo → "el nivel que mantiene mientras la nota sigue".
+
+<Listen client:visible code='note("c3 ~ ~ ~").s("sawtooth").decay("<0.6 0.05>").sustain("<0 1>").release("<0.05 1.2>")' label="Decaimiento (la nota baja mientras suena) y relajación (la cola después de terminar)" />
+
+## Repaso que también entra en la prueba
+
+- **Intervalos**: cuenta las notas para la primera palabra (tercera, quinta…) y los semitonos para la segunda (mayor, menor, justa…). Vale igual subiendo y bajando.
+- **Escalas mayores**: desde cualquier nota, los escalones miden tono, tono, semitono, tono, tono, tono, semitono, y cada nombre de nota aparece una sola vez. Sol mayor: Sol, La, Si, Do, Re, Mi, Fa♯.
 
 <details>
-  <summary>El orden de la cadena</summary>
+  <summary>Para ir más lejos: el orden de la cadena</summary>
 
-Piensa en la cadena como un camino: **fuente → envolvente → filtro → distorsión → espacio**. Pensarla así te ayuda a decidir qué cambiar primero cuando un sonido no te convence.
+Un sonido recorre un camino: la onda, luego la envolvente, luego el filtro y al final los efectos. Cuando un sonido no te convence, pregúntate en qué punto del camino está el problema: ¿es áspero (la onda)?, ¿entra demasiado de golpe (el ataque)?, ¿es chillón (falta un pasa bajos)?, ¿suena seco (falta reverberación)?
 </details>
 
+<Callout tone="info" title="En resumen">
+  El timbre es lo que distingue dos sonidos con la misma nota y el mismo volumen. Depende de la onda (la senoidal es pura y la de sierra brillante, llena de armónicos), de la envolvente (ataque, decaimiento, sostenimiento y relajación), de los filtros (el pasa bajos oscurece y el pasa altos adelgaza) y de los efectos (reverberación, eco y distorsión).
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Reconocer las etapas de la envolvente, los filtros, los efectos y el carácter de las ondas, y repasar intervalos y escalas mayores.
+  Unir cada nombre con su descripción, en los dos sentidos: las cuatro etapas de la envolvente, el filtro pasa bajos y el pasa altos, la reverberación, el eco y la distorsión, y la onda senoidal y la de sierra. También repasas nombrar intervalos subiendo y bajando y escribir escalas mayores.
 </Callout>

@@ -3,45 +3,158 @@ topic: M10-T02
 title: Arreglo en capas
 ---
 import Listen from '../../features/strudel/Listen.tsx'
+import BeatGrid from '../../components/lesson/BeatGrid.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Un **arreglo** (*arrangement*) reparte la música en **capas** con papeles distintos: **ritmo**, **bajo**, **armonía** y **melodía**. Cada capa ocupa su **registro** (grave, medio, agudo) y su **densidad** (cuántas notas por ciclo).
-</Callout>
-
-## Cuatro papeles
-
-| Capa | Papel | Registro típico | Densidad típica |
-|------|-------|-----------------|-----------------|
-| Ritmo | Marca el pulso y el estilo | Sin altura | Alta (hi-hat) o media |
-| Bajo | Fundamentales, apoyo armónico | Grave (octavas 1–2) | Baja: 1–4 notas por ciclo |
-| Armonía | Acordes, el colchón | Medio (octavas 3–4) | Baja o media |
-| Melodía | La idea que se recuerda | Agudo (octavas 4–5) | Media |
+Imagina una banda de cuatro personas. Escúchala tocar.
 
 <Listen client:visible code={`stack(
-  s("bd*4, ~ sd, hh*8"),
-  chord("<C Am F G>").rootNotes(2).s("sawtooth"),
+  s("bd*4, ~ sd ~ sd, hh*8"),
+  note("<[c2 c2] [a1 a1] [f1 f1] [g1 g1]>").s("sawtooth").lpf(500),
   chord("<C Am F G>").voicing().s("piano"),
   n("<[0 2 4 2] [5 4 2 0] [3 5 4 3] [4 ~ 1 ~]>").scale("C5:major").s("piano")
-)`} label="Escuchar las cuatro capas juntas" />
+)`} label="La banda completa" />
 
-## Registro y densidad
+Ninguno de los cuatro toca lo mismo, y ninguno estorba a los otros, porque cada uno tiene un trabajo distinto. En música, cada uno de esos trabajos es una **capa**, y repartir la música en capas se llama hacer un **arreglo**. Vamos a oír a la banda entrar de uno en uno.
 
-Si dos capas viven en el mismo registro, se tapan. Si todas son densas, el oído no sabe a qué mirar. La regla práctica: **una capa densa a la vez** y cada una en su franja.
+## Las cuatro capas, de una en una
 
-## Contrapunto entre capas
+**1. El ritmo.** Lo hace la batería. No toca notas con nombre: da golpes. Los tres sonidos que más vas a oír son el **bombo** (el golpe grave, "pum"), la **caja** (el golpe seco, "tac") y el **hi-hat** (el platillo corto, "ts"). Su trabajo es marcar el pulso, lo que llevas con el pie.
 
-El **contrapunto** es la relación entre líneas que se mueven a la vez. Funciona mejor cuando las capas se complementan:
+<Listen client:visible code='s("bd*4, ~ sd ~ sd, hh*8")' label="Capa 1, el ritmo: bombo, caja y hi-hat" />
 
-- **Movimiento contrario**: si la melodía sube, el bajo baja.
-- **Ritmo complementario**: una capa suena donde la otra calla.
-- **Pregunta y respuesta**: la melodía dice algo y otra capa contesta en el hueco.
+**2. El bajo.** Notas graves, de una en una. Casi siempre toca la **fundamental** de cada acorde, que es la nota que le da nombre: Do en el acorde de Do mayor, La en el de La menor. Su trabajo es decirle al oído sobre qué nota se apoya todo.
 
 <Listen client:visible code={`stack(
-  n("0 ~ 2 ~ 4 ~ 5 ~").scale("C4:major").s("piano"),
-  n("~ 7 ~ 6 ~ 5 ~ 4").scale("C2:major").s("sawtooth")
-)`} label="Escuchar dos líneas en movimiento contrario y ritmo complementario" />
+  s("bd*4, ~ sd ~ sd, hh*8"),
+  note("<[c2 c2] [a1 a1] [f1 f1] [g1 g1]>").s("sawtooth").lpf(500)
+)`} label="Ritmo y bajo" />
+
+**3. La armonía.** Son los acordes: varias notas a la vez, en la zona media. Su trabajo es rellenar, como un colchón. Aquí suenan C, Am, F y G (Do mayor, La menor, Fa mayor y Sol mayor).
+
+<Listen client:visible code={`stack(
+  s("bd*4, ~ sd ~ sd, hh*8"),
+  note("<[c2 c2] [a1 a1] [f1 f1] [g1 g1]>").s("sawtooth").lpf(500),
+  chord("<C Am F G>").voicing().s("piano")
+)`} label="Ritmo, bajo y armonía" />
+
+**4. La melodía.** Una línea de notas sueltas, arriba, en la zona aguda. Es lo que alguien cantaría y lo que se te queda en la cabeza.
+
+<Listen client:visible code={`stack(
+  s("bd*4, ~ sd ~ sd, hh*8"),
+  note("<[c2 c2] [a1 a1] [f1 f1] [g1 g1]>").s("sawtooth").lpf(500),
+  chord("<C Am F G>").voicing().s("piano"),
+  n("<[0 2 4 2] [5 4 2 0] [3 5 4 3] [4 ~ 1 ~]>").scale("C5:major").s("piano")
+)`} label="Las cuatro capas: ritmo, bajo, armonía y melodía" />
+
+## Cómo reconocer cada capa
+
+A esos trabajos se los llama **papeles**. La prueba te describe cada capa con palabras y tú dices qué papel cumple. Estas son las pistas:
+
+| Si la descripción dice… | El papel es | Zona |
+|-------------------------|-------------|------|
+| bombo, caja, hi-hat | **Ritmo** (batería) | no tiene notas |
+| notas graves sobre la fundamental de cada acorde | **Bajo** | grave |
+| acordes: sostenidos, arpegiados o solo en los pulsos 2 y 4 | **Armonía** (acordes) | media |
+| una línea de notas sueltas en el registro agudo | **Melodía** | aguda |
+
+Tres cosas que aparecen en las descripciones:
+
+- **Registro** es la zona, de grave a agudo, donde suena algo.
+- **En corcheas** quiere decir ocho golpes seguidos en un compás: una corchea dura medio pulso.
+- Un acorde **sostenido** suena entero y se queda sonando. Un acorde **arpegiado** toca sus notas de una en una.
+
+<Listen client:visible code='chord("<C Am F G>").voicing().s("piano")' label="Acordes sostenidos: uno por compás" />
+
+<Listen client:visible code='chord("<C Am F G>").voicing().arp("0 1 2 1").s("piano")' label="Los mismos acordes arpegiados: cuatro golpes por compás" />
+
+## Falta una, ¿cuál?
+
+Escucha esta banda. Hay tres capas y falta una.
+
+<Listen client:visible code={`stack(
+  s("bd*4, ~ sd ~ sd, hh*8"),
+  chord("<C Am F G>").voicing().s("piano"),
+  n("<[0 2 4 2] [5 4 2 0] [3 5 4 3] [4 ~ 1 ~]>").scale("C5:major").s("piano")
+)`} label="Tres capas: ¿cuál falta?" />
+
+Falta el **bajo**: hay golpes de batería, hay acordes y hay una línea aguda, pero nadie toca notas graves. Sin bajo la música suena delgada, como si le faltara el suelo.
+
+Para responder sin audio, repasa la lista: ¿hay batería?, ¿hay notas graves?, ¿hay acordes?, ¿hay una línea aguda? La que no encuentres es la que falta.
+
+## Cuenta los golpes: la densidad
+
+Cada vez que una capa empieza un sonido, da un **golpe**. La **densidad** de una capa es cuántos golpes da en un compás (un compás es un grupo de cuatro pulsos). La prueba lo escribe "golpes por compás".
+
+<BeatGrid pattern="xxxxxxxx" label="El hi-hat de arriba: 8 golpes por compás" />
+
+<BeatGrid pattern="x.x.x.x." label="El bombo: 4 golpes por compás, uno en cada pulso" />
+
+<BeatGrid pattern="x...x..." label="El bajo de arriba: 2 golpes por compás" />
+
+<BeatGrid pattern="x......." label="Los acordes sostenidos: 1 golpe por compás" />
+
+La capa **más densa** es la que da más golpes por compás. Para encontrarla solo hay que leer el número de cada capa y quedarse con el mayor.
+
+Escucha la misma capa con poca densidad y con mucha:
+
+<Listen client:visible code='note("<c2 c2*8 a1 a1*8>").s("sawtooth").lpf(500)' label="El bajo con 1 golpe por compás y luego con 8" />
+
+## Por qué cada capa va en su zona
+
+**Si dos capas suenan en la misma zona, se tapan.** Escucha la melodía en la misma zona que los acordes, y después una zona más arriba.
+
+<Listen client:visible code={`stack(
+  chord("<C Am C Am>").voicing().s("piano"),
+  n("0 2 4 2 5 4 2 0").scale("<C4:major C4:major C5:major C5:major>").s("piano")
+)`} label="La melodía metida entre los acordes (se pierde) y luego una zona más arriba (se oye clara)" />
+
+**Si todas las capas son densas, el oído no sabe a quién seguir.** Por eso en un buen arreglo suele haber una sola capa muy densa, y las demás dejan sitio.
+
+<Listen client:visible code={`stack(
+  s("hh*8"),
+  note("<c2 a1*8>").s("sawtooth").lpf(500),
+  chord("<C Am>").voicing().struct("<x x*8>").s("piano")
+)`} label="Solo el hi-hat denso (se entiende) y luego todas las capas densas (se amontona)" />
+
+## Tres ejemplos resueltos
+
+**¿Qué papel cumple?** "Un arreglo en Sol mayor — capa 1: acordes arpegiados en el registro medio, 4 golpes por compás · capa 2: hi-hat en corcheas, 8 golpes por compás · capa 3: notas graves sobre la fundamental de cada acorde, 2 golpes por compás. ¿Qué papel cumple la capa 1?"
+
+La pista es "acordes" → **Armonía**. Que estén arpegiados no la convierte en melodía: siguen siendo las notas de un acorde. (Una **corchea** dura medio pulso, así que en un compás caben ocho.)
+
+**¿Qué papel falta?** En ese mismo arreglo hay acordes (armonía), hi-hat (ritmo) y notas graves (bajo). No hay ninguna línea de notas sueltas en el registro agudo → falta la **Melodía**.
+
+**¿Cuál es la más densa? (el caso difícil)** "Capa 1: bombo y caja con silencios, 2 golpes por compás · capa 2: una línea de notas sueltas en el registro agudo, 6 golpes por compás · capa 3: acordes arpegiados en el registro medio, 4 golpes por compás · capa 4: notas graves sobre la fundamental de cada acorde, 3 golpes por compás."
+
+Compara los números: 2, 6, 4 y 3. El mayor es 6 → la **capa 2**. Cuidado: la batería no siempre es la más densa. Cuenta los golpes, no adivines por el instrumento.
+
+<Listen client:visible code={`stack(
+  s("bd ~ sd ~"),
+  n("0 2 4 5 4 2").scale("G4:major").s("piano"),
+  chord("<G Em C D>").voicing().arp("0 1 2 1").s("piano"),
+  note("<g2 e2 c2 d2>").struct("x ~ x x").s("sawtooth").lpf(500)
+)`} label="El tercer ejemplo: la melodía, con 6 golpes por compás, es la capa más densa" />
+
+## Repaso que también entra en la prueba
+
+- **La familia de acordes de una tonalidad mayor**: I mayor, ii menor, iii menor, IV mayor, V mayor, vi menor, vii° disminuido. En Do mayor: C, Dm, Em, F, G, Am, B°.
+- **Leer un ritmo en la cuadrícula**: ocho casillas que se cuentan "1 y 2 y 3 y 4 y"; ● es un golpe y · es un silencio. Escucha, cuenta en voz alta y marca en qué casillas suena.
+
+<BeatGrid pattern="x..x..x." label="Un ritmo de ejemplo: golpes en el 1, en el «y» del 2 y en el 4" />
+
+<Listen client:visible code='s("bd ~ ~ bd ~ ~ bd ~")' label="El ritmo de la cuadrícula de arriba" />
+
+<details>
+  <summary>Para ir más lejos: capas que conversan</summary>
+
+Dos capas se llevan mejor cuando se complementan. Si la melodía sube, el bajo puede bajar. Si una suena, la otra calla y contesta en el hueco, como una pregunta y su respuesta. A esa relación entre líneas que se mueven a la vez se la llama contrapunto.
+</details>
+
+<Callout tone="info" title="En resumen">
+  Un arreglo reparte la música en cuatro papeles: ritmo (la batería), bajo (notas graves sobre la fundamental), armonía (los acordes, en la zona media) y melodía (la línea aguda que se canta). Cada capa va en su zona para no taparse con las otras. La densidad de una capa son sus golpes por compás, y conviene que solo una sea muy densa.
+</Callout>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Reconocer el papel de cada capa de un arreglo, decir qué papel le falta a un arreglo y cuál es la capa más densa, y repasar el campo armónico y el ritmo.
+  Leer la descripción de las capas de un arreglo y decir qué papel cumple una de ellas, qué papel falta de los cuatro, y cuál es la más densa comparando sus golpes por compás. También repasas los acordes de una tonalidad mayor con sus números romanos y elegir la cuadrícula ●/· de un ritmo que escuchas.
 </Callout>
