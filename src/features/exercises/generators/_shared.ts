@@ -34,6 +34,12 @@ export function strudelNote(pitchWithOctave: string): string {
   return Note.simplify(pitchWithOctave).toLowerCase()
 }
 
+// Roots from which the interval lands on a note with at most one accidental:
+// double sharps and double flats are never taught, so they must never be asked.
+export function rootsFor(interval: string): string[] {
+  return notePool('all').filter((root) => !/##|bb/.test(Note.transpose(root, interval)))
+}
+
 export function randomPitch(rng: Rng, pool: string[], minOct: number, maxOct: number): string {
   return `${rng.pick(pool)}${rng.int(minOct, maxOct)}`
 }

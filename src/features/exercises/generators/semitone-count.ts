@@ -1,7 +1,7 @@
 import { Interval, Note } from 'tonal'
 import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
-import { notePool, randomPitch } from './_shared.ts'
+import { randomPitch, rootsFor } from './_shared.ts'
 
 interface Params {
   maxSemitones: number
@@ -17,9 +17,10 @@ export const semitoneCount: Generator<Params> = {
     return { maxSemitones: max }
   },
   generate(params, rng) {
-    const a = randomPitch(rng, notePool('all'), 3, 4)
     const semis = rng.int(1, params.maxSemitones)
-    const b = Note.transpose(a, Interval.fromSemitones(semis))
+    const interval = Interval.fromSemitones(semis)
+    const a = randomPitch(rng, rootsFor(interval), 3, 4)
+    const b = Note.transpose(a, interval)
     const from = Note.midi(a) ?? 0
     const walk = Array.from({ length: semis }, (_, i) => {
       const key = i === semis - 1 ? Note.get(b).pc : Note.get(Note.fromMidiSharps(from + i + 1)).pc

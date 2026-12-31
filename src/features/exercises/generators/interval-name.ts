@@ -2,7 +2,7 @@ import { Interval, Note } from 'tonal'
 import { formatInterval, intervalSteps } from '../../theory/intervals.ts'
 import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
-import { INTERVAL_CATALOG, notePool } from './_shared.ts'
+import { INTERVAL_CATALOG, rootsFor } from './_shared.ts'
 
 interface Params {
   maxInterval: string
@@ -43,7 +43,7 @@ export const intervalName: Generator<Params> = {
   },
   generate(params, rng) {
     const name = rng.pick(candidates(params))
-    const root = `${rng.pick(notePool('all'))}${rng.int(3, 4)}`
+    const root = `${rng.pick(rootsFor(name))}${rng.int(3, 4)}`
     const high = Note.transpose(root, name)
     const dir = params.direction === 'both' ? rng.pick(['up', 'down'] as const) : params.direction
     const [first, second] = dir === 'down' ? [high, root] : [root, high]
