@@ -55,7 +55,7 @@
     {
       "id": "M01-T01",
       "title": "Notas y alteraciones",
-      "goal": "Nombrar cualquier nota en latino y americano, con sostenidos, bemoles y enarmónicos, y ubicarla en teclado y diapasón.",
+      "goal": "Nombrar cualquier tecla o traste con su nombre latino o americano, con ♯ y ♭, y dar el otro nombre de una nota (su enarmónico).",
       "lesson": "m01-t01",
       "skills": ["note-naming"],
       "practice": {
@@ -104,7 +104,7 @@
     {
       "id": "M01-T02",
       "title": "Tonos, semitonos y escala cromática",
-      "goal": "Contar tonos y semitonos en teclado y trastes, y recorrer la escala cromática subiendo con ♯ y bajando con ♭.",
+      "goal": "Distinguir tono y semitono, recorrer la escala cromática y contar los semitonos que hay entre dos notas.",
       "lesson": "m01-t02",
       "skills": ["semitones"],
       "practice": {
@@ -203,7 +203,7 @@
     {
       "id": "M01-T04",
       "title": "Ritmo y métrica",
-      "goal": "Leer figuras, silencios y compases, y reconocer un ritmo de oído.",
+      "goal": "Seguir el pulso, contar ocho pasos «1 y 2 y 3 y 4 y» y reconocer de oído qué dibujo de golpes y silencios suena.",
       "lesson": "m01-t04",
       "skills": ["rhythm-reading"],
       "practice": {

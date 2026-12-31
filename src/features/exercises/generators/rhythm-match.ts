@@ -9,6 +9,15 @@ interface Params {
 // onsets[i] true = hit, false = rest.
 const render = (onsets: boolean[]) => onsets.map((on) => (on ? '●' : '·')).join(' ')
 const pattern = (onsets: boolean[]) => onsets.map((on) => (on ? 'bd' : '~')).join(' ')
+// Where the hits fall, as the lesson counts them: "1 y 2 y 3 y 4 y" for eight steps.
+const counted = (onsets: boolean[]) =>
+  onsets
+    .flatMap((on, i) => {
+      if (!on) return []
+      if (onsets.length !== 8) return [String(i + 1)]
+      return [i % 2 === 0 ? String(i / 2 + 1) : `la «y» del ${(i + 1) / 2}`]
+    })
+    .join(', ')
 
 function randomPattern(rng: Rng, slots: number): boolean[] {
   const onsets = Array.from({ length: slots }, (_, i) => (i === 0 ? true : rng.next() < 0.5))
@@ -57,7 +66,7 @@ export const rhythmMatch: Generator<Params> = {
       input: { kind: 'rhythm', options },
       audio: `s("${pattern(target)}")`,
       answer: { kind: 'choice', index: options.indexOf(correct) },
-      explanation: `El ritmo es ${correct} (● = golpe, · = silencio).`,
+      explanation: `El ritmo es ${correct} (● = golpe, · = silencio). Contando ${slots === 8 ? '«1 y 2 y 3 y 4 y»' : `del 1 al ${slots}`}, los golpes caen en: ${counted(target)}.`,
     }
   },
 }

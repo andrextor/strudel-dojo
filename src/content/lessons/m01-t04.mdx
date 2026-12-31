@@ -3,31 +3,135 @@ topic: M01-T04
 title: Ritmo y métrica
 ---
 import Listen from '../../features/strudel/Listen.tsx'
+import BeatGrid from '../../components/lesson/BeatGrid.tsx'
 import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Cada figura dura la mitad de la anterior: redonda, blanca, negra, corchea, semicorchea. El **compás** agrupa esas figuras en tiempos.
-</Callout>
+Pon una canción que te guste y fíjate en tu pie: se mueve solo, a golpes iguales, como un reloj. Escucha estos cuatro golpes y márcalos con el pie.
 
-## Figuras y silencios
+<Listen client:visible code='s("bd bd bd bd")' label="Cuatro golpes iguales, que se repiten" />
 
-<Staff client:visible abc={'X:1\nM:4/4\nL:1/8\nK:C\nC8 | C4 C4 | C2 C2 C2 C2 | CCCC CCCC |]'} label="Redonda, dos blancas, cuatro negras y ocho corcheas" />
+Eso que marcas con el pie es el **pulso**. El ritmo es lo que pasa encima del pulso: en qué momentos suena algo y en qué momentos hay silencio. En esta lección aprendes a oír un ritmo y a dibujarlo.
 
-El **puntillo** suma la mitad de la figura: una negra con puntillo dura tres corcheas. Cada figura tiene su silencio, que dura lo mismo pero no suena.
+## El pulso: cuatro casillas
 
-## Compases simples y compuestos
+Cuenta en voz alta mientras suena: "1, 2, 3, 4, 1, 2, 3, 4…". Cada número es un pulso. Podemos dibujarlo como cuatro casillas, una por pulso. Un punto gordo (●) quiere decir "aquí suena un golpe".
 
-En un compás **simple** (2/4, 3/4, 4/4) cada tiempo se divide en dos. En uno **compuesto** (6/8, 12/8) cada tiempo se divide en tres. La **síncopa** acentúa una parte débil, y el **tresillo** mete tres notas donde normalmente caben dos.
+<BeatGrid pattern="xxxx" label="Cuatro pulsos, un golpe en cada uno" />
+
+Cada vuelta de cuatro pulsos se llama **compás**: es el grupo que se repite, como cada vuelta de una rueda.
+
+## El silencio también cuenta
+
+Ahora quita el segundo golpe. El pulso no se detiene: tu pie sigue marcando el 2, pero ahí no suena nada. Ese hueco es un **silencio** y se dibuja con un punto pequeño (·).
+
+<BeatGrid pattern="x.xx" label="Golpe, silencio, golpe, golpe" />
+
+<Listen client:visible code='s("bd ~ bd bd")' label="Golpe, silencio, golpe, golpe" />
+
+El silencio dura lo mismo que un golpe. No es "saltarse" una casilla: el tiempo pasa igual.
+
+## Ocho casillas: "1 y 2 y 3 y 4 y"
+
+Cuatro casillas dan para poco. Parte cada pulso por la mitad y tendrás ocho. Se cuentan así: **"1 y 2 y 3 y 4 y"**. Los números siguen cayendo con tu pie; cada "y" cae justo en medio, cuando el pie está en el aire.
+
+<BeatGrid pattern="xxxxxxxx" label="Ocho casillas, todas con golpe: 1 y 2 y 3 y 4 y" />
+
+<Listen client:visible code='s("bd bd bd bd bd bd bd bd")' label="Ocho golpes seguidos: 1 y 2 y 3 y 4 y" />
+
+Si solo suenan los números, vuelves a oír el pulso del principio:
+
+<BeatGrid pattern="x.x.x.x." label="Golpe en 1, 2, 3 y 4; silencio en cada «y»" />
+
+<Listen client:visible code='s("bd ~ bd ~ bd ~ bd ~")' label="Solo en los números: suena igual que los cuatro pulsos" />
+
+## Golpes en el pie y golpes en el aire
+
+Un golpe que cae en un número se siente firme, porque coincide con tu pie. Un golpe que cae en una "y" se siente como un empujón, porque llega cuando el pie está arriba. Escucha el mismo ritmo cambiando un solo golpe de sitio. En los dos ejemplos un platillo marca los cuatro pulsos para que no te pierdas, y el bombo hace el ritmo.
+
+<BeatGrid pattern="x.x.x.x." label="Todos los golpes en los números" />
+
+<Listen client:visible code='s("bd ~ bd ~ bd ~ bd ~, hh ~ hh ~ hh ~ hh ~")' label="Todos los golpes caen con el pie" />
+
+<BeatGrid pattern="x.x..xx." label="El golpe del 3 se ha movido a la «y» del 3" />
+
+<Listen client:visible code='s("bd ~ bd ~ ~ bd bd ~, hh ~ hh ~ hh ~ hh ~")' label="Un golpe se mueve al aire: el ritmo empuja" />
+
+Ese efecto de golpe "en el aire" tiene nombre: **síncopa**. Para la prueba no necesitas la palabra, pero sí oír la diferencia.
+
+## Cómo se hace: del sonido al dibujo
+
+En la práctica y en la prueba oyes un ritmo y eliges, entre cuatro dibujos, el que suena igual. Ten en cuenta dos cosas: **la primera casilla siempre lleva golpe** (ahí está el 1), y los cuatro dibujos se parecen mucho: cada dibujo equivocado se distingue del bueno en **una sola casilla**.
+
+1. **Encuentra el pulso.** Escucha una vez marcando con el pie y contando "1 y 2 y 3 y 4 y". El primer golpe es el 1.
+2. **Escucha otra vez y canta el ritmo** con "pum" en cada golpe, sin dejar de contar por dentro. Fíjate en qué números y en qué "y" dices "pum".
+3. **Compara los dibujos casilla por casilla.** Busca la casilla en que se diferencian y vuelve a escuchar atento solo a ese momento: ¿ahí suena o no suena?
+
+Si te sirve, cuenta también cuántos golpes hay en total. Un dibujo con cinco puntos gordos no puede ser un ritmo de cuatro golpes.
+
+## Tres ejemplos resueltos
+
+**Un ritmo de cuatro casillas.** Escucha:
+
+<Listen client:visible code='s("bd bd ~ bd")' label="Ejemplo 1: ritmo de cuatro casillas" />
+
+Contando "1, 2, 3, 4" dices "pum" en el 1, en el 2 y en el 4. En el 3 hay silencio. El dibujo es:
+
+<BeatGrid pattern="xx.x" label="Golpe en 1, 2 y 4; silencio en 3" />
+
+**Un ritmo de ocho casillas.** Escucha:
+
+<Listen client:visible code='s("bd ~ ~ bd ~ ~ bd ~")' label="Ejemplo 2: ritmo de ocho casillas" />
+
+Son tres golpes. El primero cae en el 1. El segundo no cae con el pie: llega en la "y" del 2. El tercero vuelve a caer con el pie, en el 4. El dibujo es:
+
+<BeatGrid pattern="x..x..x." label="Golpe en 1, en la «y» del 2 y en 4" />
+
+Este ritmo de tres golpes aparece en muchísima música latina y de baile.
+
+**Un caso difícil: dos dibujos casi iguales.** Escucha:
+
+<Listen client:visible code='s("bd bd ~ bd bd ~ bd ~")' label="Ejemplo 3: ¿cuál de los dos dibujos es?" />
+
+Te dan estos dos dibujos. Solo cambia la quinta casilla, que es el 3:
+
+<BeatGrid pattern="xx.xx.x." label="Opción A: en el 3 hay golpe" />
+
+<BeatGrid pattern="xx.x..x." label="Opción B: en el 3 hay silencio" />
+
+Vuelve a escuchar contando y pon toda la atención en el 3. ¿Tu pie cae junto con un golpe? Sí: después del golpe de la "y" del 2 viene otro enseguida, pegado. Es la **opción A**. Así suena la opción B, para que compares:
+
+<Listen client:visible code='s("bd bd ~ bd ~ ~ bd ~")' label="La opción B: sin golpe en el 3" />
+
+## Los nombres de las duraciones
+
+Cuando el ritmo se escribe en partitura, cada duración tiene un nombre. Todos salen de las casillas que ya conoces:
+
+| Nombre | Cuánto dura | Casillas de las ocho |
+|--------|-------------|----------------------|
+| Redonda | 4 pulsos | 8 |
+| Blanca | 2 pulsos | 4 |
+| Negra | 1 pulso | 2 |
+| Corchea | medio pulso | 1 |
+
+Cada una dura la mitad de la anterior. Y cada una tiene su silencio, que dura lo mismo pero no suena.
+
+<Staff client:visible abc={'X:1\nM:4/4\nL:1/8\nK:C\nC8 | C4 C4 | C2 C2 C2 C2 | CCCC CCCC |]'} label="Cuatro compases: una redonda, dos blancas, cuatro negras y ocho corcheas" />
+
+Los dos números del principio del pentagrama (4/4) dicen cómo es el compás: el de arriba, cuántos pulsos tiene; el de abajo, que cada pulso es una negra.
 
 <details>
-  <summary>¿Cómo suena un 6/8?</summary>
+  <summary>Para ir más lejos: compases de tres</summary>
 
-Seis corcheas agrupadas de a tres: dos tiempos fuertes por compás.
+No toda la música va de cuatro en cuatro. Un vals se cuenta "1, 2, 3": es un compás de 3/4. Y en un compás de 6/8 hay dos pulsos, pero cada pulso se parte en tres en vez de en dos, así que se cuentan seis golpecitos: "**1** 2 3 **4** 5 6".
 
-<Listen client:visible code='s("[bd hh hh] [sd hh hh]")' label="Escuchar un compás de 6/8" />
+<Listen client:visible code='s("[bd hh hh] [sd hh hh]")' label="Un compás de 6/8: dos pulsos partidos en tres" />
 </details>
 
+<Callout tone="info" title="En resumen">
+  El pulso es lo que marcas con el pie. Un compás de cuatro pulsos se parte en ocho casillas que se cuentan "1 y 2 y 3 y 4 y". Un ritmo es decidir en qué casillas hay golpe (●) y en cuáles silencio (·). Los golpes en los números caen con el pie; los de las "y", en el aire.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Escuchar un ritmo de 8 pasos y elegir el dibujo que suena igual (`●` es golpe, `·` es silencio).
+  Escuchar un ritmo de ocho casillas y elegir, entre cuatro dibujos de ● y ·, el que suena igual. Los dibujos se diferencian en una sola casilla, así que cuenta "1 y 2 y 3 y 4 y" mientras escuchas.
 </Callout>
