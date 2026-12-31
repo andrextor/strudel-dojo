@@ -110,14 +110,14 @@ const EXERCISES: Exercise[] = [
   {
     id: 'qualities',
     kind: 'chords',
-    label: 'Las cuatro calidades',
+    label: 'Los cuatro tipos',
     entry: fixed('ear-chord', { qualities: ['major', 'minor', 'diminished', 'augmented'] }),
     open: topicPassed('M03-T01'),
   },
   {
     id: 'inversions',
     kind: 'chords',
-    label: 'Las cuatro calidades, con inversiones',
+    label: 'Los cuatro tipos, con inversiones',
     entry: fixed('ear-chord', {
       qualities: ['major', 'minor', 'diminished', 'augmented'],
       inversions: true,

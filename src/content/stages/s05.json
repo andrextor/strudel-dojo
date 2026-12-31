@@ -48,7 +48,7 @@
         },
         {
           "id": "M03-T01-K3",
-          "title": "Las cuatro calidades",
+          "title": "Los cuatro tipos de acorde",
           "brief": "Con `chord` y `voicing`, toca sobre Re las cuatro tríadas, una por ciclo: mayor, menor, disminuida y aumentada.",
           "starter": "chord(\"<D Dm>\").voicing().s(\"piano\")",
           "solution": "chord(\"<D Dm Do Daug>\").voicing().s(\"piano\")",
