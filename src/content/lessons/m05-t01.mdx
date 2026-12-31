@@ -7,38 +7,142 @@ import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  **Transportar** (*transpose*) es mover todas las notas de una melodía o de un acorde el mismo intervalo. La melodía suena igual, solo más aguda o más grave. Para escribirla bien, cada nota sube el mismo número de semitonos **y** el mismo número de letras.
+Vas a cantar "Cumpleaños feliz" y te queda muy grave. ¿Qué haces? La empiezas un poco más arriba, y todo el mundo la reconoce igual. Escúchala dos veces: primero empezando en Sol y después empezando en La.
+
+<Listen client:visible code='note("<[[g4 g4] a4 g4 c5 b4 ~] [[a4 a4] b4 a4 d5 c#5 ~]>").s("piano")' label="Cumpleaños feliz empezando en Sol y luego empezando en La" />
+
+Es la misma canción. Lo que hiciste fue subirla entera, como si todas las notas se montaran juntas en un ascensor. Eso se llama **transportar**: tocar la misma música empezando en otra nota.
+
+## Por qué sigue sonando igual
+
+Una melodía no es una lista de notas: es una lista de **distancias** entre notas. Si todas suben lo mismo, las distancias no cambian y la melodía se reconoce.
+
+Esta melodía está en Do mayor: Do, Fa, Si, Do. Súbela para que empiece en Sol.
+
+<Staff client:visible abc={'X:1\nL:1/4\nK:C\nC F B c || G c ^f g |]'} label="La melodía en Do mayor y la misma melodía empezando en Sol" />
+
+<Listen client:visible code='note("<[c4 f4 b4 c5] [g4 c5 f#5 g5]>").s("piano")' label="Do Fa Si Do y luego Sol Do Fa♯ Sol: la misma melodía más arriba" />
+
+Fíjate en la tercera nota: el Si se convirtió en **Fa♯**, no en Fa. Escucha qué pasa si pones Fa:
+
+<Listen client:visible code='note("<[g4 c5 f#5 g5] [g4 c5 f5 g5]>").s("piano")' label="Bien transportada (con Fa♯) y mal transportada (con Fa)" />
+
+Con Fa la melodía se deforma, porque esa nota subió menos que las demás. Se quedó atrás en el ascensor.
+
+## La distancia tiene nombre: el intervalo
+
+La distancia entre dos notas se llama **intervalo**. Recuerda cómo se mide, con dos cuentas:
+
+- **Cuántos nombres de nota abarca.** De Do a Sol pisas Do, Re, Mi, Fa, Sol: cinco nombres, así que es una quinta. Cada nombre cuenta una vez, lleve ♯, ♭ o nada.
+- **Cuántos semitonos hay.** Un semitono es ir a la tecla de al lado, blanca o negra. De Do a Sol hay 7.
+
+<Keyboard low="C4" high="B4" count={["C4", "G4"]} label="De Do a Sol: 7 semitonos. La de salida es el cero" />
+
+En la prueba te piden subir una melodía uno de estos seis intervalos:
+
+| Intervalo | Forma corta | Nombres de nota | Semitonos | Desde Do llegas a |
+|-----------|-------------|-----------------|-----------|-------------------|
+| segunda mayor | 2M | 2 | 2 | Re |
+| tercera menor | 3m | 3 | 3 | Mi♭ |
+| tercera mayor | 3M | 3 | 4 | Mi |
+| cuarta justa | 4J | 4 | 5 | Fa |
+| quinta justa | 5J | 5 | 7 | Sol |
+| sexta mayor | 6M | 6 | 9 | La |
+
+"Mayor" es la versión grande y "menor" la pequeña, con un semitono menos. "Justa" quiere decir exacta: la cuarta y la quinta tienen un solo tamaño normal.
+
+<Listen client:visible code='note("c4 d4 ~ c4 eb4 ~ c4 e4 ~ c4 f4 ~ c4 g4 ~ c4 a4 ~").s("piano")' label="Los seis intervalos desde Do: 2M, 3m, 3M, 4J, 5J y 6M" />
+
+En el ejemplo de arriba, cada nota subió una quinta justa. Compruébalo con el Si: Si, Do, Re, Mi, Fa son cinco nombres, así que la nota nueva se llama Fa. De Si a Fa solo hay 6 semitonos y hacen falta 7: por eso es Fa♯.
+
+<Keyboard low="C4" high="B5" count={["B4", "F#5"]} label="De Si a Fa♯: 7 semitonos, igual que de Do a Sol" />
+
+## Cómo se hace
+
+Contar semitonos nota por nota es lento. Hay un atajo: la melodía está hecha con las notas de una escala, y al transportarla queda hecha con las notas de **otra escala**. Si sabes cuál, ella te dice qué notas llevan ♯ o ♭.
+
+1. **Mueve la primera nota.** Cuenta los nombres y los semitonos del intervalo. La nota a la que llegas es la casa de la tonalidad nueva.
+2. **Recuerda qué notas llevan ♯ o ♭ en esa tonalidad** (su armadura). Abajo tienes la lista.
+3. **Sube las demás notas el mismo número de nombres.** Para una quinta, cuenta cinco: Fa → Fa, Sol, La, Si, **Do**.
+4. **Ponle a cada nota la alteración de la tonalidad nueva.** Si en esa tonalidad el Fa es Fa♯, escribe Fa♯.
+
+| Tonalidad mayor | Notas con ♯ | | Tonalidad mayor | Notas con ♭ |
+|-----------------|-------------|---|-----------------|-------------|
+| Do | ninguna | | Fa | Si♭ |
+| Sol | Fa♯ | | Si♭ | Si♭ Mi♭ |
+| Re | Fa♯ Do♯ | | Mi♭ | Si♭ Mi♭ La♭ |
+| La | Fa♯ Do♯ Sol♯ | | La♭ | Si♭ Mi♭ La♭ Re♭ |
+| Mi | Fa♯ Do♯ Sol♯ Re♯ | | Re♭ | Si♭ Mi♭ La♭ Re♭ Sol♭ |
+| Si | Fa♯ Do♯ Sol♯ Re♯ La♯ | | Sol♭ | Si♭ Mi♭ La♭ Re♭ Sol♭ Do♭ |
+| Fa♯ | Fa♯ Do♯ Sol♯ Re♯ La♯ Mi♯ | | | |
+
+## Tres ejemplos resueltos
+
+**Do mayor, una quinta justa arriba: Do Mi Sol Re.**
+
+1. Do sube una quinta justa: Do, Re, Mi, Fa, **Sol**. La tonalidad nueva es Sol mayor.
+2. Sol mayor lleva Fa♯.
+3. Cinco nombres desde cada nota: Mi → Si, Sol → Re, Re → La.
+4. Ninguna de esas es Fa, así que no hay nada que alterar: **Sol Si Re La**.
+
+**Fa mayor, una segunda mayor arriba: Fa La Si♭ Mi.**
+
+1. Fa sube una segunda mayor: Fa, **Sol** (2 semitonos). La tonalidad nueva es Sol mayor.
+2. Sol mayor lleva Fa♯ y ningún bemol.
+3. Dos nombres desde cada nota: La → Si, Si → Do, Mi → Fa.
+4. El Fa es Fa♯ en Sol mayor: **Sol Si Do Fa♯**. El Si♭ se convirtió en un Do sin alteración, y el Mi en Fa♯.
+
+<Listen client:visible code='note("<[f4 a4 bb4 e4] [g4 b4 c5 f#4]>").s("piano")' label="Fa La Si♭ Mi y, una segunda mayor arriba, Sol Si Do Fa♯" />
+
+**Re mayor, una sexta mayor arriba: Re Fa♯ La Do♯.** Este es de los difíciles.
+
+1. Re sube una sexta mayor: Re, Mi, Fa, Sol, La, **Si** (9 semitonos). La tonalidad nueva es Si mayor.
+2. Si mayor lleva cinco sostenidos: Fa♯, Do♯, Sol♯, Re♯ y La♯.
+3. Seis nombres desde cada nota: Fa → Re, La → Fa, Do → La.
+4. En Si mayor, Re es Re♯, Fa es Fa♯ y La es La♯: **Si Re♯ Fa♯ La♯**.
+
+<Listen client:visible code='note("<[d4 f#4 a4 c#5] [b4 d#5 f#5 a#5]>").s("piano")' label="Re Fa♯ La Do♯ y, una sexta mayor arriba, Si Re♯ Fa♯ La♯" />
+
+<Callout tone="warning" title="A veces los ♯ desaparecen">
+  La mayor subido una tercera menor es Do mayor, que no tiene alteraciones: La Do♯ Mi Sol♯ se vuelve Do Mi Sol Si. No arrastres los ♯ de la melodía vieja: manda la tonalidad nueva.
 </Callout>
 
-## La misma melodía, más arriba
+## Los acordes también viajan
 
-Esta melodía está en Do mayor. Si la subes una quinta justa, pasa a Sol mayor:
+Un acorde se transporta igual, nota por nota, y no cambia de tipo: uno mayor sigue siendo mayor y uno menor sigue siendo menor.
 
-<Staff client:visible abc={'X:1\nL:1/4\nK:C\nC E G E | F D B, C || G B d B | c A ^F G |]'} label="La melodía en Do mayor y la misma melodía una quinta justa arriba" />
+- Do mayor es Do, Mi, Sol. Una cuarta justa arriba es Fa mayor: **Fa, La, Do**.
+- Re menor es Re, Fa, La. Una segunda mayor arriba es Mi menor: **Mi, Sol, Si**.
 
-<Listen client:visible code='note("<[c4 e4 g4 e4] [f4 d4 b3 c4] [g4 b4 d5 b4] [c5 a4 f#4 g4]>").s("piano")' label="Escuchar la melodía en Do y luego una quinta arriba" />
+<Listen client:visible code='note("<[c3,e3,g3] [f3,a3,c4] [d3,f3,a3] [e3,g3,b3]>").s("piano")' label="Do mayor y Fa mayor; Re menor y Mi menor" />
 
-Cada nota subió **7 semitonos** y **5 letras**, contando la de partida (Do→Sol, Mi→Si, Fa→Do, Si→Fa♯). Por eso el Si se vuelve Fa♯ y no Sol♭: de Si a Sol♭ también hay 7 semitonos, pero se cuentan 6 letras (Si Do Re Mi Fa Sol): eso es una sexta disminuida, no una quinta.
+Si te piden las notas de un acorde suelto, recuerda la receta: toma la nota que le da nombre, salta un nombre y salta otro (Re, Fa, La). En el acorde **mayor** hay 4 semitonos de la primera a la segunda nota y 3 de la segunda a la tercera; en el **menor** es al revés, 3 y 4.
 
-<Keyboard low="C4" high="B5" highlight={["G4", "B4", "D5", "F#5"]} labels="name" label="Sol, Si, Re y Fa♯: notas de la melodía transportada a Sol mayor" />
+## Repaso: nombrar un intervalo
 
-## Regla para no fallar el deletreo
+La prueba también te pide ponerle nombre a un intervalo, subiendo o bajando. Son las mismas dos cuentas.
 
-1. Cuenta las letras del intervalo: una tercera avanza 3 letras (Do→Mi), una quinta, 5 (Do→Sol).
-2. Ajusta la alteración para que los semitonos cuadren.
-3. Hazlo con la primera nota: te dice la nueva tonalidad. Las demás siguen la armadura de esa tonalidad.
+- **De Re a Si.** Re, Mi, Fa, Sol, La, Si: seis nombres, una sexta. Hay 9 semitonos: **sexta mayor**.
+- **De La bajando a Re.** La, Sol, Fa, Mi, Re: cinco nombres, una quinta. Hay 7 semitonos: **quinta justa**.
 
-Así, Re–Sol–Do♯–La subido una tercera mayor queda **Fa♯–Si–Mi♯–Do♯**: Mi♯ y no Fa, porque Do♯ más una tercera es una letra Mi.
+## Para ir más lejos
 
-Los acordes se transportan igual: Do mayor (C E G) subido una cuarta justa es Fa mayor (F A C).
+<details>
+  <summary>Cuando aparece una nota rara: Mi♯</summary>
+
+Sube Re Sol Do♯ La (en Re mayor) una tercera mayor. Re sube a Fa♯, así que la tonalidad nueva es Fa♯ mayor, que lleva seis sostenidos. El Do♯ sube tres nombres: Do, Re, **Mi**. En Fa♯ mayor el Mi es Mi♯, que es la misma tecla que Fa. Se escribe Mi♯ y no Fa porque una tercera siempre abarca tres nombres. Resultado: Fa♯ Si Mi♯ Do♯.
+</details>
 
 <details>
   <summary>¿Y si transporto hacia abajo?</summary>
 
-Bajar una cuarta justa da las mismas notas que subir una quinta justa, una octava más abajo: Do→Sol en los dos casos. Elige la dirección que deje la melodía en un registro cómodo.
+Bajar una cuarta justa da las mismas notas que subir una quinta justa, una octava más grave: desde Do llegas a Sol en los dos casos. Elige el sentido que deje la melodía en una altura cómoda.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Transportar es tocar la misma música empezando en otra nota. Todas las notas suben el mismo intervalo: el mismo número de nombres y de semitonos. El atajo es mover la primera nota, ver a qué tonalidad llegas y usar las notas de esa tonalidad.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Transportar una melodía corta por un intervalo ascendente (2.ª, 3.ª, 4.ª, 5.ª o 6.ª) y escribir sus notas en orden con el deletreo correcto, y repasar intervalos y tríadas.
+  Subir una melodía de cuatro notas una 2.ª mayor, 3.ª menor, 3.ª mayor, 4.ª justa, 5.ª justa o 6.ª mayor y escribir sus notas en orden, con el ♯ o ♭ que toque. También nombrar intervalos hasta la octava, subiendo y bajando, y escribir las notas de acordes mayores y menores.
 </Callout>
