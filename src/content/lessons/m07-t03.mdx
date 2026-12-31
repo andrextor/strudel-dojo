@@ -6,46 +6,109 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Las **tensiones** (*tensions*) son las notas que siguen apilando terceras encima de la séptima: **9, 11 y 13**. Salen de la escala de la tonalidad. Una regla simple decide cuáles usar: **si una tensión queda medio tono encima de una nota del acorde, es evitada** (*avoid note*); las demás están **disponibles**.
+Escucha el mismo acorde dos veces. Cada vez lleva una nota de adorno distinta encima.
+
+<Listen client:visible code='note("<[c3,e3,g3,b3,d4] [c3,e3,g3,b3,f4]>").s("piano")' label="El mismo acorde con un Re encima y luego con un Fa encima" />
+
+La primera vez el adorno le da brillo al acorde. La segunda, lo ensucia: algo roza. Las dos notas son de la misma escala, y aun así una funciona y la otra no. Esta lección te enseña a saber cuál es cuál sin tener que probarlas todas.
+
+## De dónde salen: las notas que te saltaste
+
+El acorde era Cmaj7 (Do mayor séptima): Do, Mi, Sol, Si. Lo armaste tocando una nota sí y una no, así que usaste cuatro de las siete notas de la escala de Do mayor. Sobran tres, las que te saltaste: **Re, Fa y La**.
+
+Esas tres son las **notas de color**: notas que se añaden encima del acorde para darle color. Los libros las llaman *tensiones*. Como se tocan arriba, por encima del acorde, se numeran siguiendo la cuenta más allá de la octava:
+
+- Re es la nota 2 desde Do; una octava más arriba es la **9**.
+- Fa es la nota 4; una octava más arriba es la **11**.
+- La es la nota 6; una octava más arriba es la **13**.
+
+<Keyboard low="C4" high="B5" highlight={["C4", "E4", "G4", "B4"]} compare={["D5", "F5", "A5"]} labels="name" label="Cmaj7 (Do, Mi, Sol, Si) y, en otro color, sus tres notas de color: Re (9), Fa (11) y La (13)" />
+
+Fíjate en dónde cae cada una si la bajas a su sitio en la escala: siempre queda **justo encima de una nota del acorde**.
+
+| Nota de color | Es la nota de la escala que sigue a… |
+|---------------|--------------------------------------|
+| 9 | la fundamental (la nota que da nombre al acorde) |
+| 11 | la 3.ª |
+| 13 | la 5.ª |
+
+<Listen client:visible code='note("<[c3,e3,g3,b3] [c3,e3,g3,b3,d4] [c3,e3,g3,b3,d4,a4]>").s("piano")' label="Cmaj7 solo, con la 9 (Re) y con la 9 y la 13 (Re y La)" />
+
+## La regla: si queda pegada por arriba, choca
+
+Mira cada nota de color y la nota del acorde que tiene justo debajo, y cuenta los semitonos entre ellas (un semitono es la tecla de al lado, blanca o negra).
+
+- Si hay **dos semitonos**, la nota **da color**. En los ejercicios se dice que está **disponible**.
+- Si hay **un semitono**, la nota **choca**. En los ejercicios se dice que es **evitada**: se evita porque choca.
+
+En Cmaj7: Re está dos semitonos encima de Do, así que da color. La está dos semitonos encima de Sol: da color. Pero Fa está pegada a Mi, a un solo semitono: choca.
+
+<Keyboard low="C4" high="B4" highlight={["E4"]} compare={["F4"]} labels="name" label="Fa queda pegada a Mi, la 3.ª de Cmaj7: entre las dos no hay ninguna tecla" />
+
+¿Por qué molesta tanto? Escucha las dos parejas solas, sin el resto del acorde.
+
+<Listen client:visible code='note("<[c3,d4] [e3,f4]>").s("piano")' label="Do con Re encima (limpio) y Mi con Fa encima (áspero)" />
+
+Dos notas a un semitono, con la de color arriba, forman el roce más áspero que hay. Y ese roce tapa justo a la nota del acorde que tiene debajo: el Fa pelea con el Mi, que es la nota que dice que el acorde es mayor.
+
+La regla solo mira **hacia arriba**. Si la nota de color queda un semitono *debajo* de una nota del acorde, no pasa nada: es el mismo roce suave que ya tiene el propio Cmaj7 entre su Si y el Do.
+
+## Cómo se hace
+
+1. **Escribe las cuatro notas del acorde.**
+2. **Rellena los huecos con la escala de la tonalidad**: la nota que sigue a la fundamental es la 9, la que sigue a la 3.ª es la 11 y la que sigue a la 5.ª es la 13.
+3. **Cuenta los semitonos** de cada una hasta la nota del acorde que tiene debajo. Uno: choca (evitada). Dos: da color (disponible).
+
+Las notas de color salen de la escala **de la tonalidad**, no de la escala del acorde. Por eso el mismo acorde puede tener respuestas distintas en dos tonalidades, como verás en el tercer ejemplo.
+
+## Cuatro ejemplos resueltos
+
+**Am7, el ii de Sol mayor.** Acorde: La, Do, Mi, Sol. Escala de Sol mayor: Sol, La, Si, Do, Re, Mi, Fa♯. La 9 es Si (dos semitonos sobre La). La 11 es Re (dos sobre Do). La 13 es Fa♯ (dos sobre Mi). Ninguna queda pegada: **las tres están disponibles**.
+
+**C7, el V de Fa mayor.** Acorde: Do, Mi, Sol, Si♭. Escala de Fa mayor: Fa, Sol, La, Si♭, Do, Re, Mi. La 9 es Re (dos sobre Do): da color. La 11 es Fa (uno sobre Mi): **choca**. La 13 es La (dos sobre Sol): da color. Disponibles: **9 y 13**.
+
+<Listen client:visible code='note("<[c3,e3,g3,bb3,d4] [c3,e3,g3,bb3,f4]>").s("piano")' label="C7 con la 9 (Re, da color) y con la 11 (Fa, choca)" />
+
+**Cmaj7 en dos tonalidades.** Como I de Do mayor, su 11 es Fa y choca con Mi. Como IV de Sol mayor, la escala tiene Fa♯: su 11 es Fa♯, que está a dos semitonos de Mi, y **está disponible**.
+
+<Keyboard low="C4" high="B4" highlight={["E4"]} compare={["F#4"]} labels="name" label="En Sol mayor la 11 de Cmaj7 es Fa♯: ya no está pegada a Mi" />
+
+<Listen client:visible code='note("<[c3,e3,g3,b3,f4] [c3,e3,g3,b3,f#4]>").s("piano")' label="Cmaj7 con Fa (choca) y con Fa♯ (da color)" />
+
+**F♯m7, el iii de Re mayor.** Acorde: Fa♯, La, Do♯, Mi. Escala de Re mayor: Re, Mi, Fa♯, Sol, La, Si, Do♯. La 9 es Sol (uno sobre Fa♯): **choca**. La 11 es Si (dos sobre La): da color. La 13 es Re (uno sobre Do♯): **choca**. Disponible: **solo la 11**.
+
+## El resultado en cada grado
+
+Como todas las escalas mayores tienen la misma forma, el resultado depende solo del grado (el puesto del acorde en la familia de la tonalidad). En Do mayor:
+
+| Grado | Acorde | 9 | 11 | 13 | Disponibles |
+|-------|--------|---|----|----|-------------|
+| I | Cmaj7 | Re | Fa, choca con Mi | La | 9 y 13 |
+| ii | Dm7 | Mi | Sol | Si | 9, 11 y 13 |
+| iii | Em7 | Fa, choca con Mi | La | Do, choca con Si | 11 |
+| IV | Fmaj7 | Sol | Si | Re | 9, 11 y 13 |
+| V | G7 | La | Do, choca con Si | Mi | 9 y 13 |
+| vi | Am7 | Si | Re | Fa, choca con Mi | 9 y 11 |
+| vii | Bø7 | Do, choca con Si | Mi | Sol | 11 y 13 |
+
+En Do mayor todos los choques vienen de las dos parejas de teclas blancas sin negra en medio: **Mi–Fa y Si–Do**. En cualquier otra tonalidad son las parejas de grados 3–4 y 7–1 de su escala.
+
+<Callout tone="warning" title="La 11 del IV es especial">
+  En el IV (Fmaj7 en Do mayor), la 11 que da la escala es Si. Está a 6 semitonos de Fa, uno más que una 11 normal, que sería Si♭. Por eso los libros la escriben **♯11**, que se lee "once sostenida". En los ejercicios aparece simplemente como "11 (Si)", porque es la nota que da la escala, y la respuesta es la misma: está disponible.
 </Callout>
 
-## 9, 11 y 13
-
-Sigue apilando terceras sobre Cmaj7 (Do Mi Sol Si): **Re, Fa, La**. Son la 2.ª, la 4.ª y la 6.ª, pero una octava más arriba, por eso se llaman **9, 11 y 13** (2 + 7, 4 + 7, 6 + 7).
-
-<Keyboard low="C4" high="B5" highlight={["C4", "E4", "G4", "B4", "D5", "A5"]} labels="name" label="Cmaj7 con 9 (Re) y 13 (La): las tensiones disponibles" />
-
-<Listen client:visible code='note("<[c3,e3,g3,b3] [c3,e3,g3,b3,d4] [c3,e3,g3,b3,d4,a4]>").s("piano")' label="Escuchar Cmaj7, Cmaj9 y Cmaj13" />
-
-## La regla de la avoid note
-
-Una tensión medio tono encima de una nota del acorde forma con ella una **9.ª menor**, el choque más áspero: tapa la nota del acorde y cambia su función. En esta lección usamos solo esa regla, con las tensiones que da la escala mayor.
-
-Sobre Cmaj7, la 11 (Fa) queda medio tono encima de Mi (la 3.ª): **evitada**. La 9 (Re) y la 13 (La) no rozan a nadie: **disponibles**.
-
-<Listen client:visible code='note("<[c3,e3,g3,b3,d4] [c3,e3,g3,b3,f4]>").s("piano")' label="Escuchar Cmaj7 con la 9 (disponible) y con la 11 (evitada)" />
-
-En Do mayor queda así:
-
-| Acorde | 9 | 11 | 13 | Disponibles |
-|--------|---|----|----|-------------|
-| Cmaj7 (I) | Re | Fa ✗ (sobre Mi) | La | 9, 13 |
-| Dm7 (ii) | Mi | Sol | Si | 9, 11, 13 |
-| Em7 (iii) | Fa ✗ (sobre Mi) | La | Do ✗ (sobre Si) | 11 |
-| Fmaj7 (IV) | Sol | Si | Re | 9, 11, 13 |
-| G7 (V) | La | Do ✗ (sobre Si) | Mi | 9, 13 |
-| Am7 (vi) | Si | Re | Fa ✗ (sobre Mi) | 9, 11 |
-| Bø7 (vii) | Do ✗ (sobre Si) | Mi | Sol | 11, 13 |
-
-El patrón es el mismo en cualquier tonalidad mayor, porque depende de los grados.
+<Listen client:visible code='note("<[f3,a3,c4,e4] [f3,a3,c4,e4,b4]>").s("piano")' label="Fmaj7 solo y con su 11 de la escala, Si" />
 
 <details>
-  <summary>¿Y la 13 de Dm7?</summary>
+  <summary>Para ir más lejos: la 13 de Dm7</summary>
 
-Con esta regla, Si sobre Dm7 está disponible: no queda medio tono encima de ninguna nota de Re–Fa–La–Do. Algunos métodos la evitan porque Fa y Si forman un tritono que suena a dominante. Aquí usamos solo la regla del medio tono, para que sea una sola idea fácil de aplicar.
+Con la regla del semitono, Si sobre Dm7 está disponible: no queda pegada a ninguna nota de Re, Fa, La, Do. Algunos métodos de jazz la evitan de todos modos, porque Fa y Si juntas forman el tritono que hace sonar al acorde como un G7. Aquí usamos una sola regla, la del semitono, y con ella la 13 de Dm7 da color.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Las notas de color (9, 11 y 13) son las tres notas de la escala que el acorde se saltó: la que sigue a la fundamental, la que sigue a la 3.ª y la que sigue a la 5.ª. Si una queda a un semitono por encima de la nota del acorde que tiene debajo, choca (evitada); si queda a dos, da color (disponible). Salen de la escala de la tonalidad, así que el mismo acorde puede cambiar de respuesta al cambiar de tonalidad.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Decir qué tensiones (9, 11, 13) están disponibles o son evitadas sobre cada acorde de séptima de una tonalidad mayor, con la regla del medio tono, nombrar acordes del campo armónico y repasar intervalos y tríadas.
+  Decir si la 9, la 11 o la 13 de un acorde de séptima está disponible o es evitada, y elegir el grupo completo de las disponibles, en cualquier tonalidad mayor. También repasas qué acorde de séptima hay en cada grado, nombrar intervalos y escribir tríadas.
 </Callout>

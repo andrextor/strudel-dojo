@@ -6,30 +6,106 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Si apilas **cuatro** notas por terceras sobre cada grado de la escala mayor, salen siete acordes de séptima: **Imaj7 iim7 iiim7 IVmaj7 V7 vim7 viiø7**. El patrón es el mismo en todas las tonalidades mayores, y solo el V es de dominante.
+Escucha la misma vuelta de cuatro acordes dos veces. La primera con acordes de tres notas; la segunda, con una nota más en cada uno.
+
+<Listen client:visible code='note("<[c3,e3,g3] [a2,c3,e3] [d3,f3,a3] [g2,b2,d3]>").s("piano")' label="Con tres notas por acorde" />
+
+<Listen client:visible code='note("<[c3,e3,g3,b3] [a2,c3,e3,g3] [d3,f3,a3,c4] [g2,b2,d3,f3]>").s("piano")' label="La misma vuelta con cuatro notas por acorde" />
+
+Es la misma música, pero la segunda vez suena más elegante. Cada acorde de la familia **se puso sombrero**: su cuarta nota, la séptima. Esta lección te dice qué sombrero le toca a cada uno.
+
+## La familia, ahora con cuatro notas
+
+El **campo armónico** de una tonalidad es su familia de acordes: los siete acordes que salen usando solo las notas de su escala, uno sobre cada nota. A cada puesto de la escala se le llama **grado** (el número de la nota dentro de la escala: 1, 2, 3…) y se escribe con números romanos.
+
+Para armarlos en Do mayor solo usas teclas blancas. Sobre cada nota tocas "una sí, una no" hasta tener cuatro: desde Re salen Re, Fa, La y Do.
+
+<Keyboard low="C4" high="B5" highlight={["D4", "F4", "A4", "C5"]} labels="name" label="Sobre Re, una tecla blanca sí y una no: Re, Fa, La y Do. Es Dm7" />
+
+Si haces lo mismo desde las siete notas, y mides cada acorde como en la lección anterior, sale esto:
+
+| Grado | I | ii | iii | IV | V | vi | vii |
+|-------|---|----|-----|----|---|----|-----|
+| Acorde | Cmaj7 | Dm7 | Em7 | Fmaj7 | G7 | Am7 | Bø7 |
+| Notas | Do Mi Sol Si | Re Fa La Do | Mi Sol Si Re | Fa La Do Mi | Sol Si Re Fa | La Do Mi Sol | Si Re Fa La |
+
+<Listen client:visible code='note("<[c3,e3,g3,b3] [d3,f3,a3,c4] [e3,g3,b3,d4] [f3,a3,c4,e4] [g3,b3,d4,f4] [a3,c4,e4,g4] [b3,d4,f4,a4]>").s("piano")' label="Los siete acordes de séptima de Do mayor, del I al vii" />
+
+Recuerda cómo se leen los nombres cortos: Cmaj7 es "Do mayor séptima", Dm7 es "Re menor séptima", G7 es "Sol séptima" y Bø7 es "Si semidisminuido".
+
+## El patrón: cuatro grupos
+
+No salieron tipos al azar. El orden es siempre el mismo, en cualquier tonalidad mayor, porque todas las escalas mayores tienen la misma forma.
+
+| Grados | Tipo | Para recordarlo |
+|--------|------|-----------------|
+| I y IV | maj7 | los dos mayores tranquilos |
+| ii, iii y vi | m7 | los tres menores |
+| V | 7 | el único 7 de la familia |
+| vii | ø7 | el único semidisminuido |
+
+Con el tipo pegado al número romano se escribe **Imaj7, iim7, iiim7, IVmaj7, V7, vim7, viiø7**. Se lee "primero mayor séptima, segundo menor séptima…, quinto séptima…, séptimo semidisminuido". Los romanos en mayúscula son acordes con tríada mayor; los que van en minúscula, con tríada menor o disminuida.
+
+Si ya te sabes las tríadas de la familia (mayor, menor, menor, mayor, mayor, menor, disminuida), solo hay una novedad: **I, IV y V son los tres mayores, pero el V lleva un sombrero distinto**.
+
+## Por qué el V es especial
+
+Escucha el V de Do yendo a casa, primero sin sombrero y luego con él.
+
+<Listen client:visible code='note("<[g2,b2,d3] [c3,e3,g3] [g2,b2,d3,f3] [c3,e3,g3]>").s("piano")' label="G → C y luego G7 → C" />
+
+Con el Fa encima, el acorde pide volver a casa con más fuerza. La razón está en dos de sus notas: **Si y Fa**. Están a 6 semitonos, justo media octava. Esa distancia se llama **tritono** y es la más inquieta que hay. Además, las dos tienen adónde ir a un semitono: Si sube a Do y Fa baja a Mi.
+
+<Listen client:visible code='note("<[b3,f4] [c4,e4]>").s("piano")' label="Si y Fa solas, y adónde quieren ir: Do y Mi" />
+
+En toda la familia, solo el V junta una tríada mayor con una séptima menor, y por eso solo él tiene ese tritono entre su 3.ª y su 7.ª. Al V7 se le llama **dominante**: el acorde que más empuja hacia casa.
+
+## Cómo se hace
+
+**Del grado al acorde** ("en Sol mayor, ¿qué acorde hay sobre el grado IV?"):
+
+1. **Escribe la escala mayor** de la tonalidad.
+2. **Cuenta hasta el grado.** Esa nota es la fundamental del acorde.
+3. **Ponle el tipo** que le toca por el patrón: I y IV, maj7; ii, iii y vi, m7; V, 7; vii, ø7.
+
+**Del acorde al grado** ("en Re mayor, ¿qué grado es Em7?"):
+
+1. **Escribe la escala mayor** de la tonalidad.
+2. **Busca la fundamental del acorde** y mira qué número de nota es.
+3. **Escribe ese número en romanos con su tipo**, y comprueba que el tipo coincide con el patrón.
+
+## Cuatro ejemplos resueltos
+
+**En Sol mayor, el grado IV.** Escala: Sol, La, Si, Do, Re, Mi, Fa♯. La cuarta nota es Do. Al IV le toca maj7: **Cmaj7** (Do, Mi, Sol, Si).
+
+**En Re mayor, el grado vii.** Escala: Re, Mi, Fa♯, Sol, La, Si, Do♯. La séptima nota es Do♯, no Do. Al vii le toca ø7: **C♯ø7** (Do♯, Mi, Sol, Si). Aquí hay dos trampas: olvidar el ♯ de la escala (Cø7) o poner otro tipo sobre la nota correcta (C♯m7). La fundamental sola no basta; hay que acertar las dos cosas.
+
+**En Re mayor, ¿qué grado es Em7?** En la misma escala, Mi es la segunda nota. El segundo grado lleva m7, y el acorde es m7: coincide. Respuesta: **iim7**.
+
+<Keyboard low="D4" high="D5" highlight={["E4", "G4", "B4", "D5"]} labels="degree" tonic="D" label="Em7 dentro de Re mayor: su fundamental, Mi, es el grado 2" />
+
+**En Si♭ mayor, ¿qué grado es F7?** Escala: Si♭, Do, Re, Mi♭, Fa, Sol, La. Fa es la quinta nota: **V7**. Hay un atajo: un acorde de tipo 7 solo puede ser el V, y un ø7 solo puede ser el vii.
+
+<Listen client:visible code='note("<[c3,e3,g3,b3] [c#3,e3,g3,b3] [e3,g3,b3,d4] [f3,a3,c4,eb4]>").s("piano")' label="Los cuatro acordes de los ejemplos: Cmaj7, C♯ø7, Em7 y F7" />
+
+El mismo acorde cambia de grado según la tonalidad en la que estés. Em7 es el iii de Do mayor, el ii de Re mayor y el vi de Sol mayor.
+
+## La familia en cinco tonalidades
+
+| Tonalidad | Imaj7 | iim7 | iiim7 | IVmaj7 | V7 | vim7 | viiø7 |
+|-----------|-------|------|-------|--------|----|------|-------|
+| Do mayor | Cmaj7 | Dm7 | Em7 | Fmaj7 | G7 | Am7 | Bø7 |
+| Sol mayor | Gmaj7 | Am7 | Bm7 | Cmaj7 | D7 | Em7 | F♯ø7 |
+| Fa mayor | Fmaj7 | Gm7 | Am7 | B♭maj7 | C7 | Dm7 | Eø7 |
+| Re mayor | Dmaj7 | Em7 | F♯m7 | Gmaj7 | A7 | Bm7 | C♯ø7 |
+| Si♭ mayor | B♭maj7 | Cm7 | Dm7 | E♭maj7 | F7 | Gm7 | Aø7 |
+
+<Listen client:visible code='note("<[d3,f#3,a3,c#4] [b2,d3,f#3,a3] [e3,g3,b3,d4] [a2,c#3,e3,g3]>").s("piano")' label="La vuelta del principio, ahora en Re mayor: Dmaj7, Bm7, Em7 y A7" />
+
+<Callout tone="info" title="En resumen">
+  Cada acorde de la familia gana una séptima usando solo notas de la escala. El orden de los tipos es igual en todas las tonalidades mayores: I y IV son maj7; ii, iii y vi son m7; el V es el único 7 y el vii es el único ø7. El V7 es especial porque su 3.ª y su 7.ª forman un tritono que empuja hacia casa. Para ir del grado al acorde cuentas en la escala; para ir del acorde al grado buscas su fundamental en la escala.
 </Callout>
 
-## Siete acordes de séptima
-
-En Do mayor:
-
-| Grado | Imaj7 | iim7 | iiim7 | IVmaj7 | V7 | vim7 | viiø7 |
-|-------|-------|------|-------|--------|----|------|-------|
-| Acorde | Cmaj7 | Dm7 | Em7 | Fmaj7 | G7 | Am7 | Bø7 |
-
-<Listen client:visible code='n("<0 1 2 3 4 5 6>".add("[0,2,4,6]")).scale("C:major").s("piano")' label="Escuchar el campo armónico con séptimas de Do mayor" />
-
-Compáralo con las tríadas de M03: I y IV ganan una séptima **mayor**, ii, iii y vi una **menor**, el V una **menor** (y se vuelve dominante) y el vii° se vuelve **semidisminuido**. En Re mayor: **Dmaj7 Em7 F♯m7 Gmaj7 A7 Bm7 C♯ø7**.
-
-<Keyboard low="A4" high="G5" highlight={["A4", "C#5", "E5", "G5"]} labels="name" label="V7 de Re mayor: A7 (La, Do♯, Mi, Sol)" />
-
-<details>
-  <summary>¿Por qué solo hay un dominante?</summary>
-
-Para que un acorde sea 7 (dominante) necesita tercera mayor y séptima menor. En la escala mayor, la única nota con tercera mayor y séptima menor encima es el grado 5: Sol–Si–Re–Fa en Do. Su 3.ª (Si) y su 7.ª (Fa) forman un tritono, la tensión que empuja hacia la tónica.
-</details>
-
 <Callout tone="info" title="Para la prueba necesitas…">
-  Decir qué acorde de séptima hay en cada grado de cualquier tonalidad mayor y qué grado es un acorde dado, deletrear maj7, 7, m7 y ø7, y recordar el campo armónico de tríadas y la escala mayor.
+  Decir qué acorde de séptima hay sobre cada grado de cualquier tonalidad mayor, y al revés, qué grado es un acorde dado. También escribir las cuatro notas de acordes maj7, 7, m7 y ø7, y repasar dos cosas que ya sabes: la familia de tríadas de una tonalidad y cómo se escribe una escala mayor.
 </Callout>
