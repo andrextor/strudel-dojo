@@ -1,6 +1,6 @@
 ---
 topic: M03-T02
-title: Inversiones y voicings
+title: Inversiones y disposición
 ---
 import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
@@ -8,44 +8,100 @@ import Fretboard from '../../components/lesson/LessonFretboard.tsx'
 import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Un acorde está **invertido** cuando la nota más grave no es la fundamental. Con la tercera abajo es la **1.ª inversión**; con la quinta abajo, la **2.ª**. Se cifra con barra: Do mayor con Mi en el bajo es **C/E**.
+Escucha dos veces los mismos tres acordes. La primera vez, la nota más grave va dando saltos. La segunda vez baja de a poco, como por una escalera.
+
+<Listen client:visible code='note("<[c3,e3,g3] [g2,b2,d3] [a2,c3,e3]>").s("piano")' label="Tres acordes: la nota más grave salta (Do, Sol, La)" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [b2,d3,g3] [a2,c3,e3]>").s("piano")' label="Los mismos tres acordes: la nota más grave baja por pasos (Do, Si, La)" />
+
+Lo único que cambió fue el acorde del medio. Tiene las mismas tres notas las dos veces (Sol, Si y Re), pero la segunda vez quedó Si abajo en lugar de Sol.
+
+Piensa en una foto de tres personas. Si cambian de lugar, siguen siendo las mismas tres. Con un acorde pasa igual: sigue siendo el mismo acorde aunque cambies cuál de sus notas queda abajo. Poner abajo una nota distinta se llama **invertir** el acorde.
+
+## Las mismas tres notas, otra abajo
+
+Do mayor tiene tres notas: Do es la fundamental (la que le da el nombre), Mi es la tercera y Sol es la quinta. Cualquiera de las tres puede quedar abajo.
+
+<Staff client:visible abc={'X:1\nL:1/2\nK:C\n[CEG] [EGc] [Gce] |]'} label="Do mayor con Do abajo, con Mi abajo y con Sol abajo" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [e3,g3,c4] [g3,c4,e4]>").s("piano")' label="Do mayor tres veces: con Do, con Mi y con Sol abajo" />
+
+La nota más grave de un acorde se llama **bajo**. Según cuál sea, la posición tiene un nombre:
+
+| Nota en el bajo | Se llama | Nombre corto | Se lee |
+|-----------------|----------|--------------|--------|
+| La fundamental (Do) | **Estado fundamental** | C | Do mayor |
+| La tercera (Mi) | **1.ª inversión** | C/E | Do con bajo en Mi |
+| La quinta (Sol) | **2.ª inversión** | C/G | Do con bajo en Sol |
+
+En el nombre corto, lo que va antes de la barra es el acorde y lo que va después es el bajo. (Recuerda que el nombre corto escribe las notas a la manera inglesa: C = Do, E = Mi, G = Sol.)
+
+<Keyboard low="C4" high="C5" highlight={["E4", "G4", "C5"]} labels="name" label="C/E: Do mayor en 1.ª inversión. Abajo queda Mi" />
+
+### ¿Para qué sirve?
+
+Para lo que oíste al principio: el bajo puede caminar por pasos en vez de saltar. El acorde del medio era Sol mayor con Si abajo, es decir, G/B.
+
+También cambia el peso del acorde. Con la fundamental abajo suena firme, bien plantado. Invertido suena más ligero, como de paso. Escucha la misma frase terminando de las dos maneras:
+
+<Listen client:visible code='note("<[c3,f3,a3] [b2,d3,g3] [c3,e3,g3]>").s("piano")' label="La frase termina en Do mayor con Do abajo: queda firme" />
+
+<Listen client:visible code='note("<[c3,f3,a3] [b2,d3,g3] [e3,g3,c4]>").s("piano")' label="La misma frase termina en Do mayor con Mi abajo: queda menos cerrada" />
+
+## Cómo encontrar la fundamental
+
+El problema aparece cuando te dan las notas ya invertidas. Si lees Mi, Sol, Do de abajo arriba, la de abajo es Mi, pero el acorde no es "Mi algo".
+
+Recuerda cómo se arma una tríada: saltando un nombre de nota cada vez, como un muñeco de nieve (Do, Mi, Sol). Un acorde invertido es un muñeco desordenado. Para nombrarlo:
+
+1. **Reordena las notas hasta que queden saltando un nombre.** Solo hay una manera. Mi, Sol, Do se ordena como Do, Mi, Sol. La que queda abajo del muñeco es la **fundamental**.
+2. **Mira el tipo contando semitonos** (un semitono es la tecla de al lado): 4 + 3 es mayor, 3 + 4 es menor y 3 + 3 es disminuido.
+3. **Vuelve a las notas como te las dieron y mira cuál estaba abajo.** Si es la fundamental, está en estado fundamental. Si es la tercera, es la 1.ª inversión. Si es la quinta, es la 2.ª inversión.
+
+<Callout tone="hint" title="Un atajo para el paso 1">
+  En las notas tal como te las dan, busca el hueco grande: dos notas seguidas que se saltan dos nombres en vez de uno. La nota que está encima del hueco es la fundamental. En Mi, Sol, Do el hueco está entre Sol y Do (se saltan La y Si), así que la fundamental es Do. Si no hay hueco grande, el acorde ya está en estado fundamental.
 </Callout>
 
-## Las tres posiciones
+## Tres ejemplos resueltos
 
-Las notas son las mismas; cambia cuál queda abajo:
+**Mi, Sol, Do.** Ordenadas: Do, Mi, Sol. De Do a Mi hay 4 semitonos y de Mi a Sol hay 3: mayor. Abajo estaba Mi, que es la tercera. Respuesta: **Do mayor, 1.ª inversión (C/E)**.
 
-<Staff client:visible abc={'X:1\nL:1/2\nK:C\n[CEG] [EGc] [Gce] |]'} label="Do mayor en estado fundamental, 1.ª y 2.ª inversión" />
+**Re, Fa♯, Si.** Ordenadas: Si, Re, Fa♯. De Si a Re hay 3 semitonos y de Re a Fa♯ hay 4: menor. Abajo estaba Re, que es la tercera. Respuesta: **Si menor, 1.ª inversión (Bm/D)**.
 
-<Keyboard low="C4" high="B5" highlight={["E4", "G4", "C5"]} labels="name" label="C/E: Do mayor en primera inversión" />
+<Keyboard low="C4" high="B4" highlight={["D4", "F#4", "B4"]} labels="name" label="Re, Fa♯, Si: Si menor con Re abajo (Bm/D)" />
 
-<Listen client:visible code='note("<[c3,e3,g3] [e3,g3,c4] [g3,c4,e4]>").s("piano")' label="Escuchar las tres posiciones de Do mayor" />
+**Do, Fa♯, La.** Este es de los difíciles. Ordenadas: Fa♯, La, Do. De Fa♯ a La hay 3 semitonos y de La a Do hay 3: disminuido. Abajo estaba Do, que es la quinta. Respuesta: **Fa♯ disminuido, 2.ª inversión (F♯°/C)**.
 
-| Posición | Nota más grave | Cifrado |
-|----------|----------------|---------|
-| Estado fundamental | Fundamental | C |
-| 1.ª inversión | Tercera | C/E |
-| 2.ª inversión | Quinta | C/G |
+<Keyboard low="C4" high="B4" highlight={["C4", "F#4", "A4"]} labels="name" label="Do, Fa♯, La: Fa♯ disminuido con Do abajo (F♯°/C)" />
 
-<Callout tone="hint" title="Cómo reconocerla">
-  Ordena las notas por terceras para encontrar la fundamental (Mi Sol Do → Do Mi Sol). Luego mira cuál está abajo.
+<Listen client:visible code='note("<[e3,g3,c4] [d3,f#3,b3] [c3,f#3,a3]>").s("piano")' label="Los tres ejemplos: C/E, Bm/D y F♯°/C" />
+
+Y uno sin trampa: **Sol, Si♭, Re** ya está saltando un nombre. De Sol a Si♭ hay 3 semitonos y de Si♭ a Re hay 4: es **Sol menor** en estado fundamental (Gm).
+
+En la prueba, las respuestas falsas son el mismo acorde en otra inversión o un acorde de otro tipo con la misma inversión. Por eso hacen falta los pasos 2 y 3.
+
+## Juntas o separadas: la disposición
+
+Las tres notas pueden ir pegadas o repartidas por todo el teclado. La manera de repartirlas se llama **disposición** (en inglés, *voicing*). Si las notas van lo más juntas posible, la disposición es **cerrada**. Si van separadas, es **abierta**.
+
+<Listen client:visible code='note("<[c3,e3,g3] [c2,g3,e4]>").s("piano")' label="Do mayor en disposición cerrada y después abierta" />
+
+Las dos veces Do quedó abajo, así que las dos son Do mayor en estado fundamental. Para la inversión **solo cuenta la nota más grave**. El orden de las demás no cambia el nombre.
+
+## En la guitarra
+
+El acorde de Do mayor de toda la vida tiene Do abajo, en la 5.ª cuerda.
+
+<Fretboard positions={[{ string: 5, fret: 3 }, { string: 4, fret: 2 }, { string: 3, fret: 0 }, { string: 2, fret: 1 }, { string: 1, fret: 0 }]} frets={4} label="Do mayor (C): de grave a agudo, Do, Mi, Sol, Do, Mi" />
+
+Si además pisas el traste 3 de la 6.ª cuerda, la nota más grave pasa a ser Sol. Es el mismo acorde en 2.ª inversión.
+
+<Fretboard positions={[{ string: 6, fret: 3 }, { string: 5, fret: 3 }, { string: 4, fret: 2 }, { string: 3, fret: 0 }, { string: 2, fret: 1 }, { string: 1, fret: 0 }]} frets={4} label="Do mayor con bajo en Sol (C/G): de grave a agudo, Sol, Do, Mi, Sol, Do, Mi" />
+
+<Callout tone="info" title="En resumen">
+  Invertir un acorde es dejar abajo una nota que no es la fundamental. Con la tercera abajo es la 1.ª inversión y con la quinta abajo, la 2.ª. Se escribe con barra: C/E es Do mayor con bajo en Mi. Para nombrar un acorde invertido, ordena sus notas saltando un nombre, mira el tipo y luego mira cuál estaba abajo.
 </Callout>
-
-## Voicings cerrados y abiertos
-
-Un **voicing** es cómo repartes las notas del acorde. **Cerrado**: todas dentro de una octava. **Abierto**: separadas, por ejemplo con la fundamental grave y la tercera arriba. En guitarra, las formas CAGED son cinco voicings del mismo acorde a lo largo del mástil.
-
-<Listen client:visible code='note("<[c3,e3,g3] [c2,g3,e4]>").s("piano")' label="Escuchar Do mayor cerrado y abierto" />
-
-<Fretboard highlight={["C", "E", "G"]} frets={12} label="Todas las notas de Do mayor hasta el traste 12: de ahí salen las formas CAGED" />
-
-<details>
-  <summary>¿Por qué importa la inversión?</summary>
-
-Con inversiones, el bajo se mueve por grados en vez de saltar: C – G/B – Am suena como una línea que baja (Do, Si, La). Es la base de muchas progresiones pop y de la conducción de voces que verás en M07.
-</details>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Nombrar un acorde con su inversión a partir de sus notas, de la más grave a la más aguda, y repasar escalas, grados y relativas de M02.
+  Decir qué acorde forman tres notas que te dan de la más grave a la más aguda (mayor, menor o disminuido) y en qué inversión está; escribir las notas de una tríada mayor, menor o disminuida; y repasar los grados de la escala mayor y la relativa mayor o menor de una tonalidad.
 </Callout>

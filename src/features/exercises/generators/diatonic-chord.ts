@@ -12,6 +12,10 @@ function diatonic(mode: 'major' | 'minor'): Generator<Params> {
   const id = mode === 'major' ? 'diatonic-chord' : 'diatonic-chord-minor'
   const skill = mode === 'major' ? 'diatonic-chords-major' : 'diatonic-chords-minor'
   const modeEs = mode === 'major' ? 'mayor' : 'menor'
+  const pattern =
+    mode === 'major'
+      ? 'los acordes 1, 4 y 5 son mayores; 2, 3 y 6, menores; y 7, disminuido'
+      : 'los acordes 1, 4 y 5 son menores; 3, 6 y 7, mayores; y 2, disminuido'
   return {
     id,
     skill,
@@ -44,7 +48,7 @@ function diatonic(mode: 'major' | 'minor'): Generator<Params> {
           : `En ${keyName}, ¿qué grado es el acorde de ${label(target)}?`,
         input: { kind: 'choice', options },
         answer: { kind: 'choice', index: options.indexOf(correct) },
-        explanation: `En ${keyName}, el grado ${target.roman} es ${label(target)}: ${target.notes.map((n) => noteTag(n)).join(' ')}.`,
+        explanation: `La escala de ${keyName} es ${triads.map((t) => noteTag(t.root)).join(' ')}. Su nota ${target.degree} es ${noteTag(target.root)}, y en una tonalidad ${modeEs} ${pattern}. Por eso el grado ${target.roman} es ${label(target)}: ${target.notes.map((n) => noteTag(n)).join(' ')}.`,
       }
     },
   }

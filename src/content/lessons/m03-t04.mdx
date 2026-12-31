@@ -3,33 +3,109 @@ topic: M03-T04
 title: Campo armónico menor
 ---
 import Listen from '../../features/strudel/Listen.tsx'
-import Fretboard from '../../components/lesson/LessonFretboard.tsx'
+import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  La menor natural también da siete acordes: **i ii° III iv v VI VII**. Son los mismos de su relativa mayor, empezando en otro lugar: La menor usa los acordes de Do mayor, con Am como casa.
-</Callout>
+Escucha dos frases. Las dos usan acordes de la misma familia, hechos solo con teclas blancas. La primera descansa al final en un acorde claro. La segunda descansa en uno oscuro.
 
-## Los siete acordes en menor
+<Listen client:visible code='note("<[c3,e3,g3] [c3,f3,a3] [b2,d3,g3] [c3,e3,g3]>").s("piano")' label="La frase descansa en un acorde claro" />
 
-En La menor:
+<Listen client:visible code='note("<[a2,c3,e3] [c3,f3,a3] [b2,d3,g3] [a2,c3,e3]>").s("piano")' label="Casi los mismos acordes, pero la frase descansa en uno oscuro" />
+
+Los dos acordes del medio son los mismos en las dos frases. Lo que cambió es dónde está la casa, el lugar donde la música descansa. La idea de esta lección cabe en cuatro palabras: **misma familia, otra casa**.
+
+## Misma familia, otra casa
+
+Do mayor y La menor usan las mismas siete notas, las teclas blancas. La diferencia es cuál hace de casa: en Do mayor la música descansa en Do, y en La menor descansa en La. Dos tonalidades así se llaman **relativas**: mismas notas, otra casa.
+
+Si las notas son las mismas, los acordes que salen de ellas también. La familia de siete acordes de una tonalidad (su **campo armónico**) es la misma en Do mayor y en La menor. Solo cambia el número de cada acorde, porque ahora se empieza a contar desde La:
+
+| Acorde | C | Dm | Em | F | G | Am | B° |
+|--------|---|----|----|---|---|----|----|
+| Número en Do mayor | I | ii | iii | IV | V | vi | vii° |
+| Número en La menor | III | iv | v | VI | VII | i | ii° |
+
+(Los nombres cortos se leen así: C es Do mayor, Dm es Re menor, B° es Si disminuido. Y los números romanos van en mayúsculas si el acorde es mayor, en minúsculas si es menor y con ° si es disminuido.)
+
+Puestos en orden desde La, el 1 de la escala menor:
 
 | Grado | i | ii° | III | iv | v | VI | VII |
 |-------|---|-----|-----|----|---|----|-----|
-| Acorde | Am | B° | C | Dm | Em | F | G |
+| Acorde en La menor | Am | B° | C | Dm | Em | F | G |
+| Notas | La Do Mi | Si Re Fa | Do Mi Sol | Re Fa La | Mi Sol Si | Fa La Do | Sol Si Re |
+| Tipo | menor | disminuido | mayor | menor | menor | mayor | mayor |
 
-<Listen client:visible code='chord("<Am Bo C Dm Em F G Am>").voicing().s("piano")' label="Escuchar el campo armónico de La menor" />
+<Listen client:visible code='note("<[a2,c3,e3] [b2,d3,f3] [c3,e3,g3] [d3,f3,a3] [e3,g3,b3] [f3,a3,c4] [g3,b3,d4] [a3,c4,e4]>").s("piano")' label="Los siete acordes de La menor: Am, B°, C, Dm, Em, F, G y otra vez Am" />
 
-<Fretboard highlight={["A", "C", "E"]} frets={5} label="La menor (La, Do, Mi) en las primeras posiciones" />
+Un **grado** es el número de la nota dentro de la escala. La escala que se usa aquí es la **menor natural**: la que sale de tocar las notas de la relativa mayor empezando en la nueva casa, sin cambiar ninguna.
+
+## El patrón de la familia menor
+
+Igual que en mayor, el patrón de tipos es el mismo en todas las tonalidades menores:
+
+- **1, 4 y 5 son menores**: i, iv, v.
+- **3, 6 y 7 son mayores**: III, VI, VII.
+- **2 es disminuido**: ii°.
+
+Para no confundirte, compáralo con el patrón mayor. En una tonalidad mayor, los acordes 1, 4 y 5 son mayores. En una menor, los acordes 1, 4 y 5 son menores.
+
+### ¿Por qué la casa tiene que ser un acorde menor?
+
+Porque La, Do, Mi son las notas que da la escala. Si terminas en La mayor (La, Do♯, Mi), ese Do♯ no es de la familia y el final suena a otro lugar:
+
+<Listen client:visible code='note("<[a2,c3,e3] [c3,f3,a3] [b2,d3,g3] [a2,c3,e3]>").s("piano")' label="La frase termina en La menor, el i de la familia" />
+
+<Listen client:visible code='note("<[a2,c3,e3] [c3,f3,a3] [b2,d3,g3] [a2,c#3,e3]>").s("piano")' label="La misma frase termina en La mayor, con un Do♯ de fuera" />
+
+## Cómo se hace
+
+**Del grado al acorde** ("En Mi menor, ¿qué acorde se forma sobre el grado VI?"):
+
+1. **Escribe la escala menor natural** de la tonalidad y numérala del 1 al 7. Si no te la sabes, busca su relativa mayor: sube 3 semitonos desde la tónica, saltando un nombre de nota (de Mi a Sol). Escribe las notas de esa escala mayor empezando por tu tónica.
+2. **Busca la nota con ese número.** Es la fundamental del acorde.
+3. **Ponle el tipo** según el patrón: 1, 4 y 5 menores; 3, 6 y 7 mayores; 2 disminuido.
+
+**Del acorde al grado** ("En Mi menor, ¿qué grado es Re mayor?"):
+
+1. **Escribe la escala menor natural** y numérala.
+2. **Busca qué número tiene la fundamental** del acorde.
+3. **Escribe ese número en romanos**, en mayúsculas si el acorde es mayor y en minúsculas si es menor o disminuido.
+
+## Tres ejemplos resueltos
+
+**En Mi menor, el grado VI.** La relativa mayor de Mi menor es Sol mayor: Sol, La, Si, Do, Re, Mi, Fa♯. Empezando en Mi: Mi, Fa♯, Sol, La, Si, Do, Re. La nota 6 es Do. El 6 es mayor. Respuesta: **Do mayor (C)**.
+
+**En Re menor, el grado iv.** La relativa mayor es Fa mayor: Fa, Sol, La, Si♭, Do, Re, Mi. Empezando en Re: Re, Mi, Fa, Sol, La, Si♭, Do. La nota 4 es Sol. El 4 es menor. Respuesta: **Sol menor (Gm)**, que tiene las notas Sol, Si♭ y Re.
+
+<Keyboard low="D4" high="D5" highlight={["G4", "Bb4", "D5"]} labels="name" label="Sol menor (Sol, Si♭, Re): el iv de Re menor" />
+
+**En Sol♯ menor, el grado ii°.** Este es de los difíciles. La relativa mayor es Si mayor: Si, Do♯, Re♯, Mi, Fa♯, Sol♯, La♯. Empezando en Sol♯: Sol♯, La♯, Si, Do♯, Re♯, Mi, Fa♯. La nota 2 es La♯. El 2 es disminuido. Respuesta: **La♯ disminuido (A♯°)**.
+
+**Al revés: en Mi menor, ¿qué grado es Re mayor (D)?** En la escala de Mi menor (Mi, Fa♯, Sol, La, Si, Do, Re), Re es la nota 7. El acorde es mayor, así que va en mayúsculas. Respuesta: **VII**.
+
+<Listen client:visible code='note("<[e3,g3,b3] [f#3,a3,c4] [g3,b3,d4] [a3,c4,e4] [b3,d4,f#4] [c4,e4,g4] [d4,f#4,a4] [e4,g4,b4]>").s("piano")' label="Los siete acordes de Mi menor: Em, F♯°, G, Am, Bm, C, D y otra vez Em" />
+
+## Repaso: encontrar la relativa
+
+La prueba también te pregunta por la relativa de una tonalidad, en los dos sentidos:
+
+- **De mayor a su relativa menor: baja 3 semitonos**, saltando un nombre de nota. De Do bajas a La. De Mi bajas a Do♯. Es lo mismo que buscar la nota 6 de la escala mayor.
+- **De menor a su relativa mayor: sube 3 semitonos**, saltando un nombre. De La subes a Do. De Fa subes a La♭. Es lo mismo que buscar la nota 3 de la escala menor.
+
+"Saltando un nombre" quiere decir que entre las dos notas siempre queda un nombre en medio. La relativa menor de Do♯ mayor es La♯ menor, y no Si♭ menor, aunque sea la misma tecla.
 
 <details>
-  <summary>Adelanto: ¿por qué tantas canciones en menor usan un V mayor?</summary>
+  <summary>Para ir más lejos: ¿por qué muchas canciones en menor usan un V mayor?</summary>
 
-En la menor natural, el v (Em en La menor) no tiene sensible: Sol está a un tono de La. Muchas piezas suben esa nota a Sol♯ y el v se vuelve **V mayor (E)**, que empuja con fuerza hacia Am. Esa es la menor armónica, que verás en M09.
+En La menor, el acorde del grado 5 es Mi menor (Mi, Sol, Si). Su nota Sol queda a dos semitonos de La y no tira con fuerza hacia casa. Muchas canciones suben ese Sol a Sol♯, que queda pegado a La, y el acorde pasa a ser Mi mayor (E). Ya no es un acorde de la familia natural, pero empuja mucho más hacia Am. La prueba de este tema no lo pregunta.
 
-<Listen client:visible code='chord("<Am Em Am E Am>").voicing().s("piano")' label="Escuchar v menor y luego V mayor resolviendo a Am" />
+<Listen client:visible code='note("<[a2,c3,e3] [b2,e3,g3] [a2,c3,e3] [b2,e3,g#3] [a2,c3,e3]>").s("piano")' label="Am, Em, Am, E, Am: compara cuál empuja más hacia casa" />
 </details>
 
+<Callout tone="info" title="En resumen">
+  Una tonalidad menor natural tiene los mismos siete acordes que su relativa mayor, contados desde otra casa: i, ii°, III, iv, v, VI, VII. El patrón no cambia: 1, 4 y 5 menores; 3, 6 y 7 mayores; 2 disminuido.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Nombrar los acordes de cualquier tonalidad menor natural en cifrado romano y americano, y repasar relativas mayores y menores.
+  Decir qué acorde se forma sobre un grado de cualquier tonalidad menor natural y, al revés, qué grado es un acorde dado; y encontrar la relativa menor de una tonalidad mayor y la relativa mayor de una menor.
 </Callout>

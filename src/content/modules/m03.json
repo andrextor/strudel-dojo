@@ -63,8 +63,8 @@
     },
     {
       "id": "M03-T02",
-      "title": "Inversiones y voicings",
-      "goal": "Reconocer y tocar un acorde en estado fundamental, 1.ª y 2.ª inversión, leer el cifrado con barra (C/E) y elegir voicings cerrados o abiertos.",
+      "title": "Inversiones y disposición",
+      "goal": "Reconocer un acorde en estado fundamental, 1.ª o 2.ª inversión a partir de sus notas, encontrar su fundamental y leer el nombre con barra (C/E).",
       "skills": ["inversions"],
       "lesson": "m03-t02",
       "practice": {
@@ -153,7 +153,7 @@
     {
       "id": "M03-T04",
       "title": "Campo armónico menor",
-      "goal": "Nombrar los acordes de la tonalidad menor natural (i ii° III iv v VI VII) y acompañar con arpegios y ritmo.",
+      "goal": "Nombrar los siete acordes de cualquier tonalidad menor natural (i ii° III iv v VI VII) y relacionarlos con los de su relativa mayor.",
       "skills": ["diatonic-chords-minor"],
       "lesson": "m03-t04",
       "practice": {

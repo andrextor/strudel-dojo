@@ -4,38 +4,114 @@ title: Campo armónico mayor
 ---
 import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
+import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Si apilas terceras sobre cada grado de una escala mayor, usando solo sus notas, salen siete acordes: **I ii iii IV V vi vii°**. Mayúscula = mayor, minúscula = menor, ° = disminuido. Es igual en todas las tonalidades mayores.
-</Callout>
+Escucha estas dos frases de cuatro acordes. En la primera, los cuatro se llevan bien. En la segunda hay un intruso.
 
-## Siete acordes de una escala
+<Listen client:visible code='note("<[c3,e3,g3] [c3,f3,a3] [b2,d3,g3] [c3,e3,g3]>").s("piano")' label="Cuatro acordes que se llevan bien" />
 
-En Do mayor:
+<Listen client:visible code='note("<[c3,e3,g3] [c#3,f#3,a#3] [b2,d3,g3] [c3,e3,g3]>").s("piano")' label="Los mismos, pero el segundo es un intruso" />
+
+Los acordes de la primera frase son de la misma familia: están hechos solo con las notas de una escala. El intruso usa notas de fuera. Esa familia de acordes tiene nombre: es el **campo armónico** de la tonalidad. Esta lección te enseña a construirlo y a ponerle número a cada acorde.
+
+## Con siete notas salen siete acordes
+
+La escala de Do mayor son las siete teclas blancas: Do, Re, Mi, Fa, Sol, La, Si. Sobre cada una puedes armar una tríada (un acorde de tres notas) como ya sabes: una tecla sí, una no, una sí. La única condición es **usar solo notas de la escala**; aquí, solo blancas.
+
+<Keyboard low="C4" high="B4" highlight={["C4", "E4", "G4"]} compare={["D4", "F4", "A4"]} labels="name" label="El acorde que sale de Do (Do, Mi, Sol) y el que sale de Re (Re, Fa, La), los dos solo con teclas blancas" />
+
+<Staff client:visible abc={'X:1\nL:1/2\nK:C\n[CEG] [DFA] [EGB] [FAc] | [GBd] [Ace] [Bdf] [ceg] |]'} label="Una tríada sobre cada nota de Do mayor, y al final Do otra vez" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [d3,f3,a3] [e3,g3,b3] [f3,a3,c4] [g3,b3,d4] [a3,c4,e4] [b3,d4,f4] [c4,e4,g4]>").s("piano")' label="Los siete acordes de Do mayor, y al final Do otra vez" />
+
+No todos salen del mismo tipo. Recuerda la receta en semitonos (un semitono es la tecla de al lado): 4 + 3 es mayor, 3 + 4 es menor y 3 + 3 es disminuido. Como entre Mi y Fa y entre Si y Do no hay tecla negra, unas tríadas salen de una manera y otras de otra:
+
+| Nota de la escala | 1 · Do | 2 · Re | 3 · Mi | 4 · Fa | 5 · Sol | 6 · La | 7 · Si |
+|-------------------|--------|--------|--------|--------|---------|--------|--------|
+| Notas del acorde | Do Mi Sol | Re Fa La | Mi Sol Si | Fa La Do | Sol Si Re | La Do Mi | Si Re Fa |
+| Semitonos | 4 + 3 | 3 + 4 | 3 + 4 | 4 + 3 | 4 + 3 | 3 + 4 | 3 + 3 |
+| Tipo | mayor | menor | menor | mayor | mayor | menor | disminuido |
+| Nombre corto | C | Dm | Em | F | G | Am | B° |
+
+El nombre corto se lee así: C es Do mayor, Dm es Re menor y B° es Si disminuido. Usa las notas a la manera inglesa: C = Do, D = Re, E = Mi, F = Fa, G = Sol, A = La, B = Si.
+
+### ¿Por qué solo notas de la escala?
+
+Porque eso es lo que hace que suenen a familia. El acorde sobre Re sale menor (Re, Fa, La). Si lo cambias por Re mayor (Re, Fa♯, La), metes un Fa♯ que no está en la escala de Do, y se nota:
+
+<Listen client:visible code='note("<[c3,e3,g3] [d3,f3,a3] [b2,d3,g3] [c3,e3,g3]>").s("piano")' label="Con Re menor, que es de la familia" />
+
+<Listen client:visible code='note("<[c3,e3,g3] [d3,f#3,a3] [b2,d3,g3] [c3,e3,g3]>").s("piano")' label="Con Re mayor, que trae un Fa♯ de fuera" />
+
+No es que el segundo esté prohibido. Es que ya no suena a "solo Do mayor".
+
+## Un número para cada acorde
+
+Cada nota de la escala tiene un número, del 1 al 7. Ese número se llama **grado**. El acorde que nace sobre esa nota lleva el mismo número, escrito en **números romanos**, y la forma de escribirlo dice de qué tipo es:
+
+- En **mayúsculas** si el acorde es mayor: I, IV, V.
+- En **minúsculas** si es menor: ii, iii, vi.
+- En minúsculas y con un **°** si es disminuido: vii°.
 
 | Grado | I | ii | iii | IV | V | vi | vii° |
 |-------|---|----|-----|----|---|----|------|
-| Acorde | C | Dm | Em | F | G | Am | B° |
+| Número | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| Tipo | mayor | menor | menor | mayor | mayor | menor | disminuido |
+| En Do mayor | C | Dm | Em | F | G | Am | B° |
 
-<Listen client:visible code='chord("<C Dm Em F G Am Bo C>").voicing().s("piano")' label="Escuchar el campo armónico de Do mayor" />
+Se leen como números: "ii" es "el segundo", "V" es "el quinto" y "vii°" es "el séptimo disminuido".
 
-El patrón de calidades (mayor, menor, menor, mayor, mayor, menor, disminuido) no cambia de tonalidad. En Re mayor: **D Em F♯m G A Bm C♯°**.
+Lo mejor es que **el patrón es el mismo en todas las tonalidades mayores**, porque todas las escalas mayores tienen los escalones del mismo tamaño. Solo tienes que recordar esto:
 
-<Keyboard low="D4" high="C#5" highlight={["F#", "A", "C#"]} labels="name" label="iii de Re mayor: Fa♯ menor (Fa♯, La, Do♯)" />
+- **1, 4 y 5 son mayores.**
+- **2, 3 y 6 son menores.**
+- **7 es disminuido.**
 
-## Cifrado romano y americano
+Por eso los músicos hablan en números. "I–V–vi–IV" es la misma receta en Do mayor (C, G, Am, F) y en Sol mayor (G, D, Em, C). Suena más agudo o más grave, pero es la misma canción.
 
-El **romano** dice la función (el grado) sin importar la tonalidad; el **americano** dice las notas. "I–V–vi–IV" es la misma progresión en Do (C G Am F) y en Sol (G D Em C).
+<Listen client:visible code='note("<[c3,e3,g3] [b2,d3,g3] [c3,e3,a3] [c3,f3,a3]>").s("piano")' label="I–V–vi–IV en Do mayor: C, G, Am, F" />
 
-<Listen client:visible code='chord("<G D Em C>").voicing().s("piano")' label="Escuchar I–V–vi–IV en Sol mayor" />
+<Listen client:visible code='note("<[d3,g3,b3] [d3,f#3,a3] [e3,g3,b3] [e3,g3,c4]>").s("piano")' label="I–V–vi–IV en Sol mayor: G, D, Em, C" />
 
-<details>
-  <summary>¿Por qué el vii es disminuido?</summary>
+## Cómo se hace
 
-En Do mayor, el vii es Si–Re–Fa. De Si a Fa hay 6 semitonos, una quinta disminuida: es el único grado cuya quinta no es justa. Por eso suena tenso y empuja hacia la tónica, igual que el V.
-</details>
+**Del grado al acorde** ("En Sol mayor, ¿qué acorde se forma sobre el grado ii?"):
+
+1. **Escribe la escala mayor** de la tonalidad y numera sus notas del 1 al 7.
+2. **Busca la nota con ese número.** Es la fundamental del acorde, la que le da el nombre.
+3. **Ponle el tipo** según el patrón: 1, 4 y 5 mayores; 2, 3 y 6 menores; 7 disminuido.
+
+**Del acorde al grado** ("En Re mayor, ¿qué grado es Si menor?"):
+
+1. **Escribe la escala mayor** y numérala.
+2. **Busca qué número tiene la fundamental** del acorde.
+3. **Escribe ese número en romanos**, en mayúsculas si el acorde es mayor y en minúsculas si es menor o disminuido.
+
+## Tres ejemplos resueltos
+
+**En Sol mayor, el grado ii.** Escala: Sol, La, Si, Do, Re, Mi, Fa♯. La nota 2 es La. El 2 es menor. Respuesta: **La menor (Am)**.
+
+<Keyboard low="G3" high="G4" highlight={["A3", "C4", "E4"]} labels="degree" tonic="G" label="La menor dentro de Sol mayor: son las notas 2, 4 y 6 de la escala" />
+
+**En Fa♯ mayor, el grado vi.** Este es de los difíciles, porque la escala tiene seis sostenidos: Fa♯, Sol♯, La♯, Si, Do♯, Re♯, Mi♯. La nota 6 es Re♯. El 6 es menor. Respuesta: **Re♯ menor (D♯m)**. Con la escala bien escrita, el resto es contar.
+
+**Al revés: en Re mayor, ¿qué grado es Si menor (Bm)?** Escala: Re, Mi, Fa♯, Sol, La, Si, Do♯. Si es la nota 6. El acorde es menor, así que va en minúsculas. Respuesta: **vi**.
+
+Y uno con bemoles: en Mi♭ mayor, ¿qué grado es Re disminuido (D°)? Escala: Mi♭, Fa, Sol, La♭, Si♭, Do, Re. Re es la nota 7. Respuesta: **vii°**.
+
+<Listen client:visible code='note("<[g2,b2,d3] [a2,c3,e3] [b2,d3,f#3] [c3,e3,g3] [d3,f#3,a3] [e3,g3,b3] [f#3,a3,c4] [g3,b3,d4]>").s("piano")' label="Los siete acordes de Sol mayor: G, Am, Bm, C, D, Em, F♯° y otra vez G" />
+
+## El raro de la familia: el vii°
+
+Seis de los siete acordes son mayores o menores. El séptimo es el único disminuido: en Do mayor es Si, Re, Fa, con 3 + 3 semitonos. Suena apretado, como si tuviera que moverse, y casi siempre se mueve hacia el I.
+
+<Listen client:visible code='note("<[b2,d3,f3] [c3,e3,g3]>").s("piano")' label="El vii° de Do mayor (Si, Re, Fa) y después el I (Do, Mi, Sol)" />
+
+<Callout tone="info" title="En resumen">
+  El campo armónico de una tonalidad mayor es la familia de siete acordes que salen de su escala, usando solo sus notas. Se numeran con romanos: I, ii, iii, IV, V, vi, vii°. Mayúscula es mayor, minúscula es menor y ° es disminuido. El patrón no cambia nunca: 1, 4 y 5 mayores; 2, 3 y 6 menores; 7 disminuido.
+</Callout>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Decir qué acorde hay en cada grado de cualquier tonalidad mayor, y qué grado es un acorde dado, en cifrado romano y americano.
+  Decir qué acorde se forma sobre un grado de cualquier tonalidad mayor y, al revés, qué grado es un acorde dado; y escribir las siete notas de una escala mayor.
 </Callout>
