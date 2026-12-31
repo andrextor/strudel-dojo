@@ -6,45 +6,111 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Cualquier acorde mayor o menor de la tonalidad puede tener su propio V7 por un momento. A ese acorde prestado se le llama **dominante secundaria** (*secondary dominant*) y se escribe **V/x**: V/ii, V/iii, V/IV, V/V y V/vi. Se construye una quinta justa arriba del acorde al que va, y casi siempre resuelve a él.
-</Callout>
+Escucha dos maneras de ir del acorde de Do mayor al de Re menor. En la segunda hay un acorde nuevo en medio.
 
-## El V de otro grado
+<Listen client:visible code='note("<[c3,e3,g3] [d3,f3,a3] ~ ~>").s("piano")' label="De Do mayor a Re menor, directo" />
 
-En Do mayor, el V7 es G7 y resuelve a C. Si quieres que el Re menor suene igual de "esperado", lo precedes con *su* V7: una quinta arriba de Re es La, así que **V/ii = A7**. La nota nueva, Do♯, es la sensible de Re: está medio tono abajo y sube.
+<Listen client:visible code='note("<[c3,e3,g3] [a2,c#3,e3,g3] [d3,f3,a3] ~>").s("piano")' label="De Do mayor a Re menor, con un acorde en medio que lo anuncia" />
 
-| V/x | V/ii | V/iii | V/IV | V/V | V/vi |
-|-----|------|-------|------|-----|------|
-| En Do | A7 → Dm | B7 → Em | C7 → F | D7 → G | E7 → Am |
+En la segunda versión, el Re menor llega como si lo estuvieras esperando. El acorde de en medio hace de **telonero**: el grupo que sale antes del artista principal para anunciarlo. Esta lección te enseña a encontrar el telonero de cualquier acorde.
 
-<Listen client:visible code='note("<[c3,e3,g3] [a2,c#3,e3,g3] [d3,f3,a3] [g2,b2,d3,f3]>").s("piano")' label="Escuchar C A7 Dm G7: el V/ii prepara el Re menor" />
+## El telonero que ya conoces
 
-<Keyboard low="A3" high="G4" highlight={["A", "C#", "E", "G"]} labels="name" label="A7, el V/ii de Do mayor: La, Do♯, Mi y Sol" />
+En Do mayor ya hay un acorde que anuncia a otro: G7 (Sol séptima) anuncia a C (Do mayor), que es la casa.
 
-Cada dominante secundaria trae una nota de fuera de la escala, casi siempre su tercera, que funciona como sensible del acorde siguiente: Do♯ va a Re, Re♯ va a Mi, Fa♯ va a Sol y Sol♯ va a La. El V/IV es el propio acorde de tónica con séptima menor (C7): el Si♭ es lo que lo convierte en dominante.
+<Listen client:visible code='note("<[g2,b2,d3,f3] [c3,e3,g3]>").s("piano")' label="G7 anuncia a C" />
 
-## Insertar dominantes en una progresión
+G7 es la **dominante** de Do: el acorde del quinto grado (el quinto puesto de la escala), con séptima, que se escribe **V7**. Empuja hacia casa porque una de sus notas, Si, está pegada a Do, un semitono por debajo, y pide subir. A esa nota pegada que pide llegar se le llama **sensible**.
 
-La receta: toma una progresión diatónica y, antes del acorde que quieras resaltar, pon su V7. Escucha la misma progresión sin y con el V/vi:
+La idea de esta lección es sencilla: **casa no es el único acorde que puede tener telonero**. Cualquier acorde mayor o menor de la familia puede tener, por un momento, su propia dominante.
 
-<Listen client:visible code='chord("<C Em Am F>").voicing().s("piano")' label="Escuchar C Em Am F, todo diatónico" />
+## La receta en tres pasos
 
-<Listen client:visible code='chord("<C E7 Am F>").voicing().s("piano")' label="Escuchar C E7 Am F: el Sol♯ de E7 empuja hacia La" />
+Quieres anunciar a Dm (Re menor), que es el ii de Do mayor.
 
-También se pueden encadenar dos dominantes secundarias seguidas:
+1. **Mira la fundamental del acorde al que quieres llegar.** La fundamental es la nota que le da nombre: Re.
+2. **Sube una quinta justa**: cinco nombres de nota y 7 semitonos. Re, Mi, Fa, Sol, **La**.
+3. **Arma sobre esa nota un acorde de tipo 7**: tríada mayor con séptima menor. La, Do♯, Mi, Sol: **A7**.
+
+<Keyboard low="A3" high="A4" highlight={["A3", "E4", "G4"]} compare={["C#4"]} labels="name" label="A7: La, Do♯, Mi y Sol. En otro color, Do♯, la única nota que no es de Do mayor" />
+
+El telonero es **siempre de tipo 7**, vaya a un acorde mayor o a uno menor.
+
+A este acorde se le llama **dominante secundaria** (la principal es el V7 de la tonalidad). Se escribe **V/ii** y se lee **"el quinto del segundo"**: el V7 que tendría el ii si fuera la casa.
+
+## Por qué funciona: una nota de fuera que empuja
+
+A7 tiene una nota que no es de la escala de Do mayor: **Do♯**. Está pegada a Re, un semitono por debajo. Es la sensible de Re, igual que Si es la sensible de Do.
+
+Compara. En Do mayor ya existe un acorde sobre La: Am7 (La, Do, Mi, Sol). Solo se diferencia de A7 en una nota.
+
+<Listen client:visible code='note("<[a2,c3,e3,g3] [d3,f3,a3] [a2,c#3,e3,g3] [d3,f3,a3]>").s("piano")' label="Am7 → Dm (con Do natural) y luego A7 → Dm (con Do♯)" />
+
+Con Do natural, el paso a Dm es tranquilo. Con Do♯, el Re menor suena a llegada.
+
+## Los cinco teloneros de Do mayor
+
+| Se escribe | Se lee | Acorde | Anuncia a | Notas de fuera |
+|------------|--------|--------|-----------|----------------|
+| V/ii | el quinto del segundo | A7 | Dm | Do♯ |
+| V/iii | el quinto del tercero | B7 | Em | Re♯ y Fa♯ |
+| V/IV | el quinto del cuarto | C7 | F | Si♭ |
+| V/V | el quinto del quinto | D7 | G | Fa♯ |
+| V/vi | el quinto del sexto | E7 | Am | Sol♯ |
+
+El V/IV es curioso: es el propio acorde de casa (C) con una séptima menor añadida (Si♭). Con esa sola nota deja de sonar a casa y pasa a anunciar a F.
+
+Escucha una vuelta de cuatro acordes sin telonero y con el V/vi delante de Am:
+
+<Listen client:visible code='chord("<C Em Am F>").voicing().s("piano")' label="C, Em, Am, F: todos de la familia de Do mayor" />
+
+<Listen client:visible code='chord("<C E7 Am F>").voicing().s("piano")' label="C, E7, Am, F: el Sol♯ de E7 empuja hacia La" />
+
+## Tres ejemplos resueltos
+
+**En Sol mayor, el V/V.** El V de Sol mayor es D (Re mayor). Una quinta justa arriba de Re: Re, Mi, Fa♯, Sol, La. Sobre La, un acorde de tipo 7: **A7** (La, Do♯, Mi, Sol).
+
+**En Fa mayor, el V/ii.** El ii de Fa mayor es Gm (Sol menor). Una quinta justa arriba de Sol: Sol, La, Si♭, Do, Re. Sobre Re, tipo 7: **D7** (Re, Fa♯, La, Do). Las trampas habituales son dos: poner Dm7, que es de la tonalidad pero no empuja, o contar una cuarta en vez de una quinta y llegar a C7.
+
+**En Re mayor, el V/iii.** El iii de Re mayor es F♯m (Fa♯ menor). Una quinta justa arriba de Fa♯: Fa♯, Sol, La, Si, Do♯. Sobre Do♯, tipo 7: **C♯7** (Do♯, Mi♯, Sol♯, Si). El Mi♯ es la tecla de Fa, pero se llama Mi porque es la 3.ª de Do♯, y es la sensible de Fa♯.
+
+<Listen client:visible code='note("<[a2,c#3,e3,g3] [d3,f#3,a3] [d3,f#3,a3,c4] [g2,bb2,d3] [c#3,f3,g#3,b3] [f#3,a3,c#4]>").s("piano")' label="Los tres ejemplos: A7 → D, D7 → Gm y C♯7 → F♯m" />
+
+## Al revés: ¿a quién anuncia este acorde?
+
+La prueba también pregunta en el otro sentido: suena un acorde de tipo 7 que no es de la tonalidad y tienes que decir de qué grado es dominante secundaria. Haces la receta hacia atrás.
+
+1. **Baja una quinta justa** desde la fundamental del acorde (es lo mismo que subir 5 semitonos).
+2. **Busca esa nota en la escala** de la tonalidad y mira qué número de nota es.
+3. **Ese grado es el acorde anunciado.** La respuesta es "V/" seguido de ese grado.
+
+**En Sol mayor suena E7.** Bajas una quinta desde Mi: Mi, Re, Do, Si, La. En la escala de Sol mayor (Sol, La, Si, Do, Re, Mi, Fa♯), La es la segunda nota: el ii, Am. Respuesta: **V/ii**, que resuelve a Am.
+
+**En Fa mayor suena A7.** Bajas una quinta desde La: La, Sol, Fa, Mi, Re. En la escala de Fa mayor (Fa, Sol, La, Si♭, Do, Re, Mi), Re es la sexta nota: el vi, Dm. Respuesta: **V/vi**, que resuelve a Dm.
+
+<Listen client:visible code='note("<[e3,g#3,b3,d4] [a2,c3,e3] [a2,c#3,e3,g3] [d3,f3,a3]>").s("piano")' label="E7 → Am y luego A7 → Dm" />
+
+Fíjate en que el mismo A7 es el V/ii en Do mayor, el V/V en Sol mayor y el V/vi en Fa mayor. El acorde siempre anuncia a Re; lo que cambia es qué grado es Re en cada tonalidad.
+
+## Dos teloneros en la misma frase
+
+Se pueden usar varios seguidos, cada uno delante de su acorde:
 
 <Listen client:visible code={`stack(
   chord("<C A7 Dm E7 Am G7>").voicing(),
   chord("<C A7 Dm E7 Am G7>").rootNotes(2)
-).s("piano")`} label="Escuchar C A7 Dm E7 Am G7, con dos dominantes secundarias" />
+).s("piano")`} label="C, A7, Dm, E7, Am, G7: A7 anuncia a Dm y E7 anuncia a Am" />
 
 <details>
-  <summary>¿Por qué no hay V/vii°?</summary>
+  <summary>Para ir más lejos: ¿por qué no hay V/vii?</summary>
 
-Un acorde solo puede ser "tónica por un momento" si es mayor o menor. El vii° es disminuido, no suena a reposo, así que no se le prepara con una dominante. Por eso las dominantes secundarias van a ii, iii, IV, V y vi.
+Un acorde solo puede hacer de casa por un momento si es mayor o menor. El vii de la familia es disminuido, no suena a reposo, así que no se le pone telonero. Por eso las dominantes secundarias van solo a ii, iii, IV, V y vi.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Una dominante secundaria es el telonero de un acorde que no es la casa: su propio V7. Para encontrarla subes una quinta justa desde la fundamental del acorde anunciado y armas un acorde de tipo 7. Se escribe V/ii ("el quinto del segundo"), V/iii, V/IV, V/V o V/vi. Trae al menos una nota de fuera de la escala, que casi siempre es la sensible del acorde anunciado. Para ir al revés, bajas una quinta justa y miras qué grado es esa nota.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Construir el V7 de cualquier grado (ii, iii, IV, V, vi) en cualquier tonalidad mayor, y reconocer a qué grado prepara una dominante que no es de la tonalidad. También repasas los acordes diatónicos y el deletreo de tríadas.
+  Decir qué acorde es el V/ii, V/iii, V/IV, V/V o V/vi de cualquier tonalidad mayor, y al revés, decir de qué grado es dominante secundaria un acorde de tipo 7 que no es de la tonalidad. También repasas dos cosas que ya sabes: la familia de tríadas de una tonalidad y escribir tríadas.
 </Callout>

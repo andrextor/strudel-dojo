@@ -1,7 +1,7 @@
 // M08 · Armonía avanzada: secondary dominants, modal interchange, tritone subs, passing dim7.
 import { Chord, Note } from 'tonal'
 import { diatonicTriads } from '../../theory/chords.ts'
-import { formatNote, noteTag } from '../../theory/notes.ts'
+import { noteTag } from '../../theory/notes.ts'
 import type { Generator } from '../types.ts'
 import {
   choiceQuestion,
@@ -33,12 +33,8 @@ const readable = (pc: string) => (/(##|bb)|^(Fb|Cb|E#|B#)$/.test(pc) ? Note.enha
 // The passing root keeps its chromatic spelling (E♯°7 leads to F♯m); only doubles are respelled.
 const noDoubles = (pc: string) => (/##|bb/.test(pc) ? Note.enharmonic(pc) : pc)
 const up = (pc: string, interval: string) => Note.pitchClass(Note.transpose(pc, interval))
-const latin = (pc: string) => formatNote(pc, 'latin')
 const notesOf = (symbol: string) => Chord.get(symbol).notes
-const spelled = (symbol: string) =>
-  notesOf(symbol)
-    .map((n) => noteTag(n))
-    .join(' ')
+const spelled = (symbol: string) => notesOf(symbol).map(noteTag).join(' ')
 
 // V/ii … V/vi: degrees 2–6 of the major key (index into its triads).
 const TARGETS = [1, 2, 3, 4, 5] as const
@@ -59,7 +55,7 @@ export const secondaryDominant: Generator<KeyParams> = {
     const targetLabel = chordLabel(target.root, target.quality)
     const askChord = rng.next() < 0.5
     const others = TARGETS.filter((x) => x !== i).map((x) => triads[x])
-    const explanation = `${slash} es el V7 de ${targetLabel}: una quinta justa arriba de ${latin(target.root)}, ${prettySymbol(dom)} (${spelled(dom)}). Su tercera, ${latin(notesOf(dom)[1] ?? '')}, es la sensible que sube a ${latin(target.root)}.`
+    const explanation = `${slash} es el V7 de ${targetLabel}, el grado ${target.roman} de ${keyName(tonic)}. Una quinta justa arriba de ${noteTag(target.root)} está ${noteTag(notesOf(dom)[0] ?? '')}; sobre esa nota, un acorde de tipo 7: ${prettySymbol(dom)} (${spelled(dom)}). Su tercera, ${noteTag(notesOf(dom)[1] ?? '')}, es la sensible que sube a ${noteTag(target.root)}. Al revés: una quinta justa abajo de ${noteTag(notesOf(dom)[0] ?? '')} está ${noteTag(target.root)}.`
     const audio = `note("<${chordAudio(notesOf(dom))} ${chordAudio(target.notes)}>").s("piano")`
     if (askChord) {
       return choiceQuestion(
@@ -125,7 +121,13 @@ export const borrowedChord: Generator<KeyParams> = {
     const chord = minor[b.i]
     if (!chord) throw new Error('missing triad')
     const label = chordLabel(chord.root, chord.quality)
-    const explanation = `${label} es el ${b.roman} de ${keyName(tonic, 'minor')}, la menor paralela: misma tónica, otra escala. En ${keyName(tonic)} ese grado es ${major[b.i]?.roman ?? ''} (${chordLabel(major[b.i]?.root ?? '', major[b.i]?.quality ?? 'major')}); el préstamo le da un color más oscuro.`
+    const own = major[b.i]
+    const ownLabel = chordLabel(own?.root ?? '', own?.quality ?? 'major')
+    const how =
+      b.roman === 'iv'
+        ? `Está sobre el mismo 4.º grado que ${ownLabel}, pero es menor: por eso se escribe iv, en minúscula`
+        : `Su fundamental, ${noteTag(chord.root)}, es el grado ${b.i + 1} de ${keyName(tonic)} (${noteTag(own?.root ?? '')}) bajado un semitono: por eso lleva ♭ delante, tenga o no bemol la nota`
+    const explanation = `${label} viene de ${keyName(tonic, 'minor')}, la menor paralela: misma casa, otras notas. ${how}. En ${keyName(tonic)} ese puesto lo ocupa ${own?.roman ?? ''} (${ownLabel}); el préstamo le da un color más oscuro.`
     if (rng.next() < 0.5) {
       return choiceQuestion(
         rng,
@@ -169,11 +171,11 @@ export const tritoneSub: Generator<KeyParams> = {
     const dom = `${root}7`
     const sub = `${subOf(root)}7`
     const [, third = '', , seventh = ''] = notesOf(dom)
-    const explanation = `${prettySymbol(sub)} está a un tritono (quinta disminuida) de ${prettySymbol(dom)} y comparte su tritono interior: ${latin(third)} y ${latin(seventh)}, la tercera y la séptima. Por eso lo sustituye y resuelve igual a ${latin(tonic)}, con el bajo bajando medio tono.`
+    const explanation = `El V7 de ${keyName(tonic)} es ${prettySymbol(dom)}. A 6 semitonos de ${noteTag(root)} (un tritono) está ${noteTag(subOf(root))}: el sustituto es ${prettySymbol(sub)}. Los dos comparten ${noteTag(third)} y ${noteTag(seventh)}, la 3.ª y la 7.ª de ${prettySymbol(dom)}. Por eso lo sustituye y llega igual a ${noteTag(tonic)}, con el bajo bajando un semitono.`
     const variant = rng.pick(['plain', 'reharm', 'shared'] as const)
     if (variant === 'shared') {
       const [r = '', , fifth = ''] = notesOf(dom)
-      const pair = (a: string, c: string) => `${latin(a)} y ${latin(c)}`
+      const pair = (a: string, c: string) => `${noteTag(a)} y ${noteTag(c)}`
       return choiceQuestion(
         rng,
         {
@@ -196,7 +198,7 @@ export const tritoneSub: Generator<KeyParams> = {
         generator: 'tritone-sub',
         skill: 'tritone-sub',
         prompt: reharm
-          ? `En ${keyName(tonic)}, reharmoniza ${prettySymbol(ii)} – ${prettySymbol(dom)} – ${prettySymbol(`${tonic}maj7`)} cambiando el V7 por su sustituto tritonal. ¿Qué acorde va en lugar de ${prettySymbol(dom)}?`
+          ? `En ${keyName(tonic)}, rearmoniza ${prettySymbol(ii)} – ${prettySymbol(dom)} – ${prettySymbol(`${tonic}maj7`)} cambiando el V7 por su sustituto tritonal. ¿Qué acorde va en lugar de ${prettySymbol(dom)}?`
           : `¿Cuál es el sustituto tritonal de ${prettySymbol(dom)}?`,
         ...(reharm && {
           audio: `note("<${[ii, sub, `${tonic}maj7`].map((c) => chordAudio(notesOf(c))).join(' ')}>").s("piano")`,
@@ -243,7 +245,7 @@ export const passingChord: Generator<KeyParams> = {
     const passing = `${passRoot}dim7`
     const fromLabel = chordLabel(from.root, from.quality)
     const toLabel = chordLabel(to.root, to.quality)
-    const bass = [from.root, passRoot, to.root].map(latin).join(' → ')
+    const bass = [from.root, passRoot, to.root].map(noteTag).join(' → ')
     return choiceQuestion(
       rng,
       {
@@ -252,7 +254,7 @@ export const passingChord: Generator<KeyParams> = {
         skill: 'passing-chords',
         prompt: `En ${keyName(tonic)} vas de ${fromLabel} a ${toLabel} y quieres que el bajo ${ascending ? 'suba' : 'baje'} por semitonos. ¿Qué acorde de paso va en medio?`,
         audio: `note("<${[from.notes, notesOf(passing), to.notes].map((n) => chordAudio(n)).join(' ')}>").s("piano")`,
-        explanation: `${prettySymbol(passing)} (${spelled(passing)}) llena el hueco: el bajo hace ${bass}, todo por semitonos, y el disminuido empuja hacia ${toLabel}.`,
+        explanation: `Entre ${noteTag(from.root)} y ${noteTag(to.root)} hay una tecla. Como el bajo ${ascending ? 'sube' : 'baja'}, se nombra como ${noteTag(from.root)} ${ascending ? 'subida' : 'bajada'} un semitono: ${noteTag(passRoot)}. Sobre ella va un acorde °7: ${prettySymbol(passing)} (${spelled(passing)}). El bajo hace ${bass}, todo por semitonos, y el disminuido empuja hacia ${toLabel}.`,
       },
       prettySymbol(passing),
       rng.shuffle([

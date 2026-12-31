@@ -4,39 +4,113 @@ title: Sustitución tritonal
 ---
 import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
+import CircleOfFifths from '../../components/lesson/CircleOfFifths.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  La **sustitución tritonal** (*tritone substitution*) cambia un V7 por el acorde de séptima de dominante que está a un tritono (quinta disminuida) de él: G7 → **D♭7**. Funciona porque los dos comparten la tercera y la séptima. Respecto a la tónica es un **♭II7**, y su bajo baja medio tono hasta ella.
-</Callout>
+Escucha tres acordes que vuelven a casa. Después escúchalos otra vez con el de en medio cambiado por otro.
 
-## El tritono compartido
+<Listen client:visible code='note("<[d3,f3,a3,c4] [g2,b2,d3,f3] [c3,e3,g3,b3] ~>").s("piano")' label="La vuelta a casa de siempre" />
 
-El corazón de G7 es el tritono entre Si (tercera) y Fa (séptima): es lo que pide resolver. D♭7 (Re♭, Fa, La♭, Do♭) tiene las mismas dos notas, cambiadas de papel: Fa es su tercera y Do♭, que suena como Si, su séptima.
+<Listen client:visible code='note("<[d3,f3,a3,c4] [db3,f3,ab3,cb4] [c3,e3,g3,b3] ~>").s("piano")' label="La misma vuelta con otro acorde en medio" />
 
-<Keyboard low="C4" high="B4" highlight={["F", "B"]} labels="name" label="El tritono Fa–Si que comparten G7 y D♭7" />
+La segunda suena más picante, más a jazz, y aun así llega a casa igual de bien. El acorde nuevo parece no tener nada que ver con el original, pero por dentro los dos tienen **el mismo corazón**. Lo único que cambia es el bajo.
 
-| V7 | G7 | C7 | D7 | A7 | E7 |
-|----|----|----|----|----|----|
-| Sustituto | D♭7 | G♭7 | A♭7 | E♭7 | B♭7 |
+## El corazón de un acorde que pide volver
 
-Para encontrarlo, cuenta una quinta disminuida desde la fundamental: de Sol a Re♭, de Do a Sol♭. Cuando el nombre sale con doble alteración o con Fa♭/Do♭ (de B♭7 saldría F♭7), se escribe con su enharmónico: E7.
+Los tres acordes del primer audio son Dm7, G7 y Cmaj7 (Re menor séptima, Sol séptima y Do mayor séptima). G7 es la **dominante** de Do mayor: el acorde del quinto grado con séptima, el V7, el que más empuja hacia casa.
 
-## Reharmonizar un ii–V–I
+Lo que empuja son dos de sus notas: **Si**, su 3.ª, y **Fa**, su 7.ª. Escúchalas solas, y adónde quieren ir.
 
-El ii–V–I de Do mayor es Dm7 G7 Cmaj7. Con el sustituto, Dm7 D♭7 Cmaj7, el bajo baja por semitonos: Re, Re♭, Do.
+<Listen client:visible code='note("<[b3,f4] [c4,e4]>").s("piano")' label="Si y Fa solas, y adónde van: Do y Mi" />
 
-<Listen client:visible code='note("<[d3,f3,a3,c4] [g2,b2,d3,f3] [c3,e3,g3,b3]>").s("piano")' label="Escuchar Dm7 G7 Cmaj7" />
+Si y Fa están a 6 semitonos (un semitono es la tecla de al lado). Esa distancia es justo media octava y se llama **tritono**. Es la más inquieta que hay, y es el corazón de G7.
 
-<Listen client:visible code='note("<[d3,f3,a3,c4] [db3,f3,ab3,cb4] [c3,e3,g3,b3]>").s("piano")' label="Escuchar Dm7 D♭7 Cmaj7, con el sustituto tritonal" />
+<Keyboard low="G3" high="B4" highlight={["G3", "D4"]} compare={["B3", "F4"]} labels="name" label="G7: Sol, Si, Re y Fa. En otro color, su corazón: Si y Fa" />
 
-Aplica el truco a una cadena de dominantes: cambiando A7 por E♭7 y G7 por D♭7, el bajo baja de Mi a Do sin saltos.
+## El mismo corazón con otro bajo
+
+Como el tritono mide media octava, pasa algo curioso: de Si a Fa hay 6 semitonos, y de Fa al siguiente Si hay otros 6. Es igual por arriba que por abajo. Por eso **hay otro acorde de tipo 7 que tiene exactamente esas dos notas**: D♭7 (Re bemol séptima).
+
+D♭7 es Re♭, Fa, La♭ y Do♭. El Do♭ es la misma tecla que Si: una tecla con dos nombres, lo que se llama **enarmónico**. Las dos notas del corazón solo cambian de papel:
+
+| | 3.ª | 7.ª |
+|---|-----|-----|
+| G7 | Si | Fa |
+| D♭7 | Fa | Do♭ (la tecla de Si) |
+
+<Keyboard low="C4" high="C5" highlight={["Db4", "Ab4"]} compare={["F4", "Cb5"]} labels="name" label="D♭7: Re♭, Fa, La♭ y Do♭. En otro color, el mismo corazón: Fa y Do♭ (la tecla de Si)" />
+
+Escucha el corazón quieto mientras el bajo cambia de Sol a Re♭:
+
+<Listen client:visible code={`stack(
+  note("<[f3,b3] [f3,b3]>"),
+  note("<g2 db2>")
+).s("piano")`} label="Fa y Si con bajo en Sol (G7) y luego con bajo en Re♭ (D♭7)" />
+
+Cambiar G7 por D♭7 se llama **sustitución tritonal**, porque las fundamentales de los dos acordes (Sol y Re♭) también están a un tritono. D♭7 es el **sustituto tritonal** de G7.
+
+## Cómo encontrar el sustituto
+
+En el círculo de quintas, el reloj de las tonalidades, el sustituto es siempre **el de enfrente**:
+
+<CircleOfFifths highlight={["G", "Db"]} label="Sol y Re♭ están uno frente al otro, a seis horas de distancia" />
+
+Sin el dibujo, se hace en tres pasos:
+
+1. **Encuentra el V7 de la tonalidad**: la quinta nota de la escala, con un acorde de tipo 7. En Do mayor, G7.
+2. **Cuenta 6 semitonos desde su fundamental.** Da igual subir que bajar: llegas a la misma tecla. Desde Sol, Re♭.
+3. **Pon ahí otro acorde de tipo 7.** D♭7.
+
+Para comprobarlo: el sustituto siempre queda **un semitono encima de la casa**. En Do mayor, Re♭ está pegado a Do. Por eso respecto a la tonalidad se escribe **♭II7**, que se lee "segundo bemol siete": un acorde de tipo 7 sobre el segundo grado bajado un semitono. Y por eso el bajo llega a casa bajando un solo semitono.
+
+El nombre del sustituto se escribe normalmente con ♭ (D♭7 y no C♯7). Solo cuando saldría un nombre raro como Do♭ o Fa♭ se usa su enarmónico: B7 en vez de C♭7, E7 en vez de F♭7.
+
+| Tonalidad | V7 | Sustituto | Notas que comparten |
+|-----------|----|-----------|---------------------|
+| Do mayor | G7 | D♭7 | Si y Fa |
+| Fa mayor | C7 | G♭7 | Mi y Si♭ |
+| Sol mayor | D7 | A♭7 | Fa♯ y Do |
+| Si♭ mayor | F7 | B7 | La y Mi♭ |
+| Re mayor | A7 | E♭7 | Do♯ y Sol |
+
+Las notas que comparten son siempre **la 3.ª y la 7.ª del V7**, y se nombran como en el V7. En el sustituto alguna puede tener su otro nombre: el Fa♯ de D7 aparece en A♭7 como Sol♭.
+
+## Rearmonizar la vuelta a casa
+
+**Rearmonizar** es cambiar los acordes de una frase sin cambiar su melodía. La frase que más se rearmoniza así es la del principio, la cadena de los grados 2, 5 y 1, que se escribe **ii–V–I** y se lee "dos, cinco, uno". Cambias el V7 por su sustituto y el bajo baja de semitono en semitono: en Do mayor, Re, Re♭, Do.
+
+## Tres ejemplos resueltos
+
+**En Fa mayor: Gm7, C7, Fmaj7.** El V7 es C7. Seis semitonos desde Do: Sol♭. El sustituto es **G♭7** (Sol♭, Si♭, Re♭, Fa♭), un semitono encima de Fa. La frase queda Gm7, G♭7, Fmaj7, con el bajo Sol, Sol♭, Fa.
+
+<Listen client:visible code='note("<[g2,bb2,d3,f3] [c3,e3,g3,bb3] [f2,a2,c3,e3] ~ [g2,bb2,d3,f3] [gb2,bb2,db3,e3] [f2,a2,c3,e3] ~>").s("piano")' label="En Fa mayor: Gm7, C7, Fmaj7 y luego Gm7, G♭7, Fmaj7" />
+
+**En Si♭ mayor: Cm7, F7, B♭maj7.** El V7 es F7. Seis semitonos desde Fa: la tecla de Si. Como quinta disminuida se llamaría Do♭, un nombre raro, así que se escribe Si: el sustituto es **B7**, un semitono encima de Si♭. La frase queda Cm7, B7, B♭maj7.
+
+<Listen client:visible code='note("<[c3,eb3,g3,bb3] [f2,a2,c3,eb3] [bb2,d3,f3,a3] ~ [c3,eb3,g3,bb3] [b2,d#3,f#3,a3] [bb2,d3,f3,a3] ~>").s("piano")' label="En Si♭ mayor: Cm7, F7, B♭maj7 y luego Cm7, B7, B♭maj7" />
+
+**¿Qué dos notas comparten A7 y su sustituto E♭7?** A7 es La, Do♯, Mi, Sol. Su 3.ª y su 7.ª son **Do♯ y Sol**. En E♭7 (Mi♭, Sol, Si♭, Re♭) están las dos: Sol es su 3.ª y Re♭, la tecla de Do♯, su 7.ª.
+
+## Una cadena entera, antes y después
+
+El truco sirve para cualquier acorde de tipo 7 que anuncie a otro, no solo para el V7 de la tonalidad. Esta cadena en Do mayor tiene dos: A7, que anuncia a Dm7, y G7, que anuncia a Cmaj7.
+
+<Listen client:visible code={`stack(
+  note("<[d3,g3,b3] [c#3,e3,g3] [c3,f3,a3] [b2,d3,f3] [b2,e3,g3]>"),
+  note("<e2 a1 d2 g1 c2>")
+).s("piano")`} label="Antes: Em7, A7, Dm7, G7, Cmaj7. El bajo va a saltos" />
+
+Cambia A7 por E♭7 y G7 por D♭7, y el bajo baja de Mi a Do sin saltarse ninguna tecla:
 
 <Listen client:visible code={`stack(
   note("<[d3,g3,b3] [db3,g3,bb3] [c3,f3,a3] [cb3,f3,ab3] [b2,e3,g3]>"),
   note("<e2 eb2 d2 db2 c2>")
-).s("piano")`} label="Escuchar la cadena con el bajo por semitonos" />
+).s("piano")`} label="Después: Em7, E♭7, Dm7, D♭7, Cmaj7. El bajo baja Mi, Mi♭, Re, Re♭, Do" />
+
+<Callout tone="info" title="En resumen">
+  El corazón de un acorde de tipo 7 es el tritono entre su 3.ª y su 7.ª. Hay otro acorde de tipo 7 con ese mismo corazón: el que está a 6 semitonos, enfrente en el círculo. Ese es su sustituto tritonal. Respecto a la tonalidad es el ♭II7, queda un semitono encima de la casa y llega a ella bajando un semitono. En Do mayor, G7 se cambia por D♭7, y los dos comparten Si y Fa.
+</Callout>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Encontrar el sustituto tritonal del V7 de cualquier tonalidad, decir qué dos notas comparte con él y usarlo en un ii–V–I. También repasas dominantes secundarias, préstamos e inversiones.
+  Decir cuál es el sustituto tritonal de un V7, decir qué dos notas comparte con él, y elegir el acorde que reemplaza al V7 en un ii–V–I, en cualquier tonalidad mayor. También repasas cuatro cosas que ya sabes: dominantes secundarias, préstamos de la menor paralela, nombrar tríadas aunque estén invertidas y la familia de tríadas de una tonalidad.
 </Callout>
