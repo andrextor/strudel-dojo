@@ -332,6 +332,7 @@ export default function QuestionCard({
                 mode={instrumentMode}
                 notation={notation}
                 states={states}
+                labels="name"
                 spelling={spelling}
                 sound={prefs.sound}
                 onPick={onPick}
