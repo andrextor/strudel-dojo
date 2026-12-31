@@ -191,6 +191,16 @@ test('guitar progress: optional, validated field by field, merged by best BPM', 
   assert.equal(mergeProgress(parsed, other).guitar?.minRms, 0.02)
 })
 
+test('ear game records: optional, invalid scores dropped, merged by best score', () => {
+  const base = emptyProgress()
+  assert.equal(parseProgress(base).earBest, undefined)
+  const parsed = parseProgress({ ...base, earBest: { a: 300, b: -1, c: 'x' } })
+  assert.deepEqual(parsed.earBest, { a: 300 })
+  const other = { ...base, earBest: { a: 200, d: 50 } }
+  assert.deepEqual(mergeProgress(parsed, other).earBest, { a: 300, d: 50 })
+  assert.deepEqual(mergeProgress(base, other).earBest, { a: 200, d: 50 })
+})
+
 test('a deleted scroll does not come back in a merge, unless it was edited afterwards', () => {
   const scroll = { id: 's1', name: 'Uno', code: 's("bd")', updatedAt: '2026-01-01T00:00:00.000Z' }
   const kept = { ...emptyProgress(), scrolls: [scroll] }

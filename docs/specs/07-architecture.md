@@ -44,7 +44,7 @@ Los segmentos son los ids en minúsculas y sin prefijo repetido: `M01-T03` → `
 | `/strudel/kata/[kata]` | `KataView` | Editor, brief, aserciones en vivo, pista. |
 | `/resultado?intento=` | `ResultView` | El intento es dinámico (cliente), por eso usa query. |
 | `/repaso` | `ReviewSession` | Repaso espaciado. |
-| `/oido` | `EarGym` | Entrenamiento auditivo libre por tipo. |
+| `/oido` | `EarGym` | Juego "Atrapa la nota" y entrenamiento auditivo libre por tipo. |
 | `/dojo` | `DojoRepl` | REPL libre. |
 | `/progreso` | `ProgressView` | Estadísticas por habilidad, perfiles, respaldo, preferencias. |
 | `/api/sensei/{hint,review,explain}` | — | `prerender = false`. |

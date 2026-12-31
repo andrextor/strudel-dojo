@@ -459,3 +459,29 @@
     transform: scale(1.1, 0.88);
   }
 }
+
+/* Ear game: the column lights up where the note lands, and a hit opens a ring on the key. */
+@keyframes game-beam {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes game-ring {
+  from {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@utility game-beam {
+  animation: game-beam 900ms ease-out both;
+}
+@utility game-ring {
+  animation: game-ring 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}

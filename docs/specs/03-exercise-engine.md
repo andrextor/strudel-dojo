@@ -104,6 +104,18 @@ Los generadores de los módulos posteriores se añaden en su fase de contenido. 
 
 La pregunta trae `audio`: código Strudel (p. ej. `note("c4 e4").s("piano")`) que reproduce el motor de `04-strudel-engine.md`. La tónica y el registro se sortean para que no se adivine por altura absoluta. Botones: "Repetir", "Más lento" (`.slow(2)`) y "Solo la primera nota". Se puede repetir sin penalización.
 
+### Juego "Atrapa la nota"
+
+Es la vista inicial de `/oido`; los ejercicios de siempre están en "Práctica libre". Las reglas viven en `features/ear/game.ts` (puro, con tests).
+
+- Suena Do de referencia, luego suena una nota y cae. Hay que tocar su tecla antes de que llegue al piano. Hay una sola nota a la vez, para que el oído no mezcle dos.
+- **De oído** la nota cae como "?" y no muestra su columna hasta resolverse. **Con guía** cae sobre su tecla; como se lee en pantalla, no cuenta para `note-ear` ni para `practiceDays`.
+- 1, 2 o 3 octavas. Con una, cualquier Do vale como Do; con más, la octava cuenta.
+- Empieza con Do, Mi y Sol. Cada 8 aciertos sube el nivel: entra una nota, cae más rápido, se recupera una vida y vuelve a sonar Do.
+- 5 vidas. Una tecla equivocada o una nota que llega al piano cuesta una; suenan la tocada y la correcta. Acertar da de 50 a 100 puntos según lo que faltaba por caer, por un multiplicador de racha (×2 a las 5, hasta ×4).
+- El récord se guarda en `earBest`, uno por combinación de opciones.
+- Entrada: pantalla, teclado del computador (con una octava) y MIDI si está activo en el perfil.
+
 ## Repaso espaciado
 
 Cada respuesta en prueba o práctica actualiza `skillStats[skill]` (cuenta de aciertos y errores, última vez vista, caja Leitner 1–5). La sesión de "Repaso" toma 10 preguntas de las habilidades **ya desbloqueadas**, ponderando caja baja y tiempo desde la última vista. Las fórmulas viven en `features/review/schedule.ts` con tests.

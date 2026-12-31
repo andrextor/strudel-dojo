@@ -259,6 +259,8 @@ function readGuitar(v: unknown): GuitarState {
   }
 }
 
+const readScore = (v: unknown): number | null => (isInt(v) && v > 0 ? v : null)
+
 export function parseProgress(raw: unknown): ProgressState {
   if (!isObject(raw) || raw.version !== 1) return emptyProgress()
   const days = record(raw.practiceDays, readDay)
@@ -277,6 +279,7 @@ export function parseProgress(raw: unknown): ProgressState {
     prefs: readPrefs(raw.prefs),
     backedUpAt: isString(raw.backedUpAt) ? raw.backedUpAt : null,
     ...(raw.guitar === undefined ? {} : { guitar: readGuitar(raw.guitar) }),
+    ...(isObject(raw.earBest) ? { earBest: record(raw.earBest, readScore) } : {}),
   }
 }
 
@@ -415,6 +418,9 @@ export function mergeProgress(current: ProgressState, incoming: ProgressState): 
     scrolls: [...scrolls.values()],
     ...(Object.keys(deletedScrolls).length > 0 ? { deletedScrolls } : {}),
     ...mergeGuitar(current.guitar, incoming.guitar),
+    ...(current.earBest || incoming.earBest
+      ? { earBest: mergeBy(current.earBest ?? {}, incoming.earBest ?? {}, Math.max) }
+      : {}),
   }
 }
 
