@@ -6,39 +6,116 @@ import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Cada modo tiene una **nota característica** (*characteristic note*): la que lo separa de la escala mayor o menor más parecida. Dórico = menor con 6.ª mayor; frigio = menor con 2.ª menor; lidio = mayor con 4.ª aumentada; mixolidio = mayor con 7.ª menor; locrio = frigio con 5.ª disminuida. Si quieres que se oiga el modo, toca esa nota.
-</Callout>
+Escucha dos veces la misma frase. Son casi gemelas: entre una y otra cambia una sola nota. ¿La encuentras?
 
-## Una nota cambia todo
+<Listen client:visible code='stack(note("d2").s("piano"), n("0 2 4 5 4 2 0 ~").scale("<D3:aeolian D3:dorian>").s("piano"))' label="Dos frases gemelas sobre un Re grave: solo cambia una nota" />
 
-| Modo | Se parece a… | Nota característica | En Re |
-|---|---|---|---|
-| dórico | menor natural | 6.ª mayor | Si (en vez de Si♭) |
-| frigio | menor natural | 2.ª menor | Mi♭ (en vez de Mi) |
-| lidio | mayor | 4.ª aumentada | Sol♯ (en vez de Sol) |
-| mixolidio | mayor | 7.ª menor | Do (en vez de Do♯) |
-| eólico | dórico | 6.ª menor | Si♭ (en vez de Si) |
-| locrio | frigio | 5.ª disminuida | La♭ (en vez de La) |
+Es la cuarta nota de la frase, la más aguda. La primera vez es Si♭ y suena triste; la segunda es Si y suena más luminosa. Esa nota es como el lunar que distingue a dos gemelos.
 
-<Keyboard low="D4" high="D5" highlight={["D", "E", "F", "G", "A", "B", "C"]} labels="name" label="Re dórico: igual que Re menor natural, pero con Si en lugar de Si♭" />
+La primera frase está en Re menor natural y la segunda en Re **dórico**, uno de los siete modos. Un **modo** son las notas de una escala mayor con otra de sus notas haciendo de casa. Lo que acabas de oír es que cada modo se parece muchísimo a una escala corriente, la mayor o la menor natural, y se distingue de ella por una sola nota. Esa es su **nota característica**: su lunar.
 
-<Listen client:visible code='n("0 2 4 5 4 2").scale("<D:dorian D:aeolian>").s("piano")' label="Escuchar Re dórico y luego Re eólico: solo cambia el Si" />
+<Keyboard low="D4" high="D5" highlight={["D", "E", "F", "G", "A", "C"]} compare={["B"]} labels="name" label="Re dórico: las notas de Re menor natural, menos una. En lugar de Si♭ tiene Si" />
 
-<Listen client:visible code='n("0 1 2 3 4 3 2 1").scale("<F:lydian F:major>").s("piano")' label="Escuchar Fa lidio y luego Fa mayor: Si contra Si♭" />
+## Dos familias de gemelos
 
-## Vamps que subrayan el color
+Las notas de un modo se numeran desde la casa: la 2.ª es la segunda nota, la 6.ª es la sexta. Lo primero que separa a los modos es su 3.ª:
 
-Una **vamp** es un acorde o dos que se repiten mientras la melodía da vueltas. Sobre una vamp de un solo acorde, la nota característica es la que dice el modo: cae en tiempo fuerte, dura más o suena más fuerte.
+- Si la 3.ª está a 4 semitonos de la casa (un semitono es la tecla de al lado), el modo **suena a mayor**. Son el jónico, el lidio y el mixolidio. El jónico *es* la escala mayor; los otros dos son sus gemelos.
+- Si la 3.ª está a 3 semitonos, el modo **suena a menor**. Son el eólico, el dórico, el frigio y el locrio. El eólico *es* la escala menor natural; los demás son sus gemelos.
 
-<Listen client:visible code='stack(note("d2").s("piano"), n("0 2 5 4 5 2 0 ~").scale("D3:dorian").s("piano"))' label="Escuchar una vamp en Re dórico que insiste en Si" />
+### Los que suenan a mayor
+
+El **lidio** es una escala mayor con la 4.ª un semitono más alta. Esa 4.ª subida le da un aire de sueño.
+
+<Listen client:visible code='stack(note("f2").s("piano"), n("0 1 2 3 4 3 2 0").scale("<F3:major F3:lydian>").s("piano"))' label="Fa mayor y Fa lidio: cambia la 4.ª, de Si♭ a Si" />
+
+El **mixolidio** es una escala mayor con la 7.ª un semitono más baja. Pierde el empujón final hacia la casa y suena más relajado.
+
+<Listen client:visible code='stack(note("g2").s("piano"), n("4 5 6 7 6 5 4 ~").scale("<G3:major G3:mixolydian>").s("piano"))' label="Sol mayor y Sol mixolidio: cambia la 7.ª, de Fa♯ a Fa" />
+
+### Los que suenan a menor
+
+El **dórico** es una menor natural con la 6.ª un semitono más alta. Es el del principio: menor, pero con una luz.
+
+El **frigio** es una menor natural con la 2.ª un semitono más baja, pegada a la casa. Suena oscuro y recuerda al flamenco.
+
+<Listen client:visible code='stack(note("e2").s("piano"), n("0 1 2 4 2 1 0 ~").scale("<E3:aeolian E3:phrygian>").s("piano"))' label="Mi menor natural y Mi frigio: cambia la 2.ª, de Fa♯ a Fa" />
+
+El **eólico** es la propia menor natural. Su gemelo más parecido es el dórico, así que su lunar es la misma 6.ª, pero baja: la que hace que suene triste.
+
+El **locrio** es un frigio con la 5.ª un semitono más baja. La 5.ª es la nota que da estabilidad a una escala; al bajarla, el locrio no termina de sentirse en casa.
+
+<Listen client:visible code='stack(note("b2").s("piano"), n("0 2 4 2 0 4 0 ~").scale("<B3:phrygian B3:locrian>").s("piano"))' label="Si frigio y Si locrio: cambia la 5.ª, de Fa♯ a Fa" />
+
+El **jónico** es la escala mayor, la referencia de todos. No tiene lunar y la prueba no lo pregunta.
+
+## Cómo encontrar la nota característica
+
+No hace falta escribir el modo entero. Parte de la **escala mayor que empieza en la misma casa** y mueve una nota:
+
+| Modo | Suena a | Su lunar | Qué haces con esa nota de la escala mayor | Con casa en Re |
+|------|---------|----------|--------------------------------------------|----------------|
+| lidio | mayor | la 4.ª | súbela un semitono | Sol♯ |
+| mixolidio | mayor | la 7.ª | bájala un semitono | Do |
+| dórico | menor | la 6.ª | déjala como está | Si |
+| eólico | menor | la 6.ª | bájala un semitono | Si♭ |
+| frigio | menor | la 2.ª | bájala un semitono | Mi♭ |
+| locrio | menor | la 5.ª | bájala un semitono | La♭ |
+
+¿Por qué en el dórico no se toca? Porque la menor natural es una mayor con la 3.ª, la 6.ª y la 7.ª bajadas, y el dórico vuelve a subir la 6.ª: queda igual que en la mayor.
+
+1. **Escribe la escala mayor** que empieza en la casa del modo.
+2. **Busca la nota del lunar** contando desde la casa: la 2.ª, la 4.ª, la 5.ª, la 6.ª o la 7.ª.
+3. **Súbela, bájala o déjala** según la tabla, **sin cambiarle el nombre**: un Fa♯ que baja es Fa; un Si♭ que sube es Si; un La que baja es La♭.
+
+## Cuatro ejemplos resueltos
+
+**Sol mixolidio.** Sol mayor es Sol La Si Do Re Mi Fa♯. La 7.ª es Fa♯. Bájala: **Fa**.
+
+**Fa lidio.** Fa mayor es Fa Sol La Si♭ Do Re Mi. La 4.ª es Si♭. Súbela: el bemol desaparece y queda **Si**.
+
+**La dórico.** La mayor es La Si Do♯ Re Mi Fa♯ Sol♯. La 6.ª es Fa♯. Se queda como está: **Fa♯**.
+
+**Do eólico.** Do mayor es Do Re Mi Fa Sol La Si. La 6.ª es La. Bájala: **La♭**.
+
+<Listen client:visible code='stack(note("c2").s("piano"), n("0 2 4 5 4 2 0 ~").scale("<C3:dorian C3:aeolian>").s("piano"))' label="Do dórico (con La) y Do eólico (con La♭)" />
+
+En la prueba salen además casos con nombres raros. La regla es la misma: el nombre de la nota no cambia.
+
+- **Si lidio.** Si mayor es Si Do♯ Re♯ Mi Fa♯ Sol♯ La♯. La 4.ª es Mi; al subirla es **Mi♯**, no Fa, aunque sea la misma tecla.
+- **Fa locrio.** Fa mayor es Fa Sol La Si♭ Do Re Mi. La 5.ª es Do; al bajarla es **Do♭**, no Si.
+- **Mi frigio.** Mi mayor es Mi Fa♯ Sol♯ La Si Do♯ Re♯. La 2.ª es Fa♯; al bajarla es **Fa**.
+
+## Hacer que el lunar se oiga
+
+Una **vamp** es un trocito de música que se repite en bucle mientras la melodía da vueltas encima. Sobre una vamp con la casa fija en el grave, el modo solo se nota si la melodía toca su nota característica. Escucha una frase en Re que la evita, y la misma frase cuando la incluye:
+
+<Listen client:visible code='stack(note("d2").s("piano"), note("<[d3 f3 a3 g3 f3 e3 d3 ~] [d3 f3 a3 b3 a3 f3 d3 ~]>").s("piano"))' label="Primero sin Si: no se sabe si es dórico o menor natural. Luego con Si: es dórico" />
+
+Si quieres que tu melodía suene a un modo, haz que su lunar caiga en un sitio importante: al principio de un compás, en una nota larga o en la más aguda.
+
+<Listen client:visible code='stack(note("g2").s("piano"), note("g3 b3 d4 f4 d4 f4 e4 d4").s("piano"))' label="Una vamp en Sol mixolidio que insiste en el Fa" />
+
+## Repaso para la prueba
+
+La prueba mezcla tres cosas que ya sabes:
+
+- **Escribir un modo entero.** Encuentra su escala madre, que es la escala mayor de la que salen sus notas. Sol dórico: el dórico ocupa la 2.ª nota de su escala madre, así que bajas 2 semitonos desde Sol y llegas a Fa mayor. Sus notas desde Sol: Sol La Si♭ Do Re Mi Fa.
+- **Escribir las notas de un acorde de tres notas.** Toma la nota que le da nombre, salta un nombre y salta otro. Luego cuenta semitonos: el mayor tiene 4 y 3 (Mi♭ mayor: Mi♭ Sol Si♭); el menor, 3 y 4 (Fa menor: Fa La♭ Do); el disminuido, 3 y 3 (Si disminuido: Si Re Fa).
+- **Escribir una escala mayor.** Los siete nombres en orden desde la casa, con los ♯ o ♭ de su armadura. La mayor: La Si Do♯ Re Mi Fa♯ Sol♯.
+
+## Para ir más lejos
 
 <details>
-  <summary>¿Y el jónico?</summary>
+  <summary>¿Y si me preguntan por el lunar del jónico?</summary>
 
-El jónico es la escala mayor, la referencia contra la que comparas lidio y mixolidio. Si te piden su "nota característica", piensa en la 4.ª justa: es justo lo que el lidio sube.
+Como es la referencia, no tiene. Si alguien insiste, se suele señalar su 4.ª, que es justo la nota que el lidio sube, o su 7.ª, que es la que el mixolidio baja.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Cada modo es gemelo de la escala mayor o de la menor natural y se distingue por una nota, su nota característica: lidio, la 4.ª subida; mixolidio, la 7.ª bajada; dórico, la 6.ª alta; eólico, la 6.ª baja; frigio, la 2.ª bajada; locrio, la 5.ª bajada. Para que un modo se oiga, hay que tocar esa nota.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Decir la nota característica de cualquier modo desde cualquier tónica natural, bien deletreada, y repasar tríadas y escalas mayores de M02 y M03.
+  Escribir la nota característica de un modo (dórico, frigio, lidio, mixolidio, eólico o locrio) desde Do, Re, Mi, Fa, Sol, La o Si, con su nombre exacto; escribir un modo entero; escribir las notas de acordes mayores, menores y disminuidos; y escribir escalas mayores.
 </Callout>

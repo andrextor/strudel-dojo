@@ -2,41 +2,145 @@
 topic: M06-T03
 title: Modos paralelos
 ---
+import Listen from '../../features/strudel/Listen.tsx'
 import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
+import CircleOfFifths from '../../components/lesson/CircleOfFifths.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Los modos **paralelos** (*parallel modes*) comparten tónica: Do lidio, Do jónico, Do mixolidio… Ordenados de más brillante a más oscuro, cada uno baja **una sola nota** del anterior: lidio → jónico → mixolidio → dórico → eólico → frigio → locrio.
-</Callout>
+Imagina un regulador de luz con siete posiciones, de la más clara a la más oscura. Ahora escucha la misma subida de notas siete veces seguidas sobre un Do grave que no se mueve. Cada vez la luz baja un punto.
+
+<Listen client:visible code='stack(note("c2").s("piano"), n("0 1 2 3 4 5 6 7").scale("<C3:lydian C3:ionian C3:mixolydian C3:dorian C3:aeolian C3:phrygian C3:locrian>").s("piano"))' label="La misma subida desde Do, siete veces: de la más luminosa a la más oscura" />
+
+La casa es siempre Do. Lo que cambia, una a una, son las notas que hay entre un Do y el siguiente. Cada posición del regulador es un **modo**: una manera de repartir las siete notas alrededor de la casa.
+
+Hasta ahora comparabas modos **relativos**: mismas notas, otra casa (Do jónico y Re dórico usan las teclas blancas). Aquí los comparas **paralelos**: misma casa, otras notas (Do jónico y Do dórico). Así es como se oye de verdad la diferencia entre uno y otro.
 
 ## La escalera de la luz
 
-| Paso | Modo de Do | Qué nota baja | Notas |
-|---|---|---|---|
-| — | lidio | — | Do Re Mi Fa♯ Sol La Si |
-| 1 | jónico | 4.ª (Fa♯ → Fa) | Do Re Mi Fa Sol La Si |
-| 2 | mixolidio | 7.ª (Si → Si♭) | Do Re Mi Fa Sol La Si♭ |
-| 3 | dórico | 3.ª (Mi → Mi♭) | Do Re Mi♭ Fa Sol La Si♭ |
-| 4 | eólico | 6.ª (La → La♭) | Do Re Mi♭ Fa Sol La♭ Si♭ |
-| 5 | frigio | 2.ª (Re → Re♭) | Do Re♭ Mi♭ Fa Sol La♭ Si♭ |
-| 6 | locrio | 5.ª (Sol → Sol♭) | Do Re♭ Mi♭ Fa Sol♭ La♭ Si♭ |
+Empieza en el más luminoso, el lidio, y baja. En cada peldaño **una sola nota baja un semitono** (a la tecla de al lado), y las demás se quedan. Las notas se numeran desde la casa: la 4.ª es la cuarta nota, la 7.ª la séptima.
 
-Los tres primeros tienen tercera mayor (suenan "mayores"); dórico, eólico y frigio, tercera menor; el locrio tiene además la quinta disminuida, por eso casi nunca hace de tónica estable.
+| Peldaño | Modo | Qué nota baja | Con casa en Do |
+|---------|------|---------------|----------------|
+| el más brillante | **lidio** | — | Do Re Mi Fa♯ Sol La Si |
+| 1 | **jónico** (la escala mayor) | la 4.ª | Do Re Mi **Fa** Sol La Si |
+| 2 | **mixolidio** | la 7.ª | Do Re Mi Fa Sol La **Si♭** |
+| 3 | **dórico** | la 3.ª | Do Re **Mi♭** Fa Sol La Si♭ |
+| 4 | **eólico** (la menor natural) | la 6.ª | Do Re Mi♭ Fa Sol **La♭** Si♭ |
+| 5 | **frigio** | la 2.ª | Do **Re♭** Mi♭ Fa Sol La♭ Si♭ |
+| 6, el más oscuro | **locrio** | la 5.ª | Do Re♭ Mi♭ Fa **Sol♭** La♭ Si♭ |
 
-<Keyboard low="C4" high="C5" highlight={["C", "D", "E", "F#", "G", "A", "B"]} labels="name" label="Do lidio, el más brillante: Fa♯" />
+Escucha cada peldaño por separado: primero el modo de arriba y luego el de abajo.
 
-<Keyboard low="C4" high="C5" highlight={["C", "Db", "Eb", "F", "Gb", "Ab", "Bb"]} labels="name" label="Do locrio, el más oscuro: cinco notas bajadas" />
+<Listen client:visible code='stack(note("c2").s("piano"), n("0 1 2 3 4 5 6 7").scale("<C3:lydian C3:ionian>").s("piano"))' label="De Do lidio a Do jónico: baja la 4.ª, de Fa♯ a Fa" />
+
+<Listen client:visible code='stack(note("c2").s("piano"), n("0 1 2 3 4 5 6 7").scale("<C3:ionian C3:mixolydian>").s("piano"))' label="De Do jónico a Do mixolidio: baja la 7.ª, de Si a Si♭" />
+
+<Listen client:visible code='stack(note("c2").s("piano"), n("0 1 2 3 4 5 6 7").scale("<C3:mixolydian C3:dorian>").s("piano"))' label="De Do mixolidio a Do dórico: baja la 3.ª, de Mi a Mi♭" />
+
+<Listen client:visible code='stack(note("c2").s("piano"), n("0 1 2 3 4 5 6 7").scale("<C3:dorian C3:aeolian>").s("piano"))' label="De Do dórico a Do eólico: baja la 6.ª, de La a La♭" />
+
+<Listen client:visible code='stack(note("c2").s("piano"), n("0 1 2 3 4 5 6 7").scale("<C3:aeolian C3:phrygian>").s("piano"))' label="De Do eólico a Do frigio: baja la 2.ª, de Re a Re♭" />
+
+<Listen client:visible code='stack(note("c2").s("piano"), n("0 1 2 3 4 5 6 7").scale("<C3:phrygian C3:locrian>").s("piano"))' label="De Do frigio a Do locrio: baja la 5.ª, de Sol a Sol♭" />
+
+<Keyboard low="C4" high="C5" highlight={["C", "D", "E", "G", "A", "B"]} compare={["F#"]} labels="name" label="Do lidio, el más brillante: la escala mayor con una nota subida, Fa♯" />
+
+<Keyboard low="C4" high="C5" highlight={["C", "F"]} compare={["Db", "Eb", "Gb", "Ab", "Bb"]} labels="name" label="Do locrio, el más oscuro: cinco notas bajadas respecto a Do mayor" />
+
+### Cómo recordar el orden
+
+El orden de los modos es **lidio, jónico, mixolidio, dórico, eólico, frigio, locrio**. Dilo como una palabra: *li-jo-mi-do-eo-fri-lo*. Las notas que bajan van en este orden: **4.ª, 7.ª, 3.ª, 6.ª, 2.ª, 5.ª**.
+
+La regla para comparar dos modos cualesquiera: **cuantas más notas bajadas, más oscuro**. El lidio tiene una subida; el jónico, ninguna; el mixolidio, una bajada; el dórico, dos; el eólico, tres; el frigio, cuatro; el locrio, cinco.
+
+Los tres primeros (lidio, jónico, mixolidio) conservan la 3.ª alta y suenan a mayor. Desde el dórico la 3.ª está baja y suenan a menor.
+
+### Por qué ese orden
+
+Cada modo saca sus notas de una escala mayor, su escala madre. Las de los siete modos de Do van seguidas en el círculo de quintas, el reloj de las tonalidades: cada peldaño hacia lo oscuro es una hora a la izquierda, es decir, un bemol más.
+
+<CircleOfFifths highlight={["G", "C", "F", "Bb", "Eb", "Ab", "Db"]} minors={false} label="Las escalas madre de los siete modos de Do: de Sol mayor (Do lidio) a Re♭ mayor (Do locrio), una hora a la izquierda por peldaño" />
+
+## Reconocer un modo por sus notas
+
+Cuando te dan las notas y la casa, compáralas con la escala mayor de esa misma casa.
+
+1. **Escribe la escala mayor** que empieza en la casa.
+2. **Marca qué notas son distintas**, y si están subidas o bajadas.
+3. **Lee el resultado:**
+
+| Frente a la escala mayor | Modo |
+|--------------------------|------|
+| la 4.ª subida | lidio |
+| nada cambia | jónico |
+| baja la 7.ª | mixolidio |
+| bajan la 3.ª y la 7.ª | dórico |
+| bajan la 3.ª, la 6.ª y la 7.ª | eólico |
+| bajan la 2.ª, la 3.ª, la 6.ª y la 7.ª | frigio |
+| bajan la 2.ª, la 3.ª, la 5.ª, la 6.ª y la 7.ª | locrio |
+
+### Tres ejemplos resueltos
+
+**Desde Do suena Do Re Mi♭ Fa Sol La Si♭.** Do mayor es Do Re Mi Fa Sol La Si. Cambian Mi♭ y Si♭: bajan la 3.ª y la 7.ª. Es **Do dórico**.
+
+**Desde Re suena Re Mi Fa♯ Sol La Si Do.** Re mayor es Re Mi Fa♯ Sol La Si Do♯. Solo cambia el Do, que debería ser Do♯: baja la 7.ª. Es **Re mixolidio**. Ojo: aquí la nota bajada no lleva bemol; es un sostenido que desaparece.
+
+**Desde Fa suena Fa Sol La Si Do Re Mi.** Fa mayor es Fa Sol La Si♭ Do Re Mi. Solo cambia el Si, que debería ser Si♭: la 4.ª está subida. Es **Fa lidio**. Al revés que antes: la nota subida no lleva sostenido; es un bemol que desaparece.
+
+<Listen client:visible code='stack(note("<d2 f2>").s("piano"), n("0 1 2 3 4 5 6 7").scale("<D3:mixolydian F3:lydian>").s("piano"))' label="Re mixolidio y Fa lidio" />
+
+### De un modo al siguiente
+
+Si te preguntan qué nota cambia entre un modo y el que está un peldaño más abajo, la respuesta está en la escalera y no depende de la casa:
+
+- **De Sol dórico a Sol eólico** baja la 6.ª: Mi pasa a Mi♭.
+- **De La lidio a La jónico** baja la 4.ª: Re♯ pasa a Re.
 
 ## De oído
 
-Para reconocer un modo, primero decide si su tercera es mayor o menor. Luego busca su color: ¿la 4.ª sube (lidio)? ¿la 7.ª baja (mixolidio)? ¿la 6.ª es luminosa (dórico) o triste (eólico)? ¿la 2.ª está pegada a la tónica (frigio)?
+En la prueba oyes el modo subiendo y bajando desde su casa, sin que nadie te diga las notas. Hazte tres preguntas, en este orden:
+
+1. **¿La 3.ª está alta o baja?** Es la tercera nota de la subida. Alta: suena a mayor (lidio, jónico o mixolidio). Baja: suena a menor (dórico, eólico, frigio o locrio).
+2. **Si suena a mayor, escucha la 7.ª**, la última nota antes de llegar arriba. Si no está pegada a la casa y la llegada suena floja, es **mixolidio**. Si está pegada y empuja, pasa a la pregunta 3.
+3. **Busca la nota de color.**
+   - Suena a mayor y la 4.ª es rara, demasiado alta: **lidio**. Si la 4.ª es normal: **jónico**.
+   - Suena a menor y la 2.ª está pegada a la casa, casi tropezando con ella: **frigio**. Si además la 5.ª suena encogida e inestable: **locrio**.
+   - Suena a menor, la 2.ª es normal y la 6.ª es luminosa: **dórico**. Si la 6.ª es triste: **eólico**.
+
+En los modos que suenan a menor la 7.ª siempre está baja, así que no sirve para distinguirlos: ve directo a la nota de color.
+
+Empieza por los cuatro de la práctica. Dos suenan a mayor y dos a menor:
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7 6 5 4 3 2 1 0 ~").scale("<D3:ionian D3:mixolydian>").s("piano").slow(2)' label="Suenan a mayor: Re jónico (la 7.ª empuja hacia la casa) y Re mixolidio (la 7.ª queda floja)" />
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7 6 5 4 3 2 1 0 ~").scale("<D3:dorian D3:aeolian>").s("piano").slow(2)' label="Suenan a menor: Re dórico (la 6.ª luminosa) y Re eólico (la 6.ª triste)" />
+
+Y después los tres que quedan:
+
+<Listen client:visible code='n("0 1 2 3 4 5 6 7 6 5 4 3 2 1 0 ~").scale("<D3:lydian D3:phrygian D3:locrian>").s("piano").slow(2)' label="Re lidio (la 4.ª demasiado alta), Re frigio (la 2.ª pegada a la casa) y Re locrio (además, la 5.ª encogida)" />
+
+<Callout tone="hint" title="Canta antes de responder">
+  Después de oírlo, canta la subida despacio y párate en la nota que te suene distinta de la escala mayor o de la menor de siempre. Esa es la nota de color.
+</Callout>
+
+## Repaso para la prueba
+
+- **La nota característica** de un modo es la que lo distingue de su gemelo: la 4.ª subida del lidio, la 7.ª bajada del mixolidio, la 6.ª alta del dórico, la 6.ª baja del eólico, la 2.ª bajada del frigio y la 5.ª bajada del locrio. En Do: Fa♯, Si♭, La, La♭, Re♭ y Sol♭.
+- **La familia de acordes de una tonalidad mayor.** Sobre cada nota de la escala se forma un acorde, y se numeran con romanos: en mayúscula los mayores, en minúscula los menores y con ° los disminuidos. El orden es siempre I, ii, iii, IV, V, vi, vii°. En Sol mayor: Sol mayor, La menor, Si menor, Do mayor, Re mayor, Mi menor y Fa♯ disminuido. El IV de Sol mayor es Do mayor.
+- **La familia de una tonalidad menor.** El orden es i, ii°, III, iv, v, VI, VII. En Mi menor: Mi menor, Fa♯ disminuido, Sol mayor, La menor, Si menor, Do mayor y Re mayor. Si menor es el v de Mi menor.
+
+## Para ir más lejos
 
 <details>
-  <summary>¿Relativos o paralelos?</summary>
+  <summary>¿Por qué el locrio casi no se usa?</summary>
 
-**Relativos**: mismas notas, distinta tónica (Do jónico y Re dórico). **Paralelos**: misma tónica, distintas notas (Do jónico y Do dórico). Para escribirlos piensas en relativos; para oírlos y compararlos, en paralelos.
+Porque su 5.ª está encogida. El acorde que se forma sobre la casa es disminuido y no descansa: suena a que la música tiene que seguir. Los otros seis modos tienen un acorde de casa mayor o menor, que sí descansa.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Los modos paralelos comparten casa y se ordenan de brillante a oscuro: lidio, jónico, mixolidio, dórico, eólico, frigio, locrio. En cada paso baja una sola nota: la 4.ª, la 7.ª, la 3.ª, la 6.ª, la 2.ª y la 5.ª. Para reconocer uno, compara con la escala mayor de la misma casa; de oído, pregunta por la 3.ª, luego por la 7.ª y luego por la nota de color.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Ordenar los modos de brillante a oscuro, decir qué nota cambia entre dos vecinos, reconocer un modo por sus notas o de oído, y repasar los acordes de una tonalidad (M03).
+  Reconocer un modo por sus notas; decir cuál de dos modos suena más brillante o más oscuro; decir qué nota baja entre un modo y el siguiente; reconocer de oído cualquiera de los siete modos; escribir la nota característica de un modo; y relacionar acordes y grados en una tonalidad mayor y en una menor.
 </Callout>

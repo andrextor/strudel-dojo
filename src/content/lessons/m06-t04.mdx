@@ -3,47 +3,163 @@ topic: M06-T04
 title: Progresiones modales
 ---
 import Listen from '../../features/strudel/Listen.tsx'
-import Fretboard from '../../components/lesson/LessonFretboard.tsx'
+import Keyboard from '../../components/lesson/LessonKeyboard.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  Un modo se sostiene con pocos acordes que repiten su nota característica sin caer en la tonalidad mayor o menor: **i–IV** dórico, **I–♭VII** mixolidio, **i–♭II** frigio, **I–II** lidio, **i–♭VI–♭VII** eólico. Un **dron** (*drone*), una nota grave que no se mueve, fija la tónica.
+Escucha estos dos acordes, que van y vienen como un columpio.
+
+<Listen client:visible code='note("<[d3,f3,a3] [g3,b3,d4]>").s("piano")' label="Un columpio de dos acordes" />
+
+Ahora este otro columpio, que empieza en la misma nota.
+
+<Listen client:visible code='note("<[d3,f#3,a3] [c3,e3,g3]>").s("piano")' label="Otro columpio de dos acordes, con otro color" />
+
+Ninguno de los dos cuenta una historia con principio y final: se quedan ahí, meciéndose, y cada uno pinta un ambiente distinto. Dos acordes en vaivén bastan para pintar un color.
+
+Ese vaivén que se repite se llama **vamp**. Y el color que pinta es el de un **modo**: una escala con su casa y su nota característica, la que lo distingue de la escala mayor o menor de siempre. El primer columpio suena a Re dórico y el segundo a Re mixolidio.
+
+## Cómo se leen los símbolos
+
+En esta lección los acordes van con su nombre corto: **D** es Re mayor, **Dm** es Re menor (la m quiere decir menor), **E♭** es Mi♭ mayor.
+
+Los acordes de una vamp se numeran con romanos, contando desde la casa. El número dice sobre qué nota de la escala está el acorde; en mayúscula es mayor y en minúscula, menor.
+
+- **I** o **i** ("el uno") es el acorde de la casa.
+- **IV** ("el cuatro") está sobre la cuarta nota: 5 semitonos encima de la casa. Un semitono es la tecla de al lado.
+- **II** ("el dos") está sobre la segunda nota: 2 semitonos encima de la casa.
+
+Algunos llevan un ♭ delante. Quiere decir que esa nota está **un semitono más baja** que en la escala mayor de la casa:
+
+- **♭VII** se lee "el séptimo bemol". Es el acorde mayor que está **2 semitonos debajo de la casa**.
+- **♭II** se lee "el segundo bemol". Es el acorde mayor que está **1 semitono encima de la casa**.
+- **♭VI** se lee "el sexto bemol". Es el acorde mayor que está **4 semitonos debajo de la casa**.
+
+<Keyboard low="A3" high="G4" highlight={["D4"]} compare={["Bb3", "C4", "Eb4"]} labels="name" label="Con casa en Re: el ♭VI empieza en Si♭, el ♭VII en Do y el ♭II en Mi♭" />
+
+<Callout tone="warning" title="El ♭ del símbolo no siempre es un ♭ en la nota">
+  Con casa en Re, la séptima nota de Re mayor es Do♯. Bajada un semitono es Do: el ♭VII de Re es Do mayor (C), sin ningún bemol a la vista. El ♭ del símbolo solo dice "un semitono más abajo que en la escala mayor".
 </Callout>
+
+Cuando viste la familia de acordes de una tonalidad menor, el sexto y el séptimo se escribían VI y VII a secas, porque se contaba dentro de la escala menor. Aquí se cuenta siempre contra la escala mayor para poder comparar todos los modos con la misma vara.
 
 ## Cinco vamps, cinco colores
 
-| Modo | Vamp | En Re | Dónde está el color |
-|---|---|---|---|
-| dórico | i–IV | Dm – G | Si, la 3.ª de G |
-| mixolidio | I–♭VII | D – C | Do, la fundamental de C |
-| frigio | i–♭II | Dm – E♭ | Mi♭, la fundamental de E♭ |
-| lidio | I–II | D – E | Sol♯, la 3.ª de E |
-| eólico | i–♭VI–♭VII | Dm – B♭ – C | Si♭, la fundamental de B♭ |
+Cada vamp junta el acorde de la casa con el acorde que lleva dentro la nota característica del modo.
 
-<Listen client:visible code='chord("<Dm G>").voicing().s("piano")' label="Escuchar i–IV en Re dórico" />
+| Modo | Vamp | Con casa en Re | Dónde está el color |
+|------|------|----------------|---------------------|
+| dórico | i–IV | Dm – G | G lleva un Si: la 6.ª alta del dórico |
+| mixolidio | I–♭VII | D – C | C empieza en Do: la 7.ª bajada del mixolidio |
+| frigio | i–♭II | Dm – E♭ | E♭ empieza en Mi♭: la 2.ª bajada del frigio |
+| lidio | I–II | D – E | E lleva un Sol♯: la 4.ª subida del lidio |
+| eólico | i–♭VI–♭VII | Dm – B♭ – C | B♭ empieza en Si♭: la 6.ª baja del eólico |
 
-<Listen client:visible code='chord("<D C>").voicing().s("piano")' label="Escuchar I–♭VII en Re mixolidio" />
+<Listen client:visible code='note("<[d3,f3,a3] [g3,b3,d4]>").s("piano")' label="Re dórico, i–IV: Dm y G" />
 
-<Listen client:visible code='chord("<Em F>").voicing().s("piano")' label="Escuchar i–♭II en Mi frigio" />
+<Listen client:visible code='note("<[d3,f#3,a3] [c3,e3,g3]>").s("piano")' label="Re mixolidio, I–♭VII: D y C" />
 
-<Callout tone="hint" title="Evita el V">
-  En dórico o mixolidio, el acorde del 5.º grado es menor (Am en Re dórico, Am en Re mixolidio). Si lo cambias por A mayor, aparece la sensible Do♯ y el oído se va a Re menor o Re mayor de siempre.
+<Listen client:visible code='note("<[d3,f3,a3] [eb3,g3,bb3]>").s("piano")' label="Re frigio, i–♭II: Dm y E♭" />
+
+<Listen client:visible code='note("<[d3,f#3,a3] [e3,g#3,b3]>").s("piano")' label="Re lidio, I–II: D y E" />
+
+<Listen client:visible code='note("<[d3,f3,a3] [bb3,d4,f4] [c3,e3,g3]>").s("piano")' label="Re eólico, i–♭VI–♭VII: Dm, B♭ y C" />
+
+¿De verdad una nota cambia el color? Escucha la vamp dórica y luego la misma con el Si bajado a Si♭, que convierte G en Gm (Sol menor):
+
+<Listen client:visible code='note("<[d3,f3,a3] [g3,b3,d4] [d3,f3,a3] [g3,b3,d4] [d3,f3,a3] [g3,bb3,d4] [d3,f3,a3] [g3,bb3,d4]>").s("piano")' label="Dm–G suena a dórico; Dm–Gm suena a Re menor de siempre" />
+
+La vamp dórica la conoces: el vaivén de "Oye como va" es La menor y Re mayor, un i–IV en La dórico.
+
+<Callout tone="hint" title="Evita el V mayor">
+  En una vamp dórica o mixolidia no pongas el acorde mayor que está 7 semitonos encima de la casa (A, La mayor, si la casa es Re). Trae un Do♯ pegado a la casa que pide resolver, y el oído vuelve a Re mayor o Re menor de siempre: el color modal se pierde.
 </Callout>
 
-## Drones y pedales
+## Reconocer el modo leyendo los acordes
 
-Un dron largo en la tónica hace que cualquier nota de arriba se escuche contra ella: así el color del modo aparece aunque toques una sola línea.
+La pregunta te dice la casa y los acordes: "Una vamp gira sobre Re alternando Re menor (Dm), Sol mayor (G)".
 
-<Listen client:visible code='stack(note("d2").s("sawtooth").sustain(1).lpf(500).room(0.6), n("<[0 2 4 5] [4 5 7 5]>").scale("D3:dorian").s("piano"))' label="Escuchar una línea en Re dórico sobre un dron de Re" />
+1. **Mira el acorde de la casa: ¿es mayor o menor?**
+2. **Cuenta los acordes.** Si son tres, es la vamp eólica.
+3. **Mide dónde empieza el segundo acorde** respecto a la casa, en semitonos.
 
-<Fretboard highlight={["D", "E", "F", "G", "A", "B", "C"]} frets={7} label="Re dórico del traste 0 al 7: toca sobre la cuerda Re al aire como dron" />
+| El acorde de la casa es… | El otro acorde es mayor y empieza… | Modo |
+|---------------------------|-------------------------------------|------|
+| menor | 5 semitonos encima de la casa | dórico |
+| menor | 1 semitono encima de la casa | frigio |
+| menor | son dos: uno 4 semitonos debajo y otro 2 semitonos debajo | eólico |
+| mayor | 2 semitonos debajo de la casa | mixolidio |
+| mayor | 2 semitonos encima de la casa | lidio |
+
+### Cuatro ejemplos resueltos
+
+- **Sobre Sol: Sol mayor (G), Fa mayor (F).** La casa es mayor. Fa está 2 semitonos debajo de Sol: **mixolidio**.
+- **Sobre La: La menor (Am), Re mayor (D).** La casa es menor. Re está 5 semitonos encima de La: **dórico**.
+- **Sobre Si: Si menor (Bm), Do mayor (C).** La casa es menor. Do está 1 semitono encima de Si: **frigio**. Aquí el "segundo bemol" es un Do sin bemol, porque la segunda nota de Si mayor es Do♯.
+- **Sobre Mi: Mi menor (Em), Do mayor (C), Re mayor (D).** La casa es menor y hay tres acordes. Do está 4 semitonos debajo de Mi y Re, 2 debajo: **eólico**.
+
+Un caso que engaña: **sobre Fa, Fa mayor (F) y Sol mayor (G)**. Parecen dos acordes de Do mayor, pero la casa es Fa. Casa mayor, y Sol está 2 semitonos encima: **lidio**.
+
+<Listen client:visible code='note("<[g3,b3,d4] [f3,a3,c4] [g3,b3,d4] [f3,a3,c4] [f3,a3,c4] [g3,b3,d4] [f3,a3,c4] [g3,b3,d4]>").s("piano")' label="Los mismos dos acordes: con casa en Sol es mixolidio; con casa en Fa es lidio" />
+
+## Reconocer el modo de oído
+
+En la prueba de oído suena la vamp y **el primer acorde es siempre la casa**.
+
+1. **¿Cuántos acordes distintos oyes?** Tres: **eólico**.
+2. **¿El primero suena a mayor o a menor?**
+3. **Canta la nota más grave del primer acorde y luego la del segundo.** ¿El segundo empieza en la nota vecina de arriba, en la vecina de abajo o lejos?
+   - Casa menor, y el segundo acorde está pegado por arriba, casi rozando, con un aire oscuro: **frigio**.
+   - Casa menor, y el segundo acorde está lejos y trae una luz inesperada: **dórico**.
+   - Casa mayor, y el segundo acorde empieza en la vecina de abajo, con sabor a rock: **mixolidio**.
+   - Casa mayor, y el segundo acorde empieza en la vecina de arriba, brillante y como flotando: **lidio**.
+
+A veces el segundo acorde suena en otra altura del piano y la "vecina de abajo" aparece más aguda. Por eso conviene cantar las notas: el nombre de la nota es el mismo suene donde suene.
+
+<Listen client:visible code='note("<[c3,e3,g3] [bb3,d4,f4]>").s("piano")' label="Do mixolidio: el ♭VII (Si♭) suena aquí por encima de la casa, pero sigue siendo la nota vecina de abajo" />
+
+## Dictado en dórico
+
+La práctica incluye un dictado: oyes cuatro notas en un modo dórico, te dicen la casa y escribes las notas en orden.
+
+Para tenerlo fácil, escribe antes la escala. El dórico saca sus notas de la escala mayor que está 2 semitonos debajo de su casa (su escala madre). Re dórico usa las notas de Do mayor: Re Mi Fa Sol La Si Do. Sol dórico usa las de Fa mayor: Sol La Si♭ Do Re Mi Fa.
+
+1. **Escribe las siete notas del dórico** en fila, como una escalera, empezando por la casa.
+2. **La primera nota es la casa**, y la segunda siempre sube.
+3. **Para cada nota siguiente pregúntate dos cosas:** ¿sube o baja?, ¿va al peldaño de al lado o se salta uno? Nunca salta más de eso.
+4. **Sigue el camino en la escalera** y apunta cada nota.
+
+**Ejemplo en Re dórico.** Suena: casa, salto arriba, paso abajo, salto arriba. En la escalera Re Mi Fa Sol La Si Do: Re, salto a Fa, paso a Mi, salto a Sol. Respuesta: **Re Fa Mi Sol**.
+
+<Listen client:visible code='note("d4 f4 e4 g4").s("piano")' label="Dictado en Re dórico: casa, salto arriba, paso abajo, salto arriba" />
+
+**Ejemplo en Sol dórico.** Suena: casa, paso arriba, salto arriba, paso abajo. En la escalera Sol La Si♭ Do Re Mi Fa: Sol, paso a La, salto a Do, paso a Si♭. Respuesta: **Sol La Do Si♭**.
+
+<Listen client:visible code='note("g4 a4 c5 bb4").s("piano")' label="Dictado en Sol dórico: casa, paso arriba, salto arriba, paso abajo" />
+
+## Una nota fija en el bajo
+
+No hacen falta acordes para que un modo suene. Si dejas la casa sonando en el grave sin moverse (los músicos lo llaman *dron*), cualquier melodía de arriba se oye contra ella, y el color aparece solo.
+
+<Listen client:visible code='stack(note("d2").s("piano"), n("<[0 2 4 5] [4 5 7 5]>").scale("D3:dorian").s("piano"))' label="Una melodía en Re dórico sobre un Re fijo en el bajo" />
+
+## Repaso para la prueba
+
+- **Modos con la misma casa.** De brillante a oscuro: lidio, jónico, mixolidio, dórico, eólico, frigio, locrio. En cada paso baja una nota: la 4.ª, la 7.ª, la 3.ª, la 6.ª, la 2.ª y la 5.ª.
+- **La familia de acordes de una tonalidad mayor:** I, ii, iii, IV, V, vi, vii°. En Fa mayor: Fa mayor, Sol menor, La menor, Si♭ mayor, Do mayor, Re menor y Mi disminuido (el ° quiere decir disminuido).
+- **La familia de una tonalidad menor:** i, ii°, III, iv, v, VI, VII. En Re menor: Re menor, Mi disminuido, Fa mayor, Sol menor, La menor, Si♭ mayor y Do mayor.
+
+## Para ir más lejos
 
 <details>
   <summary>¿Por qué el i–♭VI–♭VII suena tan épico?</summary>
 
-En eólico, ♭VI y ♭VII suben por tonos hacia la tónica (Si♭ → Do → Re), sin la sensible de la menor armónica. Esa subida sin tensión de dominante es la marca del rock y de muchas bandas sonoras.
+En la vamp eólica, el ♭VI y el ♭VII suben de tono en tono hasta la casa (Si♭, Do, Re). Llegan con fuerza, pero sin la nota pegada a la casa que usa la música clásica para cerrar. Esa subida es una marca del rock y de muchas bandas sonoras.
 </details>
 
+<Callout tone="info" title="En resumen">
+  Una vamp es un vaivén de dos o tres acordes que se repite. Cada modo tiene la suya, hecha con el acorde de la casa y el que lleva su nota característica: i–IV dórico, I–♭VII mixolidio, i–♭II frigio, I–II lidio, i–♭VI–♭VII eólico. Para reconocerla, mira si la casa es mayor o menor y dónde empieza el otro acorde.
+</Callout>
+
 <Callout tone="info" title="Para la prueba necesitas…">
-  Reconocer qué modo sugiere una vamp, leyendo sus acordes o de oído, y repasar los acordes de las tonalidades mayor y menor de M03.
+  Decir qué modo sugiere una vamp, leyendo sus acordes o de oído (el primer acorde es la casa); comparar modos con la misma casa; y relacionar acordes y grados en una tonalidad mayor y en una menor.
 </Callout>

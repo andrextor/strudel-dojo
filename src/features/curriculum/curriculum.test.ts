@@ -333,14 +333,6 @@ test('theory questions show no code', () => {
 // Spec 11 (lesson pedagogy). Lessons still waiting for their rewrite are listed here; P19
 // removes each one as it is rewritten, and the list ends empty.
 const NOT_YET_CLEAR = new Set<string>([
-  'm05-t01.mdx',
-  'm05-t02.mdx',
-  'm05-t03.mdx',
-  'm05-t04.mdx',
-  'm06-t01.mdx',
-  'm06-t02.mdx',
-  'm06-t03.mdx',
-  'm06-t04.mdx',
 ])
 const BANNED_WORDS =
   /\bletras?\b|\bdeletre\w*|avoid note|cuatriada|enharm|reharm|`tonal`|\bStrudel\b|En 30 segundos/i
