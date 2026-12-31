@@ -14,6 +14,7 @@ El copy visible está en español; código, identificadores, nombres de archivo 
 |-----------------|-----|
 | Cualquier cosa (primera vez) | `docs/specs/00-product.md`, `docs/specs/07-architecture.md` |
 | Contenido, módulos, etapas, lecciones | `docs/specs/01-curriculum.md`, `docs/specs/02-content-model.md`, `docs/specs/09-two-courses.md` |
+| Escribir o corregir una lección de teoría | `docs/specs/11-lesson-pedagogy.md` |
 | Generadores, calificación, oído | `docs/specs/03-exercise-engine.md` |
 | Strudel, editor, katas, audio | `docs/specs/04-strudel-engine.md` |
 | Progreso, perfiles, respaldo | `docs/specs/05-progression.md` |

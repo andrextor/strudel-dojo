@@ -123,6 +123,8 @@ Cada lección importa sus componentes al inicio del MDX. `Listen`, `Example` y `
 
 Las lecciones de teoría no llevan `<Example>`, `<StrudelRef>` ni encabezados `## Strudel`: un test lo exige.
 
+Las lecciones de teoría siguen `11-lesson-pedagogy.md` (plantilla, glosario y lista de comprobación), que manda sobre las reglas de abajo cuando difieran.
+
 Reglas para escribir lecciones:
 - Que sean cortas: lo que se lee en 5–8 minutos. La práctica enseña el resto.
 - Cada concepto nuevo trae un `<Listen>` o un `<Example>`: si no suena, no está terminado.
