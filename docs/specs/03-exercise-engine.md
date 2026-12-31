@@ -106,15 +106,23 @@ La pregunta trae `audio`: código Strudel (p. ej. `note("c4 e4").s("piano")`) qu
 
 ### Juego "Atrapa la nota"
 
-Es la vista inicial de `/oido`; los ejercicios de siempre están en "Práctica libre". Las reglas viven en `features/ear/game.ts` (puro, con tests).
+Es la vista inicial de `/oido`; los ejercicios de siempre están en "Práctica libre". Las reglas son puras y tienen tests: `features/ear/game.ts` (puntaje, niveles) y `features/ear/songs.ts` (canciones, partitura en el tiempo, juez). `scene.ts` dibuja la escena en un canvas y `GameStage.tsx` es lo común a los dos modos. Entrada: pantalla, teclado del computador (con una octava) y MIDI si está activo en el perfil. El récord se guarda en `earBest`, uno por combinación de opciones o por canción.
+
+**Oído infinito**
 
 - Suena Do de referencia, luego suena una nota y cae. Hay que tocar su tecla antes de que llegue al piano. Hay una sola nota a la vez, para que el oído no mezcle dos.
 - **De oído** la nota cae como "?" y no muestra su columna hasta resolverse. **Con guía** cae sobre su tecla; como se lee en pantalla, no cuenta para `note-ear` ni para `practiceDays`.
 - 1, 2 o 3 octavas. Con una, cualquier Do vale como Do; con más, la octava cuenta.
-- Empieza con Do, Mi y Sol. Cada 8 aciertos sube el nivel: entra una nota, cae más rápido, se recupera una vida y vuelve a sonar Do.
+- Empieza con Do, Mi y Sol (con ♯, con las siete naturales y un sostenido). Cada 8 aciertos sube el nivel: entra una nota, cae más rápido, se recupera una vida y vuelve a sonar Do.
 - 5 vidas. Una tecla equivocada o una nota que llega al piano cuesta una; suenan la tocada y la correcta. Acertar da de 50 a 100 puntos según lo que faltaba por caer, por un multiplicador de racha (×2 a las 5, hasta ×4).
-- El récord se guarda en `earBest`, uno por combinación de opciones.
-- Entrada: pantalla, teclado del computador (con una octava) y MIDI si está activo en el perfil.
+
+**Canciones**
+
+- Melodías de dominio público dentro de C4–C5, con batería y 4 tiempos de entrada. El reloj es el del `AudioContext`.
+- **Con guía** las notas caen seguidas sobre sus teclas. **De oído** cada frase suena primero y luego cae oculta, para repetirla de memoria.
+- Se acierta a ±280 ms; a ±100 ms es "Perfecto". Tocar lejos de una nota solo suena, sin castigo. No hay vidas: 50, 80 y 95 % de aciertos dan 1, 2 y 3 estrellas.
+- No cuentan para `skillStats` ni `practiceDays`: un error puede ser de ritmo y no de oído.
+- Al volver de una pausa el reloj retrocede 1.5 s.
 
 ## Repaso espaciado
 

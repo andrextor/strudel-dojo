@@ -24,6 +24,7 @@ Fases en orden. Cada fase es autocontenida: dice qué leer, qué construir, cóm
 | P17 | [Sincronización con Supabase](P17-cloud-sync.md) | El progreso viaja solo entre dispositivos, con `localStorage` como caché y enlace por correo. |
 | P18 | Compañero del dojo | Criatura que lleva tu cinturón, reacciona a resultados y racha, y baila con tu patrón. Reglas en `DESIGN.md`. |
 | P19 | [Lecciones claras](P19-clear-lessons.md) | Las 40 lecciones de teoría reescritas con la pedagogía de `docs/specs/11-lesson-pedagogy.md`: primero se oye, después se nombra. Empieza por Intervalos. |
+| P20 | Juego de oído | "Atrapa la nota" en `/oido`: notas que caen y se reconocen de oído, y canciones completas al ritmo. Reglas en `docs/specs/03-exercise-engine.md`. |
 
 P05 y P06 pueden ir en paralelo tras P04. P08 necesita P07. P09 puede ir antes que P08 si se prefiere. P13–P16 van en orden y siguen `docs/specs/09-two-courses.md`.
 

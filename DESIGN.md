@@ -119,6 +119,7 @@ Relleno del cinturón; el texto sobre ellos es `belt-on` (fijo, en ambos temas),
 - **Diapasón** (`components/music/Fretboard.tsx`): 6 cuerdas, afinación estándar configurable, 0–15 trastes, marcadores en 3-5-7-9-12. Mismos estados que el teclado.
 - **Editor Strudel**: superficie `dojo-raised`, gutter `dojo-surface`, mini-notation en `dojo-gold`, funciones en `dojo-violet`, números en `dojo-neon`, eventos activos con fondo neón al 20 %.
 - **Visual del patrón**: pianoroll con notas en `dojo-neon` y la línea de reproducción en `dojo-torii`.
+- **Juego de oído** (`features/ear/scene.ts`): la escena **siempre es de noche**, en los dos temas, con la clase `.night`, que repite los tokens oscuros. Una pista en perspectiva sale de un torii y sus carriles coinciden con las teclas. Nota visible = `dojo-neon` (negras en `dojo-gold`); oculta = `dojo-violet` con "?"; con racha de 5, la pista y el cielo pasan a `dojo-torii`. Con reduced-motion no hay chispas, ondas ni sacudida; las notas siguen cayendo porque son el contenido.
 - **Fondo**: una rejilla tenue (líneas `dojo-hairline` cada 32 px) con un degradado radial violeta muy sutil arriba. Es estático.
 
 ## Vocabulario de íconos
