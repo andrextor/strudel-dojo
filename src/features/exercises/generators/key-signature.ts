@@ -1,5 +1,5 @@
-import { formatNote } from '../../theory/notes.ts'
-import { type KeySignature, keySignature } from '../../theory/scales.ts'
+import { formatNote, noteTag } from '../../theory/notes.ts'
+import { type KeySignature, keySignature, relativeMajor } from '../../theory/scales.ts'
 import type { Generator } from '../types.ts'
 import { MAJOR_TONICS, MINOR_TONICS } from './_shared.ts'
 
@@ -52,6 +52,15 @@ export const keySignatureGen: Generator<Params> = {
     const options = rng.shuffle([correct, ...distractors])
 
     const modeEs = params.minor ? 'menor' : 'mayor'
+    const major = params.minor ? (relativeMajor(tonic) ?? tonic) : tonic
+    const side = sig?.type === 'flat' ? 'izquierda' : 'derecha'
+    const steps =
+      sig === null || sig.count === 0
+        ? 'Do mayor usa solo teclas blancas.'
+        : `En el círculo de quintas, ${formatNote(major, 'latin')} mayor está ${sig.count} ${sig.count === 1 ? 'hora' : 'horas'} a la ${side} de Do: ${sig.accidentals.map((n) => noteTag(n)).join(', ')}.`
+    const viaRelative = params.minor
+      ? `Sube tres semitonos desde ${formatNote(tonic, 'latin')}: su relativa mayor es ${formatNote(major, 'latin')} mayor y comparten armadura. `
+      : ''
     return {
       id: '',
       key: `key-signature:${tonic}:${mode}`,
@@ -60,7 +69,7 @@ export const keySignatureGen: Generator<Params> = {
       prompt: `¿Qué armadura tiene ${formatNote(tonic, 'latin')} ${modeEs}?`,
       input: { kind: 'choice', options },
       answer: { kind: 'choice', index: options.indexOf(correct) },
-      explanation: `${formatNote(tonic, 'latin')} ${modeEs} lleva ${correct}.`,
+      explanation: `${viaRelative}${steps} ${formatNote(tonic, 'latin')} ${modeEs} lleva ${correct}.`,
     }
   },
 }

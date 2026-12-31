@@ -10,6 +10,16 @@ interface Params {
   scales: string[]
 }
 
+const DEGREE_WHY: Record<number, string> = {
+  1: 'es la casa, la nota que da nombre a la escala',
+  2: 'está justo encima de la tónica',
+  3: 'queda en medio, entre la tónica y la dominante',
+  4: 'está justo debajo de la dominante',
+  5: 'es la más importante después de la tónica',
+  6: 'está justo encima de la dominante',
+  7: 'está a un semitono de la tónica y pide llegar a ella',
+}
+
 const tonicsOf = (type: string) => (type.includes('minor') ? MINOR_TONICS : MAJOR_TONICS)
 
 export const scaleDegree: Generator<Params> = {
@@ -47,7 +57,7 @@ export const scaleDegree: Generator<Params> = {
         prompt: `¿Cómo se llama el grado ${degree} de ${formatNote(tonic, 'latin')} ${typeEs}?`,
         input: { kind: 'text', placeholder: 'p. ej. dominante' },
         answer: { kind: 'text', accepted: [normalizeText(name)] },
-        explanation: `El grado ${degree} se llama ${name}.`,
+        explanation: `El grado ${degree} se llama ${name}: ${DEGREE_WHY[degree] ?? ''}. El nombre es el mismo en cualquier escala mayor.`,
       }
     }
     return {
@@ -64,7 +74,7 @@ export const scaleDegree: Generator<Params> = {
         ),
       },
       answer: { kind: 'pitch-classes', notes: [note], spelling: 'strict' },
-      explanation: `El grado ${degree} de ${formatNote(tonic, 'latin')} ${typeEs} es ${noteTag(note)}.`,
+      explanation: `${formatNote(tonic, 'latin')} ${typeEs}: ${notes.map((n) => noteTag(n)).join(', ')}. La nota número ${degree} es ${noteTag(note)}.`,
     }
   },
 }

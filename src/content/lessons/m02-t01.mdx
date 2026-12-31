@@ -8,38 +8,111 @@ import Fretboard from '../../components/lesson/LessonFretboard.tsx'
 import Staff from '../../components/music/Staff.tsx'
 import Callout from '../../components/ui/Callout.tsx'
 
-<Callout tone="info" title="En 30 segundos">
-  La escala mayor sigue siempre la fórmula **T-T-S-T-T-T-S** (tono, tono, semitono, tono, tono, tono, semitono). Se escribe con **una letra por grado**: las siete letras, cada una una vez, con las alteraciones que pida la fórmula.
-</Callout>
+Esta la has oído mil veces: es "do, re, mi, fa, sol, la, si, do", las teclas blancas desde Do.
 
-## La fórmula
+<Listen client:visible code='note("c4 d4 e4 f4 g4 a4 b4 c5").s("piano")' label="Las teclas blancas desde Do" />
 
-Desde Do, la fórmula cae justo en las teclas blancas: los semitonos están entre Mi–Fa (grados 3–4) y Si–Do (grados 7–8).
+Ahora toca lo mismo, solo teclas blancas, pero empezando en Re. Suena raro: ya no es la misma melodía.
 
-<Keyboard low="C4" high="C5" highlight={["C", "D", "E", "F", "G", "A", "B"]} labels="name" label="Do mayor: Do Re Mi Fa Sol La Si" />
+<Listen client:visible code='note("d4 e4 f4 g4 a4 b4 c5 d5").s("piano")' label="Las teclas blancas desde Re: no suena igual" />
 
-<Listen client:visible code='n("0 1 2 3 4 5 6 7").scale("C:major").s("piano")' label="Escuchar Do mayor" />
+Y ahora otra vez desde Re, cambiando dos teclas blancas por negras. Vuelve a sonar a "do, re, mi", solo que más agudo.
 
-## Una letra por grado
+<Listen client:visible code='note("d4 e4 f#4 g4 a4 b4 c#5 d5").s("piano")' label="Desde Re con dos teclas negras: vuelve a sonar a «do, re, mi»" />
 
-Desde Re, la fórmula obliga a subir dos notas: **Re Mi Fa♯ Sol La Si Do♯**. Fa♯ y Sol♭ son la misma tecla, pero en Re mayor se escribe **Fa♯**: ya hay un Sol en la escala y cada letra aparece una sola vez.
+Esa melodía tan conocida es la **escala mayor**. En esta lección aprendes la receta para que suene igual empezando en cualquier nota.
 
-<Keyboard low="D4" high="D5" highlight={["D", "E", "F#", "G", "A", "B", "C#"]} labels="name" label="Re mayor: dos sostenidos, Fa♯ y Do♯" />
+## El secreto está en los pasos
 
-<Staff client:visible abc={'X:1\nL:1/4\nK:C\nD E ^F G | A B ^c d |]'} label="Escala de Re mayor con sus dos sostenidos" />
+Lo que hace que "do, re, mi" suene así no son las notas, sino **el tamaño de cada paso** entre una nota y la siguiente. Recuerda las dos medidas: un **semitono** (S) es ir a la tecla de al lado, blanca o negra; un **tono** (T) son dos semitonos.
 
-<details>
-  <summary>¿Por qué son 15 tonalidades si hay 12 notas?</summary>
+Mide los pasos de la escala desde Do:
 
-Tres tonalidades tienen dos nombres posibles: **Si = Do♭**, **Fa♯ = Sol♭** y **Do♯ = Re♭**. Suenan igual, pero se escriben distinto (Do♭ mayor lleva siete bemoles; Si mayor, cinco sostenidos). 12 + 3 = 15.
-</details>
+<Keyboard low="C4" high="C5" highlight={["C", "D", "E", "F", "G", "A", "B"]} labels="name" label="Do mayor: entre Mi–Fa y entre Si–Do no hay tecla negra" />
+
+| Paso | Do–Re | Re–Mi | Mi–Fa | Fa–Sol | Sol–La | La–Si | Si–Do |
+|------|-------|-------|-------|--------|--------|-------|-------|
+| Tamaño | T | T | **S** | T | T | T | **S** |
+
+Esa fila es la receta de la escala mayor: **T – T – S – T – T – T – S**. Dos tonos, un semitono, tres tonos, un semitono.
+
+La nota desde la que empiezas se llama **tónica**: es la nota "casa", la que da nombre a la escala. La escala mayor que empieza en Do es Do mayor; la que empieza en Re, Re mayor.
+
+## Por qué desde Re hacen falta teclas negras
+
+Desde Re con solo teclas blancas, los pasos salen en otro orden: T – **S** – T – T – T – **S** – T. Los semitonos caen en el sitio equivocado, y por eso sonaba raro.
+
+Para arreglarlo sigues la receta paso a paso:
+
+- Re → Mi: un tono. Bien.
+- Mi → Fa: es un semitono, y la receta pide un tono. Subes Fa una tecla: **Fa♯**.
+- Fa♯ → Sol: un semitono. Bien.
+- Sol → La y La → Si: tonos. Bien.
+- Si → Do: es un semitono, y la receta pide un tono. Subes Do una tecla: **Do♯**.
+- Do♯ → Re: un semitono. Bien.
+
+<Keyboard low="D4" high="D5" highlight={["D", "E", "F#", "G", "A", "B", "C#"]} labels="name" label="Re mayor: Re, Mi, Fa♯, Sol, La, Si, Do♯" />
+
+## La regla de los nombres: cada uno, una vez
+
+Fa♯ y Sol♭ son la misma tecla. ¿Por qué en Re mayor se escribe Fa♯ y no Sol♭?
+
+Porque una escala usa **los siete nombres de nota, cada uno una sola vez** y en orden: Re, Mi, Fa, Sol, La, Si, Do. Cada nombre cuenta una vez, lleve ♯, ♭ o nada. Si escribieras Sol♭, tendrías dos "Sol" (Sol♭ y Sol) y ningún "Fa". Sería como una calle con dos casas número 4 y ninguna número 3.
+
+<Staff client:visible abc={'X:1\nL:1/4\nK:C\nD E ^F G | A B ^c d |]'} label="Re mayor en el pentagrama: cada nota en su propia línea o espacio, sin repetir ninguno" />
+
+Suena igual con un nombre que con otro; es una regla de cómo se escribe. Pero importa: en los ejercicios, Sol♭ en lugar de Fa♯ cuenta como error.
+
+De esta regla sale una comprobación rápida: una escala mayor lleva **solo sostenidos o solo bemoles**, nunca mezclados.
+
+## Cómo se hace
+
+1. **Escribe los siete nombres de nota en orden**, empezando por la tónica. Todavía sin ♯ ni ♭ (salvo el que ya traiga la tónica).
+2. **Recorre la receta T – T – S – T – T – T – S** en el teclado, midiendo cada paso.
+3. **Donde un paso no coincide, corrige la nota de llegada** sin cambiarle el nombre: si el paso se queda corto, ponle ♯; si se pasa, ponle ♭.
+
+## Cuatro ejemplos resueltos
+
+**Sol mayor.** Nombres: Sol, La, Si, Do, Re, Mi, Fa. Los cinco primeros pasos ya coinciden con la receta. El sexto, Mi → Fa, es un semitono y la receta pide un tono: **Fa♯**. El último, Fa♯ → Sol, es un semitono. Bien.
+
+Resultado: **Sol, La, Si, Do, Re, Mi, Fa♯**.
+
+**Fa mayor.** Nombres: Fa, Sol, La, Si, Do, Re, Mi. Los dos primeros pasos son tonos. El tercero, La → Si, es un tono y la receta pide un semitono: se pasa, así que **Si♭**. No puede ser La♯, porque ya hay un La. Desde Si♭ todo lo demás coincide.
+
+Resultado: **Fa, Sol, La, Si♭, Do, Re, Mi**.
+
+<Keyboard low="F4" high="F5" highlight={["F", "G", "A", "Bb", "C", "D", "E"]} labels="name" label="Fa mayor: un solo bemol, Si♭" />
+
+**Mi♭ mayor.** La tónica ya trae un ♭. Nombres: Mi♭, Fa, Sol, La, Si, Do, Re. Mi♭ → Fa y Fa → Sol son tonos. Sol → La es un tono y toca semitono: **La♭**. La♭ → Si son tres semitonos y toca un tono: **Si♭**. De ahí en adelante coincide, y el último paso, Re → Mi♭, es un semitono.
+
+Resultado: **Mi♭, Fa, Sol, La♭, Si♭, Do, Re**.
+
+<Keyboard low="D4" high="E5" highlight={["Eb4", "F4", "G4", "Ab4", "Bb4", "C5", "D5", "Eb5"]} labels="name" label="Mi♭ mayor: tres bemoles, Mi♭, La♭ y Si♭" />
+
+**El caso difícil: Fa♯ mayor.** Nombres: Fa♯, Sol, La, Si, Do, Re, Mi. Al seguir la receta casi todas suben: Sol♯, La♯, Si, Do♯, Re♯. Falta la séptima. Después de Re♯ toca un tono, y eso cae en la tecla de Fa. Pero el nombre que toca es "Mi", y Fa ya está usado por la tónica. Así que se escribe **Mi♯**, que es la tecla de Fa con el nombre de Mi.
+
+Resultado: **Fa♯, Sol♯, La♯, Si, Do♯, Re♯, Mi♯**.
+
+<Listen client:visible code='note("<[g3 a3 b3 c4 d4 e4 f#4 g4] [f3 g3 a3 bb3 c4 d4 e4 f4] [eb4 f4 g4 ab4 bb4 c5 d5 eb5] [f#3 g#3 a#3 b3 c#4 d#4 f4 f#4]>").s("piano")' label="Sol mayor, Fa mayor, Mi♭ mayor y Fa♯ mayor: la misma melodía desde cuatro notas" />
+
+En la prueba pueden salir estas trece escalas mayores: Do, Sol, Re, La, Mi, Si, Fa♯, Fa, Si♭, Mi♭, La♭, Re♭ y Sol♭. Todas salen con los mismos tres pasos.
 
 ## En la guitarra
 
-Una escala mayor completa cabe en una posición de cuatro trastes. Esta es Do mayor desde el traste 0 al 5: todas las notas naturales.
+En una sola cuerda la receta se ve como saltos de trastes: un tono son **dos trastes** y un semitono, **uno**. Desde la cuerda más gruesa al aire sale Mi mayor.
 
-<Fretboard highlight={["C", "D", "E", "F", "G", "A", "B"]} frets={5} label="Do mayor del traste 0 al 5" />
+<Fretboard positions={[{ string: 6, fret: 0, name: "Mi" }, { string: 6, fret: 2, name: "Fa♯" }, { string: 6, fret: 4, name: "Sol♯" }, { string: 6, fret: 5, name: "La" }, { string: 6, fret: 7, name: "Si" }, { string: 6, fret: 9, name: "Do♯" }, { string: 6, fret: 11, name: "Re♯" }, { string: 6, fret: 12, name: "Mi" }]} frets={12} label="Mi mayor en la cuerda más gruesa: saltos de 2, 2, 1, 2, 2, 2 y 1 trastes" />
+
+<details>
+  <summary>Para ir más lejos: escalas con siete sostenidos o siete bemoles</summary>
+
+Si sigues la receta desde Do♯ te salen las siete notas con sostenido: Do♯, Re♯, Mi♯, Fa♯, Sol♯, La♯, Si♯. Y desde Do♭, las siete con bemol. Suenan igual que Re♭ mayor y Si mayor, que son mucho más cómodas de escribir, así que casi nunca se usan.
+</details>
+
+<Callout tone="info" title="En resumen">
+  La escala mayor es la melodía "do, re, mi, fa, sol, la, si, do". Suena así por el tamaño de sus pasos: T – T – S – T – T – T – S. Para construirla desde cualquier nota, escribe los siete nombres en orden, mide cada paso y corrige con ♯ o ♭ sin cambiar el nombre. Cada nombre de nota aparece una sola vez.
+</Callout>
 
 <Callout tone="info" title="Para la prueba necesitas…">
-  Escribir la escala mayor de cualquiera de las 15 tonalidades, con el deletreo correcto: si suena bien pero usas otra letra (Sol♭ en vez de Fa♯), cuenta como incorrecta.
+  Escribir en orden las siete notas de una escala mayor (Do, Sol, Re, La, Mi, Si, Fa♯, Fa, Si♭, Mi♭, La♭, Re♭ o Sol♭). Cada nota tiene que llevar el nombre correcto: si suena igual pero la llamas de otra forma (Sol♭ en vez de Fa♯), cuenta como error.
 </Callout>

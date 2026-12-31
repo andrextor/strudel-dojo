@@ -45,7 +45,7 @@
     {
       "id": "M02-T01",
       "title": "Construir la escala mayor",
-      "goal": "Construir la escala mayor con la fórmula T-T-S-T-T-T-S y deletrearla en las 15 tonalidades, una letra por grado.",
+      "goal": "Construir la escala mayor desde cualquier nota con la receta T-T-S-T-T-T-S y escribirla usando cada nombre de nota una sola vez.",
       "lesson": "m02-t01",
       "skills": ["major-scale-spelling"],
       "practice": {
@@ -77,7 +77,7 @@
     {
       "id": "M02-T02",
       "title": "Armaduras y círculo de quintas",
-      "goal": "Leer cualquier armadura, recitar el orden de sostenidos y bemoles, y moverte por el círculo de quintas.",
+      "goal": "Decir qué armadura lleva cada tonalidad y qué tonalidad indica una armadura, con el orden de sostenidos y bemoles y el círculo de quintas.",
       "lesson": "m02-t02",
       "skills": ["key-signatures"],
       "practice": {
@@ -108,7 +108,7 @@
     {
       "id": "M02-T03",
       "title": "Grados y funciones",
-      "goal": "Nombrar los siete grados por número y por función (tónica, subdominante, dominante, sensible…) en cualquier tonalidad mayor.",
+      "goal": "Decir qué nota es cada grado de cualquier escala mayor y cómo se llama (tónica, dominante, sensible…).",
       "lesson": "m02-t03",
       "skills": ["scale-degrees"],
       "practice": {
@@ -146,7 +146,7 @@
     {
       "id": "M02-T04",
       "title": "Relativa menor y menor natural",
-      "goal": "Encontrar la relativa menor (6.º grado), deletrear la menor natural y reconocer que comparte armadura con su mayor.",
+      "goal": "Encontrar la relativa menor o mayor de una tonalidad, escribir la escala menor natural y decir su armadura, que es la de su relativa mayor.",
       "lesson": "m02-t04",
       "skills": ["relative-minor"],
       "practice": {

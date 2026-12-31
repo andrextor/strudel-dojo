@@ -43,7 +43,7 @@ export const relativeKey: Generator<Params> = {
       prompt: `¿Cuál es la tónica de la relativa ${toEs} de ${formatNote(tonic, 'latin')} ${fromEs}?`,
       input: { kind: 'note', via: ['text', 'keyboard'], spellAll },
       answer: { kind: 'pitch-classes', notes: [relPc], spelling: 'strict' },
-      explanation: `${formatNote(tonic, 'latin')} ${fromEs} y ${formatNote(relPc, 'latin')} ${toEs} comparten armadura.`,
+      explanation: `Desde ${formatNote(tonic, 'latin')} ${toMinor ? 'baja' : 'sube'} tres semitonos saltando un nombre de nota: llegas a ${formatNote(relPc, 'latin')}. ${formatNote(tonic, 'latin')} ${fromEs} y ${formatNote(relPc, 'latin')} ${toEs} usan las mismas notas y comparten armadura.`,
     }
   },
 }

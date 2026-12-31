@@ -1,7 +1,7 @@
 import { SCALE_TYPE_ES } from '../../theory/es.ts'
 import { needsRareSpelling } from '../../theory/instruments.ts'
 import { formatNote, noteTag } from '../../theory/notes.ts'
-import { spellScale } from '../../theory/scales.ts'
+import { relativeMajor, spellScale } from '../../theory/scales.ts'
 import type { Generator } from '../types.ts'
 import { MAJOR_TONICS, MINOR_TONICS } from './_shared.ts'
 
@@ -13,6 +13,17 @@ interface Params {
 function tonicsFor(type: string, override: string[] | null): readonly string[] {
   if (override !== null) return override
   return type.includes('minor') ? MINOR_TONICS : MAJOR_TONICS
+}
+
+// How the lesson gets there, for the two scales M02 teaches to build.
+function recipe(tonic: string, type: string): string {
+  if (type === 'major') {
+    return ' Sale de la receta T-T-S-T-T-T-S, con cada nombre de nota una sola vez.'
+  }
+  const major = type === 'minor' ? relativeMajor(tonic) : null
+  return major
+    ? ` Son las notas de su relativa mayor, ${formatNote(major, 'latin')} mayor, empezando en ${formatNote(tonic, 'latin')}.`
+    : ''
 }
 
 // Spelling any scale is the same exercise; each family registers its own id and skill so the
@@ -66,7 +77,7 @@ export function scaleSpellingFor(
           spellAll,
         },
         answer: { kind: 'pitch-classes', notes, spelling: 'strict' },
-        explanation: `${formatNote(tonic, 'latin')} ${typeEs}: ${notes.map((n) => noteTag(n)).join(' ')}.`,
+        explanation: `${formatNote(tonic, 'latin')} ${typeEs}: ${notes.map((n) => noteTag(n)).join(' ')}.${recipe(tonic, type)}`,
       }
     },
   }
