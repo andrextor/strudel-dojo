@@ -41,6 +41,8 @@ declare module '@strudel/webaudio' {
     time: number,
     duration: number,
   ): Promise<void>
+  export function getSound(s: string): { data?: { samples?: unknown } } | undefined
+  export function getSampleBuffer(value: Record<string, unknown>, bank: unknown): Promise<unknown>
   export function getAnalyserById(id: number): AnalyserNode | undefined
   export function drawTimeScope(
     analyser: AnalyserNode | undefined,

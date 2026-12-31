@@ -187,6 +187,31 @@ export interface OnceOptions {
   firstOnly?: boolean
 }
 
+// The sampler drops a note whose sample is still downloading (about a second each), so the
+// first listen of a question was silent. Download first, then schedule.
+async function loadSamples(
+  { webaudio }: Modules,
+  values: readonly Record<string, unknown>[],
+): Promise<void> {
+  await Promise.allSettled(
+    values.map((value) => {
+      const bank = typeof value.s === 'string' ? webaudio.getSound(value.s)?.data?.samples : null
+      return bank ? webaudio.getSampleBuffer(value, bank) : null
+    }),
+  )
+}
+
+// Called when an ear question appears, so "Escuchar" sounds at once.
+export async function preloadOnce(code: string): Promise<void> {
+  const [engine, result] = await Promise.all([getEngine(), evaluatePattern(code)])
+  if (!result.ok) return
+  await engine.sounds
+  await loadSamples(
+    engine.modules,
+    firstCycle(result.pattern).map((hap) => hap.value),
+  )
+}
+
 // Plays one cycle of `code` and stops by itself: ear questions ("Repetir", "Más lento",
 // "Solo la primera nota") and instrument taps. Call it from the click/key handler.
 export async function playOnce(code: string, { slow = 1, firstOnly = false }: OnceOptions = {}) {
@@ -195,9 +220,14 @@ export async function playOnce(code: string, { slow = 1, firstOnly = false }: On
   const [engine, result] = await Promise.all([getEngine(), evaluatePattern(code)])
   if (!result.ok) return result.error
   await engine.sounds
+  const haps = firstCycle(result.pattern, firstOnly)
+  await loadSamples(
+    engine.modules,
+    haps.map((hap) => hap.value),
+  )
   const cycle = CYCLE_SECONDS * slow
   const start = engine.getTime() + LEAD
-  for (const hap of firstCycle(result.pattern, firstOnly)) {
+  for (const hap of haps) {
     const offset = firstOnly ? 0 : hap.begin * cycle
     void engine.modules.webaudio.superdough(
       hap.value,
@@ -220,12 +250,10 @@ export async function playMidiNotes(midis: readonly number[]) {
   const engine = await getEngine()
   await engine.sounds
   const cut = midis.length === 1 ? { cut: 1 } : {}
-  for (const note of midis) {
-    void engine.modules.webaudio.superdough(
-      { note, s: 'piano', clip: 1, release: 0.1, ...cut },
-      engine.getTime() + TAP_LEAD,
-      TAP_SECONDS,
-    )
+  const values = midis.map((note) => ({ note, s: 'piano', clip: 1, release: 0.1, ...cut }))
+  await loadSamples(engine.modules, values)
+  for (const value of values) {
+    void engine.modules.webaudio.superdough(value, engine.getTime() + TAP_LEAD, TAP_SECONDS)
   }
   return null
 }

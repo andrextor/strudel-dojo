@@ -11,7 +11,7 @@ import {
   Type,
   X,
 } from 'lucide-preact'
-import { useState } from 'preact/hooks'
+import { useEffect, useState } from 'preact/hooks'
 import { Note } from 'tonal'
 import Fretboard from '../../components/music/Fretboard.tsx'
 import type { KeyState, Pick, Spelling } from '../../components/music/instrument.tsx'
@@ -27,7 +27,7 @@ import { useMidi } from '../midi/use-midi.ts'
 import type { Prefs } from '../progress/types.ts'
 import { useSenseiEnabled } from '../sensei/client.ts'
 import SenseiHint from '../sensei/SenseiHint.tsx'
-import { playOnce } from '../strudel/engine.ts'
+import { playOnce, preloadOnce } from '../strudel/engine.ts'
 import { fretToNote, STANDARD_TUNING, spellingsFor } from '../theory/instruments.ts'
 import { parseNoteList, sameSound, sameSpelling } from '../theory/notes.ts'
 import { localizeQuestion } from './format.ts'
@@ -95,6 +95,7 @@ function keyboardSpan(midis: number[]): { low: number; high: number } {
 function AudioControls({ code }: { code: string }) {
   const [played, setPlayed] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  useEffect(() => void preloadOnce(code), [code])
   const run = (options: { slow?: number; firstOnly?: boolean }) => {
     setPlayed(true)
     void playOnce(code, options).then((e) => setError(e?.message ?? null))
