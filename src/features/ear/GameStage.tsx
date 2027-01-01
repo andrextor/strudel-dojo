@@ -79,8 +79,9 @@ export default function GameStage(props: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const live = useRef(props)
   live.current = props
+  const [keyboard] = useState(hasKeyboard)
   const [shortcuts] = useState(() =>
-    octaves === 1 && hasKeyboard()
+    octaves === 1 && keyboard
       ? new Map(COMPUTER_KEYS.map((code, i) => [String(low + i), code.replace('Key', '')]))
       : undefined,
   )
@@ -107,18 +108,27 @@ export default function GameStage(props: Props) {
       if (document.hidden) live.current.onPause()
     }
     const onKey = (e: KeyboardEvent) => {
+      const space = e.code === 'Space'
+      // In the pause menu, space still activates the button reached with Tab.
+      if (space && e.target instanceof Element && e.target.closest('[data-pause-menu]')) return
+      // Otherwise it must neither scroll the page nor press the last button or key clicked.
+      if (space) {
+        e.preventDefault()
+        e.stopPropagation()
+      }
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
       const { onPause, onResume, onRepeat, onPress } = live.current
-      if (e.code === 'KeyP') return live.current.paused ? onResume() : onPause()
+      if (space || e.code === 'KeyP') return live.current.paused ? onResume() : onPause()
       if (e.code === 'KeyR') return onRepeat?.()
       const index = COMPUTER_KEYS.indexOf(e.code)
       if (octaves === 1 && index >= 0) onPress(low + index)
     }
     document.addEventListener('visibilitychange', onHide)
-    document.addEventListener('keydown', onKey)
+    // Capture: runs before the piano keys, which also answer to space when focused.
+    document.addEventListener('keydown', onKey, true)
     return () => {
       document.removeEventListener('visibilitychange', onHide)
-      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('keydown', onKey, true)
     }
   }, [])
 
@@ -182,7 +192,10 @@ export default function GameStage(props: Props) {
             )}
           </div>
           {paused && (
-            <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-dojo-ink/85">
+            <div
+              data-pause-menu
+              class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-dojo-ink/85"
+            >
               <p class="font-display text-2xl font-bold">En pausa</p>
               <button type="button" class={buttonClass('primary')} onClick={props.onResume}>
                 <Play size={18} aria-hidden="true" />
@@ -218,7 +231,11 @@ export default function GameStage(props: Props) {
           <Pause size={18} aria-hidden="true" />
           Pausar
         </button>
-        {shortcuts && <p class="ml-auto text-sm text-dojo-muted">Toca con las letras</p>}
+        {keyboard && (
+          <p class="ml-auto text-sm text-dojo-muted">
+            {shortcuts && 'Toca con las letras · '}Espacio: pausa
+          </p>
+        )}
       </div>
       {(midi.status.state === 'denied' || midi.status.state === 'unsupported') && (
         <p class="px-4 pb-3 text-sm text-dojo-warning md:px-6">{midi.status.reason}</p>
